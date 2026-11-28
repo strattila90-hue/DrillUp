@@ -48,20 +48,20 @@ const FACE={ang:0,lt:0,cyc(i,T,hard){const cy=(.8+hash(i*5.3)*.7)*(1+hard*.8),u=
   const bg=x.createLinearGradient(0,0,0,sz);bg.addColorStop(0,mix(L[4],'#000000',.25));bg.addColorStop(1,mix(L[4],'#000000',.55));x.fillStyle=bg;x.fillRect(0,0,sz,sz);
   // kőzet-szemcsék és rétegcsíkok csúsznak a fej mellett
   const dtt=FACE.lt?clamp((V.ts-FACE.lt)/1e3,0,.1):0;FACE.lt=V.ts;FACE.ang=(FACE.ang+dtt*(1.5+9*rt))%62.83;FACE.scr=((FACE.scr||0)+dtt*(.18+.5*rt))%1e4;
-  const sc=FACE.scr*sz,ns=[14,30,46][q]||30;for(let i=0;i<ns;i++){const x0=((hash(i)*sz-sc)%sz+sz)%sz,y0=hash(i+50)*sz,r=.8+hash(i+90)*2.6;x.fillStyle=i%3?'rgba(255,255,255,.07)':'rgba(0,0,0,.22)';x.beginPath();x.ellipse(x0,y0,r*1.6,r,hash(i)*3,0,7);x.fill()}
+  const sc=FACE.scr*sz,ns=[10,16,46][q]||16;for(let i=0;i<ns;i++){const x0=((hash(i)*sz-sc)%sz+sz)%sz,y0=hash(i+50)*sz,r=.8+hash(i+90)*2.6;x.fillStyle=i%3?'rgba(255,255,255,.07)':'rgba(0,0,0,.22)';x.beginPath();x.ellipse(x0,y0,r*1.6,r,hash(i)*3,0,7);x.fill()}
   if(q>0){x.strokeStyle='rgba(0,0,0,.18)';x.lineWidth=1;for(let i=0;i<4;i++){const y0=sz*(.15+i*.22);x.beginPath();for(let k=0;k<=8;k++){const xx=sz*k/8,yy=y0+Math.sin(k*1.3+i*2)*4;k?x.lineTo(xx,yy):x.moveTo(xx,yy)}x.stroke()}}
   const tx=sz*.72,ty=sz*.5;
   // zúzott zóna a fej előtt
   const pu=1+.08*Math.sin(T*23)*rt,cg=x.createRadialGradient(tx,ty,0,tx,ty,sz*.34*pu);cg.addColorStop(0,'rgba(10,6,4,.92)');cg.addColorStop(1,'rgba(10,6,4,0)');x.fillStyle=cg;x.fillRect(tx-sz*.4,ty-sz*.4,sz*.8,sz*.8);
   // repedés-hálózat (nagyítva)
-  x.lineCap='round';x.lineJoin='round';const NC=[5,8,12][q]||8,u=sz*.21;
+  x.lineCap='round';x.lineJoin='round';const NC=[4,6,12][q]||6,u=sz*.21;
   for(let i=0;i<NC;i++){const c=FACE.cyc(i+40,T,hard),a0=(i/(NC-1)-.5)*2.5+(hash(c.seed)-.5)*.5,len=(1.2+hash(c.seed+2)*1.6)*(.8+hard*.7),C=crackOf(c.seed+7,a0,len),fade=c.p>.85?1-(c.p-.85)/.15:1;
    x.globalAlpha=clamp(fade,0,1);draw(x,C,Math.min(1,c.p*1.3),(a,b)=>[tx+8+a*u,ty+b*u],1.3+(1-hard)*.9,'rgba(255,236,205,.4)');
    if(c.p>.8&&c.p<.99){const t2=(c.p-.8)/.19,e=C.pts[C.pts.length-1];x.globalAlpha=1-t2;x.fillStyle=mix(L[4],'#000000',.35);const fx=tx+8+e[0]*u+t2*sz*.2,fy=ty+e[1]*u+t2*t2*sz*.25;x.beginPath();x.moveTo(fx,fy-4);x.lineTo(fx+5,fy+1);x.lineTo(fx+1,fy+5);x.lineTo(fx-4,fy+2);x.closePath();x.fill()}}
   x.globalAlpha=1;
   // a fúrófej: UGYANAZ a rajz, mint a játékbeli gépen (BG.head + pajzs), nagyítva
   const wear=clamp((S.hw||0)/100,0,1),scl=sz*.19;x.save();x.translate(tx-.5*scl,ty);x.scale(scl,scl);
-  if(W.BG){BG.shield(x,S.u.h);x.fillStyle='rgba(0,0,0,.22)';x.fillRect(-4.7,-1.65,3.1,3.3);BG.head(x,{sp:FACE.ang,heat,ht:tier,ts:V.ts})}
+  if(W.BG){BG.shield(x,S.u.h);x.fillStyle='rgba(0,0,0,.22)';x.fillRect(-4.7,-1.65,3.1,3.3);if(!(q<2&&W.VART&&VART.ok2()&&VART.head(x,{sp:FACE.ang,heat,ht:tier})))BG.head(x,{sp:FACE.ang,heat,ht:tier,ts:V.ts})/* közepes minőségen a kész fej-sprite (a vonalas spirál ~300 vonás) */}
   x.restore();
   if(heat>.4){const hg=x.createRadialGradient(tx,ty,0,tx,ty,sz*.3);hg.addColorStop(0,`rgba(255,${160-heat*50|0},50,${.55*Math.min(1,heat)})`);hg.addColorStop(1,'rgba(255,100,20,0)');x.fillStyle=hg;x.fillRect(tx-sz*.3,ty-sz*.3,sz*.6,sz*.6)}
   // szikrák és por

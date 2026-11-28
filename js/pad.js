@@ -10,7 +10,8 @@ const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2
 const PAD={X:0,TOL:6,MIN:2,LEG:11.5,sx0:null,told:0,
  at(x){return Math.abs((x==null?S.x:x)-PAD.X)<=PAD.TOL},
  // fúrás indítása a felszínen: csak az indítóállásról
- canDrill(){return !(typeof S!=='undefined'&&S.depth<=.01&&!PAD.at(S.x))},
+ // nyitott világ: bárhol lehet fúrni (a gép beépített hidraulikus felállítója mindenhol felállítja; a platformon a daru segít)
+ canDrill(){return true},
  refuse(){const d=PAD.X-S.x;try{toast('🏗 Fúrni csak az indítóállásról lehet: állj rá a platformra ('+(d>0?'jobbra ▶ ':'◀ balra ')+Math.round(Math.abs(d))+' m), ott a daru fúrási helyzetbe emeli a gépet.')}catch(e){}},
  noSurf(){try{if(W.ARC)ARC.pl=null}catch(e){}if(Date.now()-PAD.told<4000)return;PAD.told=Date.now();const d=PAD.X-S.x;try{toast('🏗 A felszínre csak az indítóállásnál lehet kijönni: fúrj vízszintesen a platform alá ('+(d>0?'jobbra ▶ ':'◀ balra ')+Math.round(Math.abs(d))+' m)'+(S.tr.length?', vagy menj haza (⌂).':'.'))}catch(e){}},
  // a vízszintes elmozdulás a hazaút-listába is bekerül (így a ⌂ pontosan visszatalál)

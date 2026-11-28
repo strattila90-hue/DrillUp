@@ -36,8 +36,15 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 ,"🤖 Kazán: AUTOMATA üzem – magától tüzel és szelepet nyit.":"🤖 Boiler: AUTOMATIC mode – stokes and vents by itself."
 ,"✋ Kazán: kézi üzem.":"✋ Boiler: manual mode."
 ,"Irányváltókar: húzd az irányba; végállásban marad":"Direction lever: push towards a direction; latches at the end stop"
+,"🪝 Csörlő: a mentődaru drótkötele a farkánál fogva felhúzza a gépet a felszínre…":"🪝 Winch: the recovery crane's steel cable grabs the machine by the tail and hauls it up to the surface…"
+,"🧪 SANDBOX":"🧪 SANDBOX","Sandbox mód":"Sandbox mode","· BEKAPCSOLVA":"· ON"
+,"Szabad játék külön mentéssel: minden fejlesztés a csúcson, korlátlan pénz és üzemanyag, a páncél nem sérül. Bárhol fúrhatsz, a teljes világ (vulkánok, mély rétegek) bejárható. A normál játékod félrekerül, és kilépéskor pontosan ott folytatódik.":"Free play with a separate save: every upgrade maxed, unlimited money and fuel, the armour never gets damaged. Drill anywhere and roam the whole world (volcanoes, deep layers). Your normal game is set aside and continues exactly where you left it when you exit."
+,"⏏ Vissza a normál játékba":"⏏ Back to the normal game","↺ Sandbox újrakezdése":"↺ Restart sandbox","🧪 Sandbox mód indítása":"🧪 Start sandbox mode"
+,"Újrakezded a sandbox-világot?":"Restart the sandbox world?","Újrakezdés":"Restart"
+,"Átlépsz a sandbox módba? A normál játékod mentése megmarad, és a kilépéskor onnan folytatod.":"Switch to sandbox mode? Your normal save is kept and you continue from it when you exit."
 });
 W.I18N_LONG=(W.I18N_LONG||[]).concat([
+ [/🪝 A gép a felszínen – a ⌂ innen a felszínen vezet haza \((\d+) m\)\./,'🪝 The machine is on the surface – ⌂ now leads home over the surface ($1 m).'],
  [/🎬 FILMES RELIKVIA: /,'🎬 FILM RELIC: '],
  [/⛏ Ilyen sekélyen \(([\d.,]+) m\) nem lehet oldalra fúrni – fúrj mélyebbre \(legalább (\d+) m\), vagy húzasd fel a gépet \(⌂\)\./,'⛏ Too shallow ($1 m) to drill sideways – drill deeper (at least $2 m) or have the machine winched up (⌂).'],
  [/🌀 Porszemcse-generátor tölt: (\d+)% – utána indul a gép\./,'🌀 Dust generator charging: $1% – the machine starts afterwards.'],

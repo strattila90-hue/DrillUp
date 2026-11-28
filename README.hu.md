@@ -65,6 +65,11 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.51
+- Nyitott világ: bárhol lehet fúrni, nem csak az indítóállásról (a beépített hidraulikus felállító mindenhol felállítja a gépet), így mindkét oldali vulkán elérhető. A csörlő a gépet ott, ahol van, egyenesen a terep valódi felszínére húzza fel (dombon is); a daru ott fekteti le, a ⌂ innen a felszínen vezet haza.
+- Sandbox mód (Beállítások → 🧪): szabad játék külön mentéssel – minden fejlesztés a csúcson, korlátlan pénz és üzemanyag, a páncél nem sérül. A normál játék félrekerül, és pontosan ott folytatódik, ahol abbahagytad; a sandbox-világ is megmarad.
+- Simább grafika: a kőzetrétegek szemcsés textúrája előre megrajzolt, ismétlődő minta (eddig rétegenként képkockánként ~600 apró alakzat), a porszemcsék tárolt foltot használnak (nem új színátmenetet egyenként), a törmelékdarabok és a fúrófej-közelnézet könnyebb közepes/alacsony minőségen, ott kevesebb forgács és részecske van, az analóg műszerek ~15 kép/mp-vel frissülnek, és a láthatatlan hő-árnyalás kimarad – képkockánként kb. harmadával kevesebb rajzolási hívás.
+
 ## v5.50
 - Rozsdás, régi irányváltókar a joystick helyett: rozsdás, szegecselt vaslap kereszt alakú vezetőnyílással, csapágy és vasrúd egy kopott réz gömbfogantyúig (végálláson a retesz továbbra is világít); a kezelés ugyanaz.
 - Kazánablak: a kazán kijelzője és vezérlője egyetlen sárgaréz keretes ablakban – analóg nyomásmérő (0–24 bar, zöld üzemi sáv, piros veszélyzóna, túlnyomásnál remegő mutató), izzó tűz-sáv, állapotszöveg és valódi gombok: Tüzel, Szelep (nyomva tartva), Javít (nyomva tartva, csak ha kell) és AUTO. Az automata üzem (alapból bekapcsolva, egy koppintással váltható) magától tüzel és szelepet nyit, így a gép felügyelet nélkül és bezárt appnál is egyenletesen megy. A régi kerek 🔥/♨/🔧 gombok és a vászonra rajzolt kártya megszűnt.
