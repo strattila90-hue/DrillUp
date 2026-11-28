@@ -78,7 +78,7 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
   if(p.out.length)return{t:'🚂 Eladás – '+ft(p.cash)+' ('+fk(p.kg)+')',dis:0,k:'sell',fn:()=>DEP.ship()};
   return{t:'Nincs mit kirakodni vagy eladni',dis:1,k:'none'}},
  allOk(){return base()&&S.st==='idle'&&!DEP.job&&(sum(S.cg)>1e-6||sum(S.fin)>0)},
- bar(){const a=DEP.act(),al=DEP.allOk();return`<div class="dpBar">${al?'<button class="b g" id="dpAll" onclick="DEP.all()">⬇🚂 Kirakodás és eladás</button>':''}<button class="b ${a.k==='sell'||a.k==='start'?'':'g'}" id="dpAct" ${a.dis?'disabled':''} onclick="DEP.primary()">${a.t}</button></div>`},
+ bar(){const a=DEP.act(),al=DEP.allOk();return`<div class="dpBar${a.dis&&!al?' idle':''}">${al?'<button class="b g" id="dpAll" onclick="DEP.all()">⬇🚂 Kirakodás és eladás</button>':''}<button class="b ${a.k==='sell'||a.k==='start'?'':'g'}" id="dpAct" ${a.dis?'disabled':''} onclick="DEP.primary()">${a.t}</button></div>`},
  // ---------- eladás: vonat ----------
  trainAway(){return !!S.tw&&now()<S.tw.t1},
  plan(){ // a vonat a legértékesebb (Ft/kg) anyagot viszi előre, a kapacitásig

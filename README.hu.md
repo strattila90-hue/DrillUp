@@ -65,6 +65,12 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.58
+- Különös barlangok fúrás közben: rögzített, a mentés szerinti helyeken felfedezhető üregek – ősi barlangrajzos üreg (20–600 m), világító gombás barlang, föld alatti tó, idegen kristálybarlang (12 km-ig), ismeretlen fémszerkezet (15–60 km) – és az egyedi Pokol bejárata ~6,66 km mélyen (lávató, lávazuhatagok, obszidiánkapu izzó rúnákkal, felszálló parázs). Belefúráskor felfedezés-üzenet és egyszeri, a mélységgel növő jutalom; a Tudás fülön napló. Fényeik áttörik a földalatti sötétséget.
+- Műhely: mind a hat fúrófej újrarajzolva valósághű 3/4 nézetben (marófogas és TCI görgős fej, spirális PDC, impregnált gyémánt korona, hibrid, kristály); a kopás tompítja a vágóéleket.
+- A Depó újrarajzolva: rétegzett dombok, sínek és ágyazat, szintfüggő csarnok és silók (fa/acél/beton, járdák, töltésjelzők), mozgó ércet szállító szalag, újrarajzolt gőz-/villany-/modern mozdonyok és vagonok, nappali/alkonyati/éjszakai fények kivilágított ablakokkal és fényszórókkal; a statikus rétegek tárolva, nem lassabb, mint előtte.
+- Javítás: a tétlen Depó-műveletsáv nem tapad rá az alatta lévő kártyákra.
+
 ## v5.57
 - Műhely: a tervrajz kisebb (legfeljebb a képernyő 28%-a), a Fejlesztés gomb pedig a görgethető terület aljához tapad, amíg a kártyája látszik, így mindig elérhető; az adattábla számoszlopai jobbra igazítottak, egyforma szélességű számjegyekkel.
 

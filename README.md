@@ -65,6 +65,12 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.58
+- Strange caves while drilling: fixed, seed-based discoverable cavities – ancient painted caves (20–600 m), glowing fungus caves, underground lakes, alien crystal caves (down to 12 km), unknown metal structures (15–60 km) – and the unique Gate of Hell at ~6.66 km (lava lake, lava falls, obsidian gate with glowing runes, rising embers). Drilling into one gives a discovery message and a one-time reward growing with depth; the Knowledge tab keeps a log. Their lights break through the underground darkness.
+- Workshop: all six drill bits redrawn as realistic 3/4 views (mill-tooth and TCI tricones, PDC with spiral blades, impregnated diamond crown, hybrid, crystalline); wear dulls the cutters.
+- Depot redrawn: layered hills, rails and ballast, level-dependent hall and silos (wood/steel/concrete, walkways, fill gauges), animated belt with moving ore, redrawn steam/electric/modern locomotives and wagons, day/dusk/night lighting with lit windows and headlights; cached static layers, no slower than before.
+- Fix: the idle depot action bar no longer sticks over the cards below it.
+
 ## v5.57
 - Workshop: the blueprint is smaller (max 28% of the screen height) and the Upgrade button sticks to the bottom of the scroll area while its card is visible, so it is always reachable; the stats table has right-aligned, tabular number columns.
 

@@ -37,21 +37,81 @@ const BIT={
   for(let k=0;k<=S.u.f;k++)h+=`<button class="b g" style="width:100%" ${b&&S.hs.length<MAXS&&S.cash>=price(k)?'':'disabled'} onclick="BIT.buy(${k})">${HD[k][0]} – ${ft(price(k))}</button>`;
   return h+'</div></div>'}};
 // ---------- fúrófej-katalógus: grafikus kártyák (rajz, keménységi határ, fúrható rétegek) ----------
-const PAL=[{body:'#9aa5b1',edge:'#dfe6ee',ins:'#c3ccd6',acc:'#6b7683'},{body:'#59616d',edge:'#9aa5b1',ins:'#1b1f26',acc:'#aeb9c6'},{body:'#6b6f77',edge:'#e8c25a',ins:'#f6e9b8',acc:'#e8c25a'},{body:'#7c6a46',edge:'#d9c08a',ins:'#fff6d8',acc:'#ffe9a8'},{body:'#cfd7e3',edge:'#8fd3ff',ins:'#8fd3ff',acc:'#bfe9ff'},{body:'#1b1030',edge:'#c78bff',ins:'#c78bff',acc:'#ff8be6'}];
-const hh=x=>26*(1-(x-16)/62),hash=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)};
-function bitSVG(t,wear,live){wear=clamp(+wear||0,0,100);const c=PAL[t]||PAL[0],id='bc'+t+(live?'L':''),w=wear/100;let o=`<svg viewBox="0 0 84 64" class="bgs${t===5?' glow':''}"><defs><clipPath id="${id}"><path d="M16 6L78 32L16 58Z"/></clipPath><filter id="${id}r" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="${t+3}"/><feColorMatrix values="0 0 0 0 .58  0 0 0 0 .27  0 0 0 0 .09  9 0 0 0 ${(-9*(.8-w*.4)).toFixed(2)}"/></filter><filter id="${id}g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".18 .3" numOctaves="2" seed="${t+11}"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .07  0 0 0 0 .04  7 0 0 0 ${(-7*(.76-w*.34)).toFixed(2)}"/></filter></defs><rect x="1" y="22" width="16" height="20" rx="3" fill="#39414b" stroke="${c.acc}" stroke-width="1"/><path d="M16 6L78 32L16 58Z" fill="${c.body}" stroke="${c.edge}" stroke-width="1.6" stroke-linejoin="round"/>`;
- const n=3+(t>>1);for(let i=0;i<n;i++){const x=20+i*11;o+=`<path d="M${x} ${32-hh(x)}L${x+13} ${32+hh(x+13)}" stroke="${c.acc}" stroke-opacity=".55" stroke-width="${t>=2?2.2:1.4}" fill="none"/>`}
- if(t===2)for(const a of[-1,0,1])o+=`<path d="M17 32L77 ${32+a*7}" stroke="${c.edge}" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>`;
- if(t===3)for(let i=0;i<22;i++){const x=22+hash(i)*50,y=32+(hash(i+40)-.5)*2*hh(x)*.8;o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.7+hash(i+9)*.9).toFixed(1)}" fill="${c.ins}" opacity=".9"/>`}
- if(t===4)o+=`<path d="M20 20L74 31" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><path d="M20 44L74 33" stroke="${c.edge}" stroke-opacity=".6" stroke-width="1.4"/>`;
- if(t===5)o+=`<path d="M18 32H80M24 14L60 30M24 50L60 34" stroke="${c.acc}" stroke-width="1.2" opacity=".85" fill="none"/>`;
- const m=5+t;for(let k=0;k<m;k++){const x=22+k*(50/m),r=t>=2?2.3:1.8;for(const sg of[-1,1])o+=`<circle cx="${x.toFixed(1)}" cy="${(32+sg*hh(x)*.9).toFixed(1)}" r="${r}" fill="${c.ins}" stroke="${c.edge}" stroke-width=".6"/>`}
- // forgó csillanás (a spirál-élek „csúsznak”), rozsda és kosz a kopás arányában, szikrák az éppen használt fejen
- o+=`<g clip-path="url(#${id})"><g class="${live?'bgspin':'bgspin slow'}">${Array.from({length:8},(_,i)=>`<path d="M${i*14-6} 4L${i*14+4} 4L${i*14+16} 60L${i*14+6} 60Z" fill="#fff" opacity="${(.17-w*.1).toFixed(2)}"/>`).join('')}</g>`+
-  (w>.02?`<rect x="14" y="4" width="66" height="56" filter="url(#${id}g)" opacity="${(.35+w*.5).toFixed(2)}"/><rect x="14" y="4" width="66" height="56" filter="url(#${id}r)" opacity="${(.2+w*.75).toFixed(2)}"/>`:'')+
-  (w>.55?`<path d="M30 20L36 26L31 30Z M52 38L60 36L57 43Z" fill="#14100c" opacity=".55"/>`:'')+`</g>`;
- if(live)o+=`<g class="bgsparks">${[0,1,2,3,4].map(i=>`<circle class="sp sp${i}" cx="78" cy="32" r="${(1+i%2*.5).toFixed(1)}"/>`).join('')}</g>`;
- return o+`<circle cx="77" cy="32" r="3.2" fill="${c.ins}" stroke="${c.edge}" stroke-width="1"/></svg>`}
+// paletta: d/m/l = sötét/közép/fény fém-tónus, edge = kártya- és élszín, ins = betét, acc = kiemelés, k = vágóelem
+const PAL=[{d:'#353c45',m:'#8a95a2',l:'#eef3f8',edge:'#dfe6ee',ins:'#c3ccd6',acc:'#6b7683',k:'#c9d2dc'},
+ {d:'#1c2026',m:'#4d5560',l:'#a7b2bf',edge:'#9aa5b1',ins:'#1b1f26',acc:'#aeb9c6',k:'#e6ebf1'},
+ {d:'#24272d',m:'#5a5f68',l:'#c4c8cf',edge:'#e8c25a',ins:'#f6e9b8',acc:'#e8c25a',k:'#101318'},
+ {d:'#2e2213',m:'#7a6340',l:'#cdb27a',edge:'#d9c08a',ins:'#fff6d8',acc:'#ffe9a8',k:'#1a130b'},
+ {d:'#6f8199',m:'#c9d3e0',l:'#ffffff',edge:'#8fd3ff',ins:'#8fd3ff',acc:'#bfe9ff',k:'#16304c'},
+ {d:'#0b0614',m:'#2a1848',l:'#6e52a0',edge:'#c78bff',ins:'#c78bff',acc:'#ff8be6',k:'#c78bff'}];
+const hash=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)},f1=v=>(Math.round(v*10)/10)+'',
+ mix=(a,b,f)=>{let s='#';for(let i=1;i<7;i+=2)s+=Math.round(parseInt(a.substr(i,2),16)*(1-f)+parseInt(b.substr(i,2),16)*f).toString(16).padStart(2,'0');return s},
+ lgr=(id,cs,hz)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${hz?1:0}" y2="${hz?0:1}">${cs.map((x,i)=>`<stop offset="${(i/(cs.length-1)).toFixed(2)}" stop-color="${x}"/>`).join('')}</linearGradient>`,
+ // 3/4 nézet: a tengely vízszintes, a homlok jobbra néz és kissé felénk fordul
+ KP=.8,PJ=(a,r,p)=>[a+KP*r*Math.cos(p),32+r*Math.sin(p)],
+ hull=p=>{p.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),h=(q,s)=>{for(const v of q){while(s.length>1&&cr(s[s.length-2],s[s.length-1],v)<=0)s.pop();s.push(v)}s.pop();return s};
+  return 'M'+h(p,[]).concat(h(p.slice().reverse(),[])).map(q=>f1(q[0])+' '+f1(q[1])).join('L')+'Z'};
+// görgős kúp (helyi koordinátában: alap x=0, csúcs x=L), fogak (k=0) vagy keményfém gombok (k=1)
+function cone(x,y,ang,L,rb,k,c,id,w){let o=`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${ang})"><path d="M0 ${f1(-rb)}L${f1(L-3)} -2Q${L} 0 ${f1(L-3)} 2L0 ${f1(rb)}A${f1(rb*.3)} ${f1(rb)} 0 0 1 0 ${f1(-rb)}Z" fill="url(#${id}c)" stroke="${c.d}" stroke-width=".5"/>`;
+ const tc=mix(c.k,'#3a3026',w*.7),th=1-w*.55;
+ o+=`<g fill="${k?`url(#${id}k)`:tc}"${k?'':` stroke="${c.d}" stroke-width=".35"`}>`;[.1,.38,.64].forEach((f,ri)=>{const hw=rb*(1-f)-.4,xx=L*f+2;
+  if(k){const r=1.45*(1-f*.35);for(const a of[-90,-50,-15,20,55,90]){const sa=Math.sin(a*Math.PI/180),ry=Math.max(.5,Math.cos(a*Math.PI/180))*r;o+=`<ellipse cx="${f1(xx)}" cy="${f1(hw*sa)}" rx="${f1(r)}" ry="${f1(Math.abs(a)===90?r*th:ry)}"/>`}}
+  else{const tw=2.2*(1-f*.3),tl=2.8*th*(1-f*.3);o+=`<path d="M${f1(xx-tw)} ${f1(-hw)}L${f1(xx)} ${f1(-hw-tl)}L${f1(xx+tw)} ${f1(-hw)}ZM${f1(xx-tw)} ${f1(hw)}L${f1(xx)} ${f1(hw+tl)}L${f1(xx+tw)} ${f1(hw)}Z"/>`;
+   for(const a of[-45,0,45]){const yy=hw*Math.sin(a*Math.PI/180),hh=1.5*Math.cos(a*Math.PI/180);o+=`<rect x="${f1(xx-tw*.9)}" y="${f1(yy-hh/2)}" width="${f1(tw*1.8)}" height="${f1(hh)}"/>`}}});o+='</g>';
+ return o+`<path d="M1 ${f1(-rb*.62)}L${f1(L-4)} -1.2" stroke="#fff" stroke-opacity="${(.45-w*.3).toFixed(2)}" stroke-width=".8"/></g>`}
+function bitSVG(t,wear,live){wear=clamp(+wear||0,0,100);t=PAL[t]?t:0;const c=PAL[t],id='bc'+t+(live?'L':''),w=wear/100,tri=t<2,dull=x=>mix(x,'#2b2520',w*.6);
+ const G0=28,G1=50,R=22,H=[0,0,9,4,9,16][t],sc=t===3?.6:1,steel=t>=4?c:PAL[t===2?2:0];
+ let defs=lgr(id+'m',[c.m,c.l,c.m,c.d,mix(c.d,'#000000',.5)])+lgr(id+'p',[steel.d,steel.l,steel.m,steel.d])+lgr(id+'s',[steel.m,steel.l,steel.m,steel.d,'#11151a'])+
+  `<radialGradient id="${id}k" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="${t===1?'#ffffff':c.l}"/><stop offset=".45" stop-color="${dull(c.k)}"/><stop offset="1" stop-color="${mix(c.k,'#000000',.55)}"/></radialGradient>`;
+ let body='',sil,nose;
+ const sh=`<ellipse cx="44" cy="59" rx="34" ry="3" fill="#000" opacity=".35"/>`,
+  pin=`<path d="M1 26.5L11 24.5V39.5L1 37.5Z" fill="url(#${id}p)"/>${[2.5,4.6,6.7,8.8].map(x=>`<path d="M${x} ${f1(26.3-x*.2)}l1.2 ${f1(11.4+x*.4)}" stroke="${steel.d}" stroke-width=".7"/>`).join('')}<rect x="10.5" y="19" width="${G0-9}" height="26" rx="1.5" fill="url(#${id}s)" stroke="${steel.d}" stroke-width=".5"/><path d="M12 21.2H${G0}" stroke="#fff" stroke-opacity=".45" stroke-width=".7"/>`;
+ if(tri){// háromgörgős fej: lábak + három kúp (fent, lent, szemből)
+  sil='M18 19L28 12Q36 8 45 11L73 30V34L45 53Q36 56 28 52L18 45Z';nose=70;
+  defs+=lgr(id+'c',[c.l,c.m,c.d,mix(c.d,'#000000',.4)]);
+  body=`<path d="M18 19L28 12Q36 8 45 11L47 53Q36 56 28 52L18 45Z" fill="url(#${id}m)" stroke="${c.d}" stroke-width=".6"/><path d="M22 17Q33 22 44 15M22 47Q33 42 44 49" stroke="${c.d}" stroke-width=".8" fill="none"/><path d="M24 30h10" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/>`+
+   cone(42,15,27,30,9,t,c,id,w)+cone(42,49,-27,30,9,t,c,id,w)+cone(39,32,0,30,11.5,t,c,id,w);
+ }else{// fix vágóelemes fej: acél nyak + korona (ívelt homlok), pengék / bordák / kristályok
+  const pts=(a0,s1)=>{const p=[];for(let i=0;i<16;i++){const f=i*Math.PI/8;p.push(PJ(a0,R,f),PJ(G1,R,f));for(let s=.17;s<=s1+.01;s+=.17)p.push(PJ(G1+H*Math.sin(s*Math.PI/2),R*Math.cos(s*Math.PI/2),f))}return p},
+   FA=s=>G1+H*Math.sin(s*Math.PI/2),FR=s=>R*Math.cos(s*Math.PI/2),vis=(s,p)=>Math.cos(p)*Math.cos(s*Math.PI/2)+1.2*Math.sin(s*Math.PI/2)>.02;
+  sil=hull(pts(G0,sc));nose=f1(FA(sc)+2);
+  const crown=hull(pts(G0+7,sc)),cm=`url(#${id}m)`,fp=[];for(let i=0;i<16;i++)for(let s=0;s<=sc+.01;s+=.2)fp.push(PJ(FA(s),FR(s),i*Math.PI/8));
+  defs+=`<radialGradient id="${id}f" cx=".62" cy=".38" r=".75">${(t===3?[c.l,c.m,c.d]:t===4?['#a9bcd4','#62789a','#26354a']:t===5?[c.l,c.m,c.d]:[mix(c.m,c.d,.3),c.d,mix(c.d,'#000000',.6)]).map((x,i)=>`<stop offset="${i/2}" stop-color="${x}"/>`).join('')}</radialGradient>`;
+  body=`<use href="#${id}h" fill="url(#${id}s)" stroke="${steel.d}" stroke-width=".6"/><path d="${crown}" fill="${cm}" stroke="${c.d}" stroke-width=".6"/><path d="${hull(fp)}" fill="url(#${id}f)" stroke="${c.d}" stroke-width=".6"/>`+""+
+   `<path d="M${PJ(G1,R,-Math.PI/2).map(f1).join(' ')}A${f1(KP*R)} ${R} 0 0 1 ${PJ(G1,R,Math.PI/2).map(f1).join(' ')}" stroke="${c.d}" stroke-opacity=".6" stroke-width=".7" fill="none"/>`;
+  const nb=[0,0,6,9,2,7][t],rot=[0,0,.25,.17,0,.2][t],tw=t===3?0:t===5?0:.9,bl=[];
+  for(let k=0;k<nb;k++){const p0=k*2*Math.PI/nb+rot;bl.push([p0,Math.cos(p0+.4)])}
+  bl.sort((a,b)=>a[1]-b[1]);
+  let bk=0,cut='',hl='';const o_cr=[],blc=t===4?'#ffffff':mix(c.m,c.l,.55);
+  for(const[p0]of bl){const P=[],CU=[];
+   if(t!==5)for(let a=G0+9;a<=G1;a+=(G1-G0-9)/2){const p=p0+(a-G0)/(G1-G0)*.25*tw/.9;if(Math.cos(p)>0)P.push(PJ(a,R+.6,p))}
+   for(let s=0;s<=sc*.95;s+=t===3?.2:.16){const p=p0+.25*tw/.9+s*tw,r=FR(s);if(vis(s,p)){P.push(PJ(FA(s),r+.6,p));if(s>.05)CU.push([PJ(FA(s),r+.9,p-(t===5?0:.15)),s])}}
+   if(t===5){// kristályos vágók: fazettás ibolya szilánkok
+    for(const[q,s]of CU.filter((e,i)=>i%2===0)){const p=p0,dx=Math.cos(s*Math.PI/2)*KP*Math.cos(p)+Math.sin(s*Math.PI/2)*.9,dy=Math.cos(s*Math.PI/2)*Math.sin(p),n=Math.hypot(dx,dy)||1,ux=dx/n,uy=dy/n,L=7.5*(1-w*.4),W=2.4;
+     const T=[q[0]+ux*L,q[1]+uy*L],A=[q[0]+ux*L*.35-uy*W,q[1]+uy*L*.35+ux*W],B=[q[0]+ux*L*.35+uy*W,q[1]+uy*L*.35-ux*W];
+     const Q=`M${f1(q[0])} ${f1(q[1])}`,Tt=T.map(f1).join(' ');o_cr[0]=(o_cr[0]||'')+`${Q}L${A.map(f1).join(' ')}L${Tt}Z`;o_cr[1]=(o_cr[1]||'')+`${Q}L${B.map(f1).join(' ')}L${Tt}Z`;o_cr[2]=(o_cr[2]||'')+`${Q}L${Tt}`}
+    if(P.length>1)body+=`<path d="M${P.map(q=>q.map(f1).join(' ')).join('L')}" stroke="${c.acc}" stroke-opacity="${(.7-w*.4).toFixed(2)}" stroke-width=".6" fill="none"/>`;continue}
+   if(P.length>1){const d='M'+P.map(q=>q.map(f1).join(' ')).join('L');body+=t===3?`<path d="${d}" stroke="#140d06" stroke-opacity=".85" stroke-width="1.5" fill="none" stroke-linecap="round"/>`:(defs+=`<path id="${id}b${++bk}" d="${d}"/>`,'')}
+   if(t===3){for(let i=0;i<4;i++){const s=hash(p0*7+i)*sc*.9,p=p0+(hash(p0*3+i)-.5)*.25;if(vis(s,p)){const q=PJ(FA(s),FR(s)+.6,p);body+=i%2?`<path d="M${f1(q[0])} ${f1(q[1]-1.5)}l.4 1.1 1.1.4-1.1.4-.4 1.1-.4-1.1-1.1-.4 1.1-.4Z" fill="#fff" opacity="${(.95-w*.6).toFixed(2)}"/>`:`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r=".6" fill="${c.ins}" opacity="${(.9-w*.5).toFixed(2)}"/>`}}}
+   else for(const[q,s]of CU){const r=2.1-s*.7;cut+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${f1(r)}"/>`;hl+=`M${f1(q[0]-r*.6)} ${f1(q[1]-r*.5)}a${f1(r*.8)} ${f1(r*.8)} 0 0 1 ${f1(r*1.1)} -${f1(r*.25)}`}}
+  if(bk){const u=a=>{let x='';for(let i=1;i<=bk;i++)x+=`<use href="#${id}b${i}"${a}/>`;return x};body+=`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#000" stroke-opacity=".45" stroke-width="7.2">${u(' x=".7" y=".9"')}</g><g stroke="${blc}" stroke-width="6">${u('')}</g><g stroke="#fff" stroke-opacity="${(.5-w*.3).toFixed(2)}" stroke-width=".6">${u(' x="-.6" y="-.7"')}</g></g>`}
+  if(cut)body+=`<g fill="url(#${id}k)" stroke="${dull(t===4?'#e8f6ff':c.edge)}" stroke-width=".8">${cut}</g><path d="${hl}" stroke="#fff" stroke-opacity="${(.85-w*.6).toFixed(2)}" stroke-width=".5" fill="none"/>`;
+  if(t===3){// szinterelt mátrix szemcsék + belső mag-furat
+   for(let i=0;i<10;i++){const s=hash(i+50)*sc,p=hash(i+70)*6.283;if(vis(s,p)){const q=PJ(FA(s),FR(s),p);body+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r=".45" fill="#fff" opacity="${(.7-w*.4).toFixed(2)}"/>`}}
+   const rc=FR(sc);body+=`<ellipse cx="${f1(FA(sc))}" cy="32" rx="${f1(KP*rc)}" ry="${f1(rc)}" fill="#0b0805" stroke="${c.l}" stroke-width=".8"/><ellipse cx="${f1(FA(sc)+.8)}" cy="32" rx="${f1(KP*rc*.6)}" ry="${f1(rc*.7)}" fill="#1e160c"/>`}
+  if(t===4){// hibrid: két kis görgős kúp a pengék között
+   defs+=lgr(id+'c',['#ffffff',c.m,c.d,'#3b4a60']);for(const g of[-1,1])body+=cone(G1,32+g*14,-g*30,17,5.8,1,c,id,w)}
+  if(t===5){body+=`<ellipse cx="${f1(FA(.85))}" cy="32" rx="9" ry="12" fill="${c.edge}" opacity="${(.35-w*.25).toFixed(2)}" filter="url(#${id}b)"/>`+`<path d="${o_cr[0]}" fill="${dull(c.edge)}"/><path d="${o_cr[1]}" fill="${dull('#5b2a9e')}"/><path d="${o_cr[2]}" stroke="#fff" stroke-opacity="${(.8-w*.5).toFixed(2)}" stroke-width=".4"/>`+
+    `<path d="M${f1(FA(.9)-2)} 29L${f1(FA(1)+7*(1-w*.4))} 32L${f1(FA(.9)-2)} 35Z" fill="${dull('#e9d2ff')}"/><path d="M${f1(FA(.9)-2)} 32L${f1(FA(1)+7*(1-w*.4))} 32L${f1(FA(.9)-2)} 35Z" fill="${dull('#8a4fe0')}"/>`;
+   defs+=`<filter id="${id}b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>`;nose=f1(FA(1)+6)}
+ }
+ let o=`<svg viewBox="0 0 84 64" class="bgs${t===5?' glow':''}"><defs><path id="${id}h" d="${sil}"/><clipPath id="${id}"><use href="#${id}h"/></clipPath><filter id="${id}r" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="${t+3}"/><feColorMatrix values="0 0 0 0 .58  0 0 0 0 .27  0 0 0 0 .09  9 0 0 0 ${(-9*(.8-w*.4)).toFixed(2)}"/></filter><filter id="${id}g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".18 .3" numOctaves="2" seed="${t+11}"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .07  0 0 0 0 .04  7 0 0 0 ${(-7*(.76-w*.34)).toFixed(2)}"/></filter>${defs}</defs>${sh}${pin}${body}`;
+ // forgó csillanás, rozsda és kosz a kopás arányában, szikrák az éppen használt fejen
+ o+=`<g clip-path="url(#${id})"><g class="${live?'bgspin':'bgspin slow'}"><path d="${Array.from({length:8},(_,i)=>`M${i*14-6} 4h5l10 56h-5Z`).join('')}" fill="#fff" opacity="${(.12-w*.08).toFixed(2)}"/></g>`+
+  (w>.02?`<rect x="10" y="4" width="70" height="56" filter="url(#${id}g)" opacity="${(.35+w*.5).toFixed(2)}"/><rect x="10" y="4" width="70" height="56" filter="url(#${id}r)" opacity="${(.2+w*.75).toFixed(2)}"/>`:'')+
+  (w>.55?`<path d="M31 21l4 2 1 3-3 2-3-3ZM54 39l4-2 3 2-1 3-4 1Z" fill="#14100c" opacity=".5"/>`:'')+`</g>`;
+ if(live)o+=`<g class="bgsparks">${[0,1,2,3,4].map(i=>`<circle class="sp sp${i}" cx="${nose}" cy="32" r="${(1+i%2*.5).toFixed(1)}"/>`).join('')}</g>`;
+ return o+'</svg>'}
 BIT.gallery=function(){const mxL=Math.log(HD[HD.length-1][1]);
  const cards=HD.map((h,t)=>{const can=LY.map((l,i)=>HR[i]<=h[1]),n=can.filter(Boolean).length,inst=S.hf===t,sp=S.hs.filter(e=>e[0]===t).length,lock=t>S.u.f,c=PAL[t].edge;
   const strip=LY.map((l,i)=>`<s title="${l[0].split(' (')[0]}: ${HR[i]} MPa${can[i]?' ✔':' ✖'}" style="background:${l[4]};opacity:${can[i]?1:.18}"></s>`).join('');
