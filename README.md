@@ -65,6 +65,9 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.57
+- Workshop: the blueprint is smaller (max 28% of the screen height) and the Upgrade button sticks to the bottom of the scroll area while its card is visible, so it is always reachable; the stats table has right-aligned, tabular number columns.
+
 ## v5.56
 - Cleaner screens: the Storage tab shows big numbers, a bar and a one-line summary, with the explanations folded under "Details" / "Good to know"; the Hall of Fame relic grid is a compact 3-column grid with subdued frames for unknown relics; unaffordable depot upgrade prices are dimmed; small labels on the bottom control panel are easier to read (still without a background behind the panel).
 
