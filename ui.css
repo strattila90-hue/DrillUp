@@ -526,3 +526,7 @@ body.cin .kzw{display:none!important}
 
 .kzw.cmp .kzb canvas,.kzw.cmp .kzs{display:none}.kzw.cmp .kzb{padding:4px 8px 3px}.kzw.cmp .kzf{margin-bottom:2px}
 #stage.kzR #cinBtn{left:178px!important}#stage.kzR #pnBtn{left:224px!important}
+
+/* ===== v5.52: teljesítmény – a mozgó játékkép fölött nincs elmosott háttér (telefonon képkockánként újraszámolná) ===== */
+#stage *,#toast,#stoCard,#srfCard,#awCard{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#cinBtn,#pnBtn,#lgBtn,#lecBtn,.stmb{background:rgba(12,13,15,.78)!important}
