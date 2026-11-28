@@ -65,6 +65,9 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.49
+- Angol nyelv: a „filmes relikvia” üzenet előtagja is lefordítva (az angol mód teljes átnézése – minden képernyő, kártya, felugró üzenet és vászonfelirat – a tulajdonneveken kívül már nem talál magyar szöveget).
+
 ## v5.48
 - Angol nyelv: fordítás a csörlő, a sekély fúrás, a porgenerátor és a vulkánok szövegeihez, valamint néhány régebbi, még magyarul megjelenő üzenethez (hazaérkezés, szabadesés, műhely-tábla, kirakodási tipp).
 - Javítások kódellenőrzés alapján: ha csörlőzés közben új játék indul vagy mentés töltődik be, a régi felhúzás nem írja felül az új állapotot; a raktár-vasút rajza érvénytelen adatnál sem kerülhet végtelen ciklusba, és nem szivárogtatja a vonalvastagságot; csörlőzés közben nem kapcsol be a gyorsvisszatérés-effekt; a hidraulikus lábak egészen kis kiemelésnél sem rajzolódnak fordítva; nincs dupla érkezési üzenet a csörlő után.

@@ -32,6 +32,7 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 ,"Statikus porszemcse-generátor":"Static dust generator","(beépített tartalék)":"(built-in reserve)","Most pihen.":"Resting now."
 });
 W.I18N_LONG=(W.I18N_LONG||[]).concat([
+ [/🎬 FILMES RELIKVIA: /,'🎬 FILM RELIC: '],
  [/⛏ Ilyen sekélyen \(([\d.,]+) m\) nem lehet oldalra fúrni – fúrj mélyebbre \(legalább (\d+) m\), vagy húzasd fel a gépet \(⌂\)\./,'⛏ Too shallow ($1 m) to drill sideways – drill deeper (at least $2 m) or have the machine winched up (⌂).'],
  [/🌀 Porszemcse-generátor tölt: (\d+)% – utána indul a gép\./,'🌀 Dust generator charging: $1% – the machine starts afterwards.'],
  [/^MEGHAJTÁS · (\d+)\/(\d+)$/,'DRIVE · $1/$2'],
