@@ -30,6 +30,12 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 ,"Kirakodás csak a bázison. Tömöríteni bárhol lehet, álló gépnél.":"Unloading only at the base. Compacting works anywhere with the machine stopped."
 ,"🌀 Elfogyott minden üzemanyag – a statikus porszemcse-generátor a levegő porából gyűjt egy kevés üzemanyagot. Töltés után a gép magától továbbindul.":"🌀 All fuel is gone – the static dust generator collects a little fuel from airborne dust. Once charged, the machine moves on by itself."
 ,"Statikus porszemcse-generátor":"Static dust generator","(beépített tartalék)":"(built-in reserve)","Most pihen.":"Resting now."
+,"TŰZ":"FIRE","KÉZI":"MANUAL","ADAGOLÓ":"FEEDER","Tüzel":"Stoke","Szelep":"Valve","Javít":"Repair"
+,"Hideg – tüzelj 🔥":"Cold – stoke 🔥","Melegszik…":"Warming up…","Optimális – teljes teljesítmény":"Optimal – full power"
+,"Szivárgás – tartsd a 🔧 gombot":"Leak – hold 🔧","Túl magas – tartsd a ♨ gombot":"Too high – hold ♨"
+,"🤖 Kazán: AUTOMATA üzem – magától tüzel és szelepet nyit.":"🤖 Boiler: AUTOMATIC mode – stokes and vents by itself."
+,"✋ Kazán: kézi üzem.":"✋ Boiler: manual mode."
+,"Irányváltókar: húzd az irányba; végállásban marad":"Direction lever: push towards a direction; latches at the end stop"
 });
 W.I18N_LONG=(W.I18N_LONG||[]).concat([
  [/🎬 FILMES RELIKVIA: /,'🎬 FILM RELIC: '],

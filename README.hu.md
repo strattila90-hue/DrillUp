@@ -65,6 +65,11 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.50
+- Rozsdás, régi irányváltókar a joystick helyett: rozsdás, szegecselt vaslap kereszt alakú vezetőnyílással, csapágy és vasrúd egy kopott réz gömbfogantyúig (végálláson a retesz továbbra is világít); a kezelés ugyanaz.
+- Kazánablak: a kazán kijelzője és vezérlője egyetlen sárgaréz keretes ablakban – analóg nyomásmérő (0–24 bar, zöld üzemi sáv, piros veszélyzóna, túlnyomásnál remegő mutató), izzó tűz-sáv, állapotszöveg és valódi gombok: Tüzel, Szelep (nyomva tartva), Javít (nyomva tartva, csak ha kell) és AUTO. Az automata üzem (alapból bekapcsolva, egy koppintással váltható) magától tüzel és szelepet nyit, így a gép felügyelet nélkül és bezárt appnál is egyenletesen megy. A régi kerek 🔥/♨/🔧 gombok és a vászonra rajzolt kártya megszűnt.
+- Kevesebb akadás: telefonon/táblán közepes minőségről indul, és csak tartósan sima futás után lép feljebb; már ~45 kép/mp alatt visszavesz. Offline / gyenge hálózat (böngészős változat): ha a hálózat 2,5 mp alatt nem válaszol, a tárolt példány töltődik be, így gyenge kapcsolatnál nem akad meg az indulás.
+
 ## v5.49
 - Angol nyelv: a „filmes relikvia” üzenet előtagja is lefordítva (az angol mód teljes átnézése – minden képernyő, kártya, felugró üzenet és vászonfelirat – a tulajdonneveken kívül már nem talál magyar szöveget).
 

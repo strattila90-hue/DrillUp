@@ -15,7 +15,7 @@ W.BL=[['Kézi kazán',0,0,5,0,0],['Biztonsági szelepes kazán',1,0,4,0,4e5],['N
 const BAR=16; // 1,0 névleges nyomás = 16 bar (kijelzés)
 const STM={held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst:0,
  st(){if(typeof S==='undefined'||!S)return null;let o=S.kz;if(!o||typeof o!=='object'||Array.isArray(o))o=S.kz={};
-  const n=(k,v)=>{if(!isFinite(o[k]))o[k]=v};n('p',.7);n('f',.6);o.lk=o.lk?1:0;o.p=cl(o.p,0,1.5);o.f=cl(o.f,0,1);
+  const n=(k,v)=>{if(!isFinite(o[k]))o[k]=v};n('p',.7);n('f',.6);o.lk=o.lk?1:0;o.au=o.au===undefined?1:(o.au?1:0);o.p=cl(o.p,0,1.5);o.f=cl(o.f,0,1);
   if(S.u&&typeof S.u==='object'&&!isFinite(S.u.b))S.u.b=0;return o},
  lv(){try{return cl((S.u&&S.u.b)|0,0,BL.length-1)}catch(e){return 0}},
  B(){return BL[STM.lv()]},
@@ -32,9 +32,11 @@ const STM={held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst
    pr.push({t:'du',x,y,vx:(o.vx||0)+(Math.random()-.5)*(o.sp||1.2),vy:(o.vy==null?-2.4:o.vy)+(Math.random()-.5)*.8,l:l0,L0:l0,r0:o.r||(3+Math.random()*3),col:o.col||'232,235,240'})}},
  spark(a,b,n){if(typeof pr==='undefined'||!Array.isArray(pr))return;for(let i=0;i<n;i++){const[x,y]=STM.wp(a,b);pr.push({t:'sp',x,y,vx:(Math.random()-.3)*5,vy:-1-Math.random()*4,l:.3+Math.random()*.4})}},
  // ---- játékos műveletek ----
- stoke(){const o=STM.st();if(!o||STM.B()[2]===2)return;if(Date.now()-STM.sc<450)return;STM.sc=Date.now();
-  if(S.fuel<=1e-6){try{toast('⛽ Nincs mit a tűzre vetni – üres a tank.')}catch(e){}return}
-  o.f=cl(o.f+.28,0,1);STM.spark(-6.8,.9,6);STM.puff(-11.15,-2.4,2,{col:'90,90,95',vy:-1.8,r:3,l:1.6});try{clank(.18)}catch(e){}if(W.navigator&&navigator.vibrate)try{navigator.vibrate(15)}catch(e){}},
+ stoke(auto){const o=STM.st();if(!o||STM.B()[2]===2)return;if(!auto){if(Date.now()-STM.sc<450)return;STM.sc=Date.now()}
+  if(S.fuel<=1e-6){if(!auto)try{toast('⛽ Nincs mit a tűzre vetni – üres a tank.')}catch(e){}return}
+  o.f=cl(o.f+.28,0,1);STM.spark(-6.8,.9,6);STM.puff(-11.15,-2.4,2,{col:'90,90,95',vy:-1.8,r:3,l:1.6});try{clank(auto?.09:.18)}catch(e){}if(!auto&&W.navigator&&navigator.vibrate)try{navigator.vibrate(15)}catch(e){}},
+ // automata üzemmód (S.kz.au): magától tüzel és szelepet nyit – a gép felügyelet nélkül (a háttérben, offline) is egyenletesen megy
+ auto(v){const o=STM.st();if(!o)return;o.au=v==null?(o.au?0:1):(v?1:0);try{beep(o.au?760:420,.05,.04,'sine');toast(o.au?'🤖 Kazán: AUTOMATA üzem – magától tüzel és szelepet nyit.':'✋ Kazán: kézi üzem.')}catch(e){}try{STM.ui(true)}catch(e){}},
  ventDown(){const o=STM.st();if(!o)return;STM.held=1;o.p=Math.max(0,o.p-.05);try{aInit()}catch(e){}},
  ventUp(){STM.held=0},
  repDown(){STM.rh=1;try{aInit()}catch(e){}},
@@ -52,7 +54,8 @@ const STM={held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst
    if(B[4]){STM.sl+=dt;if(STM.sl>10){STM.sl=0;o.lk=0;try{msg('🤖 Az intelligens kazánvezérlő lezárta a szivárgást.',true)}catch(e){}}}else STM.sl=0}
   else STM.sl=0;
   // szelepek: kézi (nyomva tartva), biztonsági túlnyomás-szelep, nyomásszabályozó
-  let vent=0;if(STM.held)vent=.7;
+  STM.ast=(STM.ast||0)-dt;if(o.au&&en&&B[2]<2&&o.f<.42&&!o.lk&&STM.ast<=0){STM.ast=1.1;STM.stoke(true)}
+  let vent=0;if(STM.held)vent=.7;if(o.au&&o.p>1.0)vent=Math.max(vent,.3+Math.min(.5,(o.p-1)*3));
   if(B[1]===1){if(o.p>1.12)STM.rl=1;if(o.p<1.02)STM.rl=0;if(STM.rl)vent=Math.max(vent,.5)}
   else if(B[1]===2&&o.p>.98)vent=Math.max(vent,.35+Math.min(.4,(o.p-.98)*3));
   if(vent>0&&o.p>.05){o.p=Math.max(0,o.p-vent*dt);STM.vl+=(1-STM.vl)*Math.min(1,dt*10);if(Math.random()<dt*14)STM.puff(-9.4,-2.4,1,{vy:-3.2,sp:1.4,r:4+Math.random()*3,l:1.5})}
@@ -82,7 +85,7 @@ const STM={held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst
    A.ch.fl.frequency.setValueAtTime((S.u.d>=2?150:230)+130*L*pw,t);A.ch.g.gain.cancelScheduledValues(t);A.ch.g.gain.setValueAtTime(0,t);A.ch.g.gain.linearRampToValueAtTime((.1+.2*L)*pw*v,t+.025);A.ch.g.gain.exponentialRampToValueAtTime(.001,t+.16)}
   else if(!run&&STM.ch<=0)STM.ch=.3},
  // ---- kezelőfelület: kerek gombok a játéktér bal alsó részén (a 🎬 👁 📖 🎓 gombok után, 184 px-től) ----
- btns(){if(typeof document==='undefined'||!document.getElementById)return;const st=document.getElementById('stage');if(!st)return;
+ btns(){if(typeof document==='undefined'||!document.getElementById)return;const st=document.getElementById('stage');if(!st)return;if(STM.ui())return;
   if(!document.getElementById('stmF')){const mk=(id,ic,lab,l)=>{const b=document.createElement('button');b.id=id;b.className='stmb';b.setAttribute('aria-label',lab);b.textContent=ic;b.style.left=l+'px';st.appendChild(b);return b};
    const f=mk('stmF','🔥','Tüzelés',184),v=mk('stmV','♨','Szelep (nyomva tartva)',228),r=mk('stmR','🔧','Javítás (nyomva tartva)',272);
    const ev=(b,dn,up)=>{b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{b.setPointerCapture(e.pointerId)}catch(x){}dn()});['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,e=>{e.stopPropagation();up()}))};
@@ -90,8 +93,52 @@ const STM={held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst
   const on=STM.active()&&!(W.CIN&&CIN.on),o=STM.st(),B=STM.B(),f=document.getElementById('stmF'),v=document.getElementById('stmV'),r=document.getElementById('stmR');
   f.style.display=on&&B[2]<2?'':'none';v.style.display=on?'':'none';r.style.display=on&&STM.faults()?'':'none';
   if(o){v.classList.toggle('hot',o.p>1.0);v.classList.toggle('on',!!STM.held);f.classList.toggle('low',o.f<.2);const nd=STM.need();r.style.setProperty('--p',(nd>0?Math.round(100*cl(STM.rp/nd,0,1)):0)+'%')}},
+ // ---- kazánablak: kijelző + vezérlő egyetlen, sárgaréz keretes ablakban (nyomásmérő, tűz-sáv, állapot, Tüzel / Szelep / Javítás / AUTO) ----
+ W:null,
+ ui(force){if(typeof document==='undefined'||!document.getElementById)return false;const st=document.getElementById('stage');if(!st)return false;let w=document.getElementById('kzW');
+  if(!w){w=document.createElement('div');w.id='kzW';w.className='kzw';
+   w.innerHTML='<div class="kzh"><span class="kzt">♨ KAZÁN</span><b id="kzP">–</b><button class="kzx" aria-label="Bezár">✕</button></div>'+
+    '<div class="kzb"><canvas id="kzD" width="128" height="128"></canvas><div class="kzr"><div class="kzl"><span>TŰZ</span><em id="kzFL"></em></div><div class="kzf"><i id="kzF"></i></div><div class="kzs" id="kzS"></div></div></div>'+
+    '<div class="kzbt"><button id="kzBF" class="kzk"><span>🔥</span>Tüzel</button><button id="kzBV" class="kzk"><span>♨</span>Szelep</button><button id="kzBR" class="kzk"><span>🔧</span>Javít</button><button id="kzBA" class="kzk kza"><i></i>AUTO</button></div>';
+   st.appendChild(w);
+   const ev=(id,dn,up)=>{const b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(b.disabled)return;try{b.setPointerCapture(e.pointerId)}catch(x){}b.classList.add('dn');dn()});['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,e=>{e.stopPropagation();b.classList.remove('dn');up&&up()}))};
+   ev('kzBF',()=>STM.stoke());ev('kzBV',()=>STM.ventDown(),()=>STM.ventUp());ev('kzBR',()=>STM.repDown(),()=>STM.repUp());ev('kzBA',()=>STM.auto());
+   w.querySelector('.kzx').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{PN.set('kz',0)}catch(x){}STM.ui(true)})}
+  STM.W=w;const o=STM.st(),B=STM.B(),on=!!o&&STM.active()&&!(W.CIN&&CIN.on)&&!(W.PN&&!PN.vis('kz'));
+  for(const id of['stmF','stmV','stmR']){const b=document.getElementById(id);if(b)b.style.display='none'}
+  w.style.display=on?'':'none';if(!on)return true;
+  // hely: a páncél-kijelző alatt (a játéktér bal oldalán)
+  try{const cv=document.getElementById('cv'),hr=W.PN?PN.rc('hull'):null;const top=Math.round((cv?cv.offsetTop:0)+(hr?hr.y+hr.h+8:104));if(w._t!==top){w._t=top;w.style.top=top+'px'}
+   // kis kijelzőn tömör nézet (tárcsa nélkül), hogy ne lógjon a kamera / kijelző gombokra
+   const rb=document.getElementById('cinBtn')||document.getElementById('pnBtn');if(rb){const lim=(st.classList.contains('kzR')?(rb._t0||rb.offsetTop):rb.offsetTop)-6;if(!st.classList.contains('kzR'))rb._t0=rb.offsetTop;const cmp=top+128>lim;w.classList.toggle('cmp',cmp);st.classList.toggle('kzR',top+w.offsetHeight>lim)}}catch(e){}
+  const pb=(o.p*BAR).toFixed(1).replace('.',',')+' bar',pc=o.p>1.2?'#ff5a45':o.p>1?'#f0b83a':o.p<.4?'#6cc4ff':'#7cf09a';const P=document.getElementById('kzP');if(P.textContent!==pb)P.textContent=pb;P.style.color=pc;
+  document.getElementById('kzF').style.width=Math.round(o.f*100)+'%';
+  const FL=document.getElementById('kzFL'),fl=B[2]===2?'ADAGOLÓ':o.au?'AUTO':'KÉZI';if(FL.textContent!==fl)FL.textContent=fl;
+  const hot=o.p>1.05&&B[1]<1,hint=o.lk?['Szivárgás – tartsd a 🔧 gombot','#ff5a45']:hot?['Túl magas – tartsd a ♨ gombot','#ff9a30']:o.p<.45?[B[2]===2||o.au?'Melegszik…':'Hideg – tüzelj 🔥','#6cc4ff']:['Optimális – teljes teljesítmény','#7cf09a'];
+  const Sx=document.getElementById('kzS');if(Sx.textContent!==hint[0])Sx.textContent=hint[0];Sx.style.color=hint[1];
+  w.classList.toggle('alarm',!!(hot||o.lk));
+  const bF=document.getElementById('kzBF'),bV=document.getElementById('kzBV'),bR=document.getElementById('kzBR'),bA=document.getElementById('kzBA'),flt=STM.faults();
+  bF.disabled=B[2]===2;bF.classList.toggle('low',o.f<.25&&B[2]<2&&!o.au);bV.classList.toggle('hot',o.p>1.0);bV.classList.toggle('on',!!STM.held);
+  bR.style.display=flt?'':'none';bF.style.display=flt?'none':'';const nd=STM.need();bR.style.setProperty('--p',(nd>0?Math.round(100*cl(STM.rp/nd,0,1)):0)+'%');
+  bA.classList.toggle('on',!!o.au);
+  return true},
+ // a nyomásmérő (kis vászon, csak változáskor rajzolva)
+ dial(ts){const c=STM.W&&STM.W.style.display!=='none'&&document.getElementById('kzD');if(!c)return;const o=STM.st();if(!o)return;
+  const sh=o.p>1?Math.sin(ts/40)*.02*Math.min(1,(o.p-1)*4):0,v=cl(o.p/1.5,0,1)+sh,key=String(Math.round(v*300));if(c._k===key)return;c._k=key;
+  const x=c.getContext('2d'),W2=c.width,R=W2/2;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W2,W2);x.translate(R,R);
+  let g=x.createRadialGradient(-R*.3,-R*.3,R*.1,0,0,R);g.addColorStop(0,'#f6e2a8');g.addColorStop(.55,'#b8862f');g.addColorStop(1,'#5a3a12');x.fillStyle=g;x.beginPath();x.arc(0,0,R-1,0,7);x.fill();
+  g=x.createRadialGradient(-R*.2,-R*.25,R*.05,0,0,R*.8);g.addColorStop(0,'#fffaf0');g.addColorStop(1,'#d9ceb4');x.fillStyle=g;x.beginPath();x.arc(0,0,R*.8,0,7);x.fill();
+  const A0=Math.PI*.75,AS=Math.PI*1.5,ang=f=>A0+AS*f;
+  x.lineWidth=R*.09;x.strokeStyle='#cf3b2a';x.beginPath();x.arc(0,0,R*.66,ang(1.05/1.5),ang(1));x.stroke();x.strokeStyle='#3f9a4c';x.beginPath();x.arc(0,0,R*.66,ang(.6/1.5),ang(1/1.5));x.stroke();
+  x.strokeStyle='#2a2118';x.fillStyle='#2a2118';x.textAlign='center';x.textBaseline='middle';x.font='bold '+Math.round(R*.2)+'px Georgia';
+  for(let i=0;i<=24;i+=2){const a=ang(i/24),big=i%8===0;x.lineWidth=big?R*.045:R*.025;x.beginPath();x.moveTo(Math.cos(a)*R*.76,Math.sin(a)*R*.76);x.lineTo(Math.cos(a)*R*(big?.6:.68),Math.sin(a)*R*(big?.6:.68));x.stroke();if(big)x.fillText(String(i),Math.cos(a)*R*.46,Math.sin(a)*R*.46)}
+  x.font=Math.round(R*.15)+'px Georgia';x.fillText('bar',0,R*.42);
+  const a=ang(v);x.save();x.rotate(a);x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=R*.06;x.shadowOffsetY=R*.03;x.fillStyle='#1b1410';x.beginPath();x.moveTo(-R*.14,-R*.035);x.lineTo(R*.72,0);x.lineTo(-R*.14,R*.035);x.closePath();x.fill();x.restore();
+  g=x.createRadialGradient(-R*.03,-R*.03,0,0,0,R*.12);g.addColorStop(0,'#f2d38a');g.addColorStop(1,'#6a4612');x.fillStyle=g;x.beginPath();x.arc(0,0,R*.11,0,7);x.fill();
+  x.fillStyle='rgba(255,255,255,.18)';x.beginPath();x.ellipse(-R*.2,-R*.35,R*.45,R*.2,-.5,0,7);x.fill()},
+
  // ---- kijelző: kártya a páncél-kártya alatt ----
- hud(V){if(!STM.active()||(W.PN&&!PN.vis('kz'))||(W.CIN&&CIN.on))return;const o=STM.st();if(!o)return;const x=V.x,B=STM.B(),hr=W.PN?PN.rc('hull'):null,X=6,Y=hr?hr.y+hr.h+6:104,w=122,h=58;
+ hud(V){if(STM.W)return;if(!STM.active()||(W.PN&&!PN.vis('kz'))||(W.CIN&&CIN.on))return;const o=STM.st();if(!o)return;const x=V.x,B=STM.B(),hr=W.PN?PN.rc('hull'):null,X=6,Y=hr?hr.y+hr.h+6:104,w=122,h=58;
   if(W.PN)PN.reg('kz',X,Y,w,h);
   const hot=o.p>1.05&&B[1]<1,bl=(hot||o.lk)&&Math.floor(V.ts/280)%2===0;x.save();x.fillStyle='rgba(8,10,12,.97)';x.strokeStyle=bl?'#ff4a3a':'rgba(255,255,255,.18)';x.lineWidth=1;x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,6):x.rect(X,Y,w,h);x.fill();x.stroke();
   x.textBaseline='alphabetic';x.textAlign='left';x.font='bold 9px Georgia';x.fillStyle='#cdbfa8';x.fillText('♨ KAZÁN',X+8,Y+12);x.textAlign='right';x.font='bold 11px Georgia';x.fillStyle=o.p>1.2?'#ff5a45':o.p>1?'#f0b83a':'#58e07c';x.fillText((o.p*BAR).toFixed(1).replace('.',',')+' bar',X+w-20,Y+12);
@@ -121,7 +168,7 @@ const STM={held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst
 W.STM=STM;
 if(W.on){
  on('sim',real=>{try{if(real>=5)STM.away();else STM.step(Math.min(real,1))}catch(e){if(W.DBG)DBG.err='steam: '+(e.message||e)}});
- on('frame',dt=>{try{STM.bt+=dt;if(STM.bt>.25){STM.bt=0;STM.btns()}STM.aud(Math.min(dt,.1))}catch(e){if(W.DBG)DBG.err='steam: '+(e.message||e)}});
+ on('frame',dt=>{try{STM.bt+=dt;if(STM.bt>.25){STM.bt=0;STM.btns()}STM.dt2=(STM.dt2||0)+dt;if(STM.dt2>.08){STM.dt2=0;STM.dial(performance.now())}STM.aud(Math.min(dt,.1))}catch(e){if(W.DBG)DBG.err='steam: '+(e.message||e)}});
  on('hud',V=>{try{STM.hud(V)}catch(e){if(W.DBG)DBG.err='steam: '+(e.message||e)}});
 }
 if(W.setTimeout)setTimeout(()=>{try{if(W.PN&&PN.NAMES&&!PN.NAMES.kz)PN.NAMES.kz=['♨','Kazán-kijelző'];STM.st()}catch(e){}},0);
