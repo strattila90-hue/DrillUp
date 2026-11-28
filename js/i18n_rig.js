@@ -16,8 +16,27 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "🔩 Az első csövet kell felcsavarni a fúrófejjel.":"🔩 Make up the first pipe with the bit.","🔩 A szakasz kész – csavarj fel új csövet.":"🔩 Stage done – make up a new pipe.",
 "Építsd fel az állomást, vegyél csöveket, és csavard fel az elsőt a fúrófejjel.":"Build the station, buy pipes and make up the first one with the bit.",
 "⚠ Beragadt a szál a furadéktól – 35 t túlhúzással kiszabadítva. Növeld az iszapáramot!":"⚠ The string got stuck in cuttings – freed with 35 t overpull. Increase the mud flow!"
+,"☀ Hazaértél a bázisra!":"☀ You are back at the base!"
+,"⚠ Szabadesés! Az automata fékasszisztens lassít a talaj közelében (a ZUHANÓFÉK gombbal te is fékezhetsz – a gép a fékezés közben is tovább süllyed).":"⚠ Free fall! The automatic brake assist slows you near the bottom (you can also brake with the FALL BRAKE button – the machine keeps sinking while braking)."
+,"A magma a felszín alatti olvadt kőzet; amint a felszínre ér, lávának":"Magma is molten rock below the surface; once it reaches the surface"
+,"nevezzük.":"we call it lava."
+,"DRILL UP MŰHELY":"DRILL UP WORKSHOP"
+,"rétegvulkán (sztratovulkán)":"stratovolcano","pajzsvulkán":"shield volcano"
+,"🪝 CSÖRLŐ · FELHÚZÁS":"🪝 WINCH · HAULING UP"
+,"🪝 A csörlő éppen húzza a gépet…":"🪝 The winch is hauling the machine up…"
+,"🪝 Csörlő: a daru drótkötele a farkánál fogva felhúzza a gépet az indítóálláshoz…":"🪝 Winch: the crane's steel cable grabs the machine by the tail and hauls it up to the launch pad…"
+,"🪝 A gép a felszínen, az indítóálláson.":"🪝 The machine is on the surface, at the launch pad."
+,"Fúrási és haladási teljesítmény, üzemanyagfajta.":"Drilling and travel power, fuel type."
+,"Kirakodás csak a bázison. Tömöríteni bárhol lehet, álló gépnél.":"Unloading only at the base. Compacting works anywhere with the machine stopped."
+,"🌀 Elfogyott minden üzemanyag – a statikus porszemcse-generátor a levegő porából gyűjt egy kevés üzemanyagot. Töltés után a gép magától továbbindul.":"🌀 All fuel is gone – the static dust generator collects a little fuel from airborne dust. Once charged, the machine moves on by itself."
+,"Statikus porszemcse-generátor":"Static dust generator","(beépített tartalék)":"(built-in reserve)","Most pihen.":"Resting now."
 });
 W.I18N_LONG=(W.I18N_LONG||[]).concat([
+ [/⛏ Ilyen sekélyen \(([\d.,]+) m\) nem lehet oldalra fúrni – fúrj mélyebbre \(legalább (\d+) m\), vagy húzasd fel a gépet \(⌂\)\./,'⛏ Too shallow ($1 m) to drill sideways – drill deeper (at least $2 m) or have the machine winched up (⌂).'],
+ [/🌀 Porszemcse-generátor tölt: (\d+)% – utána indul a gép\./,'🌀 Dust generator charging: $1% – the machine starts afterwards.'],
+ [/^MEGHAJTÁS · (\d+)\/(\d+)$/,'DRIVE · $1/$2'],
+ [/Ha minden üzemanyag elfogyott, a levegő porszemcséiből nagyon kevés üzemanyagot gyűjt \(a tank ([\d.,]+)%-áig\), így a gép sosem ragad be\./,'When every fuel source is exhausted, it gathers a tiny amount of fuel from airborne dust (up to $1% of the tank), so the machine never gets stuck.'],
+ [/Most dolgozik: (\d+)%/,'Working now: $1%'],
  [/^Felvétel · (.+) Ft$/,'Hire · $1 Ft'],[/^Fejlesztés · (.+) Ft$/,'Upgrade · $1 Ft'],[/^(\d)\. szint (★+)$/,'level $1 $2'],
  [/🏗 A felszínre csak az indítóállásnál lehet kijönni: fúrj vízszintesen a platform alá \((jobbra ▶|◀ balra) (\d+) m\)(, vagy menj haza \(⌂\))?\./,(m,a,b,c)=>'🏗 You can only surface at the launch pad: drill sideways to below it ('+(a[0]==='j'?'right ▶':'◀ left')+' '+b+' m)'+(c?', or go home (⌂)':'')+'.'],
  [/🏗 Fúrni csak az indítóállásról lehet: állj rá a platformra \((jobbra ▶|◀ balra) (\d+) m\), ott a daru fúrási helyzetbe emeli a gépet\./,(m,a,b)=>'🏗 You can only drill from the launch pad: drive onto it ('+(a[0]==='j'?'right ▶':'◀ left')+' '+b+' m), the crane will lift the machine into drilling position.'],

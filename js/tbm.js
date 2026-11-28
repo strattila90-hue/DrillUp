@@ -27,7 +27,7 @@ const TBM={u:1,cu:1,lt:0,
   else if(TBM.mv&&u===tg){TBM.mv=0;if(typeof clank==='function')clank(.5);if(typeof hiss==='function')setTimeout(()=>{try{hiss(.22)}catch(e){}},120)}}catch(e){}},
  // a kiereszkedő futómű hidraulikus lábai (a test koordinátáiban; L = kiemelés m-ben)
  legs(x,o,L){if(!(L>.01))return;const ts=o.ts||0;
-  for(const lx of[-9.7,-6.5,-3.3]){const top=1.62,bot=1.22+L,bl=Math.min(.7,(bot-top)*.5);
+  for(const lx of[-9.7,-6.5,-3.3]){const top=1.62,bot=1.22+L;if(bot<=top+.05)continue;const bl=Math.min(.7,(bot-top)*.5);
    // csuklós felső tartó a hajótesten
    x.fillStyle='#2a2d32';x.beginPath();if(x.roundRect)x.roundRect(lx-.34,top-.12,.68,.26,.06);else x.rect(lx-.34,top-.12,.68,.26);x.fill();
    // henger (barrel) + krómozott dugattyúrúd

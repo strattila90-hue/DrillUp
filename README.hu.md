@@ -65,6 +65,10 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.48
+- Angol nyelv: fordítás a csörlő, a sekély fúrás, a porgenerátor és a vulkánok szövegeihez, valamint néhány régebbi, még magyarul megjelenő üzenethez (hazaérkezés, szabadesés, műhely-tábla, kirakodási tipp).
+- Javítások kódellenőrzés alapján: ha csörlőzés közben új játék indul vagy mentés töltődik be, a régi felhúzás nem írja felül az új állapotot; a raktár-vasút rajza érvénytelen adatnál sem kerülhet végtelen ciklusba, és nem szivárogtatja a vonalvastagságot; csörlőzés közben nem kapcsol be a gyorsvisszatérés-effekt; a hidraulikus lábak egészen kis kiemelésnél sem rajzolódnak fordítva; nincs dupla érkezési üzenet a csörlő után.
+
 ## v5.47
 - A csörlős felhúzás túléli a játék bezárását: az állapot mentésre kerül, újratöltés után a csörlő onnan folytatja, ahol a gép van (korábban a régi hazaút-logika visszaküldhette lefelé).
 - Teljesítmény: közepes minőségen a gép körvonala 8 helyett 4 átlós eltolással készül (fele annyi teljes rétegrajz, látványban ugyanaz).

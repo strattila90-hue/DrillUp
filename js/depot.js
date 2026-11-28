@@ -209,8 +209,8 @@ if(W.on){
   // sín
   // a sín és a vonat a terepen fut (a dombokon is), nem a lapos alapszinten
   const H=W.HILL,gy=m=>Ys-(H?H.E(m)-H.e0:0)*K,ga=m=>H?Math.atan(H.g(m)):0;
-  const a=Math.max(-20,X(10)),b=Math.min(V.w+20,X(700));if(b>a){const m0=V.rx+(a-V.cx)/K,m1=V.rx+(b-V.cx)/K;x.strokeStyle='#2b2b2e';x.lineWidth=3;x.beginPath();for(let m=m0;;m+=1.6){const mm=Math.min(m,m1);const yy=gy(mm)-2.5;m===m0?x.moveTo(X(mm),yy):x.lineTo(X(mm),yy);if(mm>=m1)break}x.stroke();
-   x.fillStyle='#5a4630';for(let m=Math.ceil(m0/1.6)*1.6;X(m)<b;m+=1.6)x.fillRect(X(m),gy(m)-5,4,6)}
+  const a=Math.max(-20,X(10)),b=Math.min(V.w+20,X(700));const m0=V.rx+(a-V.cx)/K,m1=V.rx+(b-V.cx)/K;if(b>a&&isFinite(m0)&&isFinite(m1)&&m1>m0&&m1-m0<1e4){x.save();x.strokeStyle='#2b2b2e';x.lineWidth=3;x.beginPath();for(let m=m0;;m+=1.6){const mm=Math.min(m,m1);const yy=gy(mm)-2.5;m===m0?x.moveTo(X(mm),yy):x.lineTo(X(mm),yy);if(mm>=m1)break}x.stroke();
+   x.fillStyle='#5a4630';for(let m=Math.ceil(m0/1.6)*1.6;m<=m1;m+=1.6)x.fillRect(X(m),gy(m)-5,4,6);x.restore()}
   // depó-épület
   const dx=X(22);if(dx>-200&&dx<V.w+60){x.fillStyle='#6b6f78';x.fillRect(dx,Ys-58,110,54);x.fillStyle='#4a4d54';x.beginPath();x.moveTo(dx-6,Ys-58);x.lineTo(dx+55,Ys-74);x.lineTo(dx+116,Ys-58);x.fill();x.fillStyle='#8a6a3a';const f=Math.min(1,DEP.stock()/val('s'));x.fillRect(dx+8,Ys-12-40*f,94,40*f+8)}
   // vonat
