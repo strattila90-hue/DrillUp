@@ -65,6 +65,9 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.52
+- Simább futás telefonon: a játékkép fölötti kerek gombok (kamera, kijelzők, platform, tanulás) és a felugró üzenetek nem használnak elmosott hátteret a mozgó kép fölött (a GPU-nak ezeket képkockánként újra kellett mosnia); helyette kicsit átlátszatlanabb hátteret kaptak. A fő játékvászon átlátszatlan, így a böngészőnek nem kell a lap alá keverni.
+
 ## v5.51
 - Nyitott világ: bárhol lehet fúrni, nem csak az indítóállásról (a beépített hidraulikus felállító mindenhol felállítja a gépet), így mindkét oldali vulkán elérhető. A csörlő a gépet ott, ahol van, egyenesen a terep valódi felszínére húzza fel (dombon is); a daru ott fekteti le, a ⌂ innen a felszínen vezet haza.
 - Sandbox mód (Beállítások → 🧪): szabad játék külön mentéssel – minden fejlesztés a csúcson, korlátlan pénz és üzemanyag, a páncél nem sérül. A normál játék félrekerül, és pontosan ott folytatódik, ahol abbahagytad; a sandbox-világ is megmarad.

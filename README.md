@@ -65,6 +65,9 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.52
+- Smoother on phones: the round in-game buttons (camera, panels, pad, lecture) and the toasts no longer use a blurred backdrop over the moving game picture (the GPU had to re-blur those areas every frame); they get a slightly more opaque background instead. The main game canvas is opaque, so the browser does not have to blend it with the page underneath.
+
 ## v5.51
 - Open world: you can drill anywhere, not only from the launch pad (the built-in hydraulic erector stands the machine up wherever it is), so the volcanoes on both sides are reachable. The recovery winch now hauls the machine straight up where it is, to the actual terrain surface (also on hills); the crane then lays it down there, and ⌂ leads home over the surface.
 - Sandbox mode (Settings → 🧪): free play with a separate save – every upgrade maxed, unlimited money and fuel, no armour damage. Your normal game is set aside and continues exactly where you left it; the sandbox world is kept too.
