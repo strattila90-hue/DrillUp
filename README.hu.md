@@ -65,6 +65,10 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.47
+- A csörlős felhúzás túléli a játék bezárását: az állapot mentésre kerül, újratöltés után a csörlő onnan folytatja, ahol a gép van (korábban a régi hazaút-logika visszaküldhette lefelé).
+- Teljesítmény: közepes minőségen a gép körvonala 8 helyett 4 átlós eltolással készül (fele annyi teljes rétegrajz, látványban ugyanaz).
+
 ## v5.46
 - Teljesítmény: a teljes képes ragyogás (csak magas minőségen) a lekicsinyített fényréteget csak minden 3. képkockán frissíti a teljes kép képkockánkénti visszaolvasása helyett (kb. harmadára csökkent a költsége), a számformázás pedig gyorsítótárazott formázókat használ (eddig minden hívásnál – képkockánként többször – újat épített).
 

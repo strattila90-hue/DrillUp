@@ -14,7 +14,7 @@ const WIN={seq:null,
  // indítás: true = átvette az irányítást
  start(){try{if(typeof S==='undefined'||!(S.depth>0)||WIN.seq)return !!WIN.seq;if(W.NET&&NET.falling)return false;
   const X=W.PAD?PAD.X:0,dist=Math.hypot(S.x-X,S.depth),dur=cl(3+dist/450,3,10)*1000;
-  WIN.seq={t0:Date.now(),dur,x0:S.x,d0:S.depth,p:0};
+  WIN.seq={t0:Date.now(),dur,x0:S.x,d0:S.depth,p:0};S.win=1;
   try{if(W.ARC)ARC.pl=null}catch(e){}
   // a gép a horgon orral lefelé lóg: a "D" irány képe (függőleges, a fej lent)
   S.tr=[['U',S.depth]];S.st='H';S.mode='';if(W.HYD)HYD.pose=1;
@@ -23,9 +23,12 @@ const WIN={seq:null,
   return true}catch(e){WIN.seq=null;return false}},
  snd(d){try{if(typeof hiss==='function')hiss(.35);if(typeof clank==='function')clank(.55);if(W.MX&&MX.hum)MX.hum(70,120,Math.min(9,d),.1,9,.2)}catch(e){}},
  // a step() elején hívja: igaz = a csörlő mozgatja a gépet
- step(dt){const q=WIN.seq;if(!q)return false;q.p=cl((Date.now()-q.t0)/q.dur,0,1);const e=ease(q.p),X=W.PAD?PAD.X:0;
+ step(dt){let q=WIN.seq;
+  // mentésből visszatöltve (a csörlőzés közben bezárt játék): onnan folytatja, ahol a gép van
+  if(!q&&S.win){if(S.st==='H'&&S.depth>0){S.win=0;WIN.start();q=WIN.seq}else if(S.depth<=0){S.win=0;if(S.st==='H'){S.tr=[];S.st='idle';S.mode=''}}}
+  if(!q)return false;q.p=cl((Date.now()-q.t0)/q.dur,0,1);const e=ease(q.p),X=W.PAD?PAD.X:0;
   S.mode='';S.depth=q.d0*(1-e);S.x=q.x0+(X-q.x0)*e;if(S.tr[0])S.tr[0][1]=S.depth;
-  if(q.p>=1){WIN.seq=null;S.depth=0;S.x=X;S.tr=[];
+  if(q.p>=1){WIN.seq=null;S.win=0;S.depth=0;S.x=X;S.tr=[];
    try{if(typeof clank==='function')clank(.6);if(typeof hiss==='function')hiss(.3)}catch(e){}
    // a daru vízszintesre forgatja és a platformra fekteti (a hidraulikus felállító visszafelé)
    if(W.HYD&&HYD.enabled()){HYD.pose=1;HYD.start(-1)}else if(W.HYD)HYD.pose=0;
