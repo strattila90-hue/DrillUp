@@ -65,6 +65,9 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.56
+- Letisztultabb képernyők: a Raktár fül nagy számokat, sávot és egysoros összefoglalót mutat, a magyarázatok a „Részletek” / „Tudnivalók” alatt nyithatók le; a Dicsőségfal relikviarácsa tömör, 3 oszlopos, visszafogott keretekkel az ismeretlen relikviáknál; a meg nem vehető Depó-fejlesztések ára halványabb; az alsó kezelőpult apró feliratai olvashatóbbak (továbbra is háttér nélkül).
+
 ## v5.55
 - Prémium, natív app-érzet: natív rendszerbetű a kezelőfelületen (a címek díszes talpas betűsek maradnak), táblázatos számjegyekkel; a fejléc a pénzt emeli ki, a gombok kerek, keret nélküli ikon-gombok; az alsó navigációban az aktív ikon mögött pirula, rendezett értesítő pöttyök; a felugró üzenetek kompakt pirulák (legfeljebb két sor), beúsznak és kiúsznak, egyszerre egy látszik (a többi sorba áll), a szöveg hosszáig maradnak, koppintásra eltűnnek; a bezáró gombok visszafogott sárgaréz szellem-gombok nagyobb érintési felülettel a harsány piros körök helyett; minden gomb rövid tapintható visszajelzést és benyomódást ad; fülváltáskor a tartalom beúszik; nincs túlgörgetési rugózás és szövegkijelölés a felületen, nagyobb lábléc-érintési felület, jobb másodlagos szöveg-kontraszt; tiszteli a „kevesebb mozgás” beállítást.
 

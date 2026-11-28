@@ -570,3 +570,17 @@ button,.b,.mb,.mt,#nv button,select{touch-action:manipulation}
 .kzx{background:rgba(0,0,0,.42)!important;border:1px solid rgba(232,184,74,.7)!important;color:#f2e2c2!important}
 /* menü lábléc: nagyobb érintési felület */
 .mlinks a,.mlinks button{min-height:44px;display:inline-flex;align-items:center;padding:0 10px}
+
+/* ===== v5.56: tömör, natív listanézetek ===== */
+.stRow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:3px 0}.stRow>span{color:#d8c7a6}.stRow b{font-size:16px;color:#ffe2a8}.stRow small{font-size:12px;color:#b9a98c;font-weight:400}
+.stSub{font-size:13px;color:#d8c7a6;margin-top:6px}.stSub b{color:#ffe2a8}
+.stMore{margin-top:8px;border-top:1px solid rgba(255,220,160,.1);padding-top:6px}.stMore>summary{list-style:none;cursor:pointer;font-size:12.5px;color:#e8b84a;font-weight:600;padding:4px 0;min-height:28px;display:flex;align-items:center;gap:6px}
+.stMore>summary::-webkit-details-marker{display:none}.stMore>summary::before{content:'›';display:inline-block;transition:transform .18s;font-size:16px}.stMore[open]>summary::before{transform:rotate(90deg)}.stMore .mu{font-size:12.5px;line-height:1.5}
+/* Tudás: tömörebb relikviarács (3 oszlop), visszafogott ismeretlen keretek */
+.relWall{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
+.relFr.lk{border:1px solid rgba(184,134,50,.28)!important;box-shadow:none!important;padding:5px 5px 7px!important}
+.relFr.lk .relQ{font-size:26px!important}.relFr b{font-size:11.5px!important}.relFr small{font-size:9.5px!important}
+/* Depó: a meg nem vehető csempe ára halványabb */
+.upT:not(.ok) .pp{opacity:.6}
+/* alsó kezelőpult: olvashatóbb apró feliratok (háttér nélkül, ahogy kérted) */
+.gauges.hudG .gl,.gauges.hudG small,.gauges.hudG .lab{font-size:9px!important;letter-spacing:.02em}

@@ -65,6 +65,9 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.56
+- Cleaner screens: the Storage tab shows big numbers, a bar and a one-line summary, with the explanations folded under "Details" / "Good to know"; the Hall of Fame relic grid is a compact 3-column grid with subdued frames for unknown relics; unaffordable depot upgrade prices are dimmed; small labels on the bottom control panel are easier to read (still without a background behind the panel).
+
 ## v5.55
 - Premium, native-app feel: native system font for the interface (titles keep the decorative serif) with tabular numbers; the header shows the money as the key stat and uses round borderless icon buttons; the bottom navigation has a pill behind the active icon and neat notification dots; toasts are compact pills (max two lines) that slide in/out, queue one at a time, stay as long as the text needs and can be tapped away; close buttons are subdued brass ghost buttons with a larger touch area instead of bright red circles; every button gives a short haptic tick and a pressed state; tab content slides in on switching; no overscroll bounce, no text selection on the UI, larger footer touch targets, better secondary-text contrast; respects reduced motion.
 
