@@ -65,6 +65,11 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.51
+- Open world: you can drill anywhere, not only from the launch pad (the built-in hydraulic erector stands the machine up wherever it is), so the volcanoes on both sides are reachable. The recovery winch now hauls the machine straight up where it is, to the actual terrain surface (also on hills); the crane then lays it down there, and ⌂ leads home over the surface.
+- Sandbox mode (Settings → 🧪): free play with a separate save – every upgrade maxed, unlimited money and fuel, no armour damage. Your normal game is set aside and continues exactly where you left it; the sandbox world is kept too.
+- Smoother graphics: the rock-layer speckle texture is a pre-rendered repeating pattern (was ~600 small shapes per layer per frame), dust particles use cached sprites instead of a new gradient each, debris chunks and the bit close-up are lighter on medium/low quality, fewer cutting grains and particles there, the analog gauges redraw at ~15 fps, and the invisible heat tint is skipped – about a third fewer canvas draw calls per frame.
+
 ## v5.50
 - Rusty old direction lever instead of the joystick: a rusted, riveted iron gate plate with a cross-shaped slot, a pivot boss and an iron rod running to a worn copper ball knob (latching still glows at the end stop); same controls as before.
 - Boiler window: the boiler display and its controls are one brass-framed window – an analog pressure gauge (0–24 bar, green working band, red danger zone, trembling needle under overpressure), a glowing fire bar, status text and real buttons: Stoke, Valve (hold), Repair (hold, only when needed) and AUTO. Automatic mode (on by default, one tap to switch) stokes and vents by itself, so the machine keeps running unattended and while the app is closed. The old round 🔥/♨/🔧 buttons and the canvas card are gone.

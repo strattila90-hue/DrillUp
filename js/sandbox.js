@@ -1,0 +1,34 @@
+/* DrillUp Core Quest – SANDBOX mód (szabad játék, külön mentéssel).
+   • Belépés (Beállítások → 🧪 Sandbox): a normál játék mentése félrekerül ('drillup1_main'), és egy sandbox-világ indul
+     (vagy folytatódik, ha volt már: 'drillup1_sbx'). Kilépéskor a normál játék pontosan ott folytatódik, ahol hagytad.
+   • A sandboxban: minden fejlesztés a legmagasabb szinten, korlátlan pénz, mindig tele tank, a páncél nem sérül –
+     szabadon bejárható a teljes nyitott világ (vulkánok, mély rétegek), bárhol lehet fúrni.
+   • A sandbox-állapotot a játék jelzi (S.sbx = 1); a normál mentést nem érinti. */
+(function(W){
+'use strict';
+W.MODS=W.MODS||[];W.MODS.push('sandbox');
+const KEY='drillup1',MAIN='drillup1_main',SBX_K='drillup1_sbx';
+const ls={get(k){try{return W.localStorage.getItem(k)}catch(e){return null}},set(k,v){try{W.localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{W.localStorage.removeItem(k)}catch(e){}}};
+const SBX={
+ on(){try{return typeof S!=='undefined'&&!!S&&S.sbx===1}catch(e){return false}},
+ // a sandbox-világ kiinduló állapota: minden fejlesztés a csúcson
+ fresh(){const n=init();n.sbx=1;try{for(const k in U){const a=U[k][1];if(Array.isArray(a))n.u[k]=a.length-1}}catch(e){}n.cash=1e12;n.hp=100;n.en=1;
+  try{n.fuel=T[n.u.t][1]}catch(e){n.fuel=1e6}n.kz={p:.8,f:.8,lk:0,au:1};return n},
+ enter(){if(SBX.on())return;try{save()}catch(e){}const cur=ls.get(KEY);if(cur!==null&&!ls.set(MAIN,cur))return toast('⚠ Nem sikerült félretenni a mentést (tárhely).');
+  const prev=ls.get(SBX_K);let st=null;try{st=prev?JSON.parse(prev):null}catch(e){st=null}if(!st||st.sbx!==1)st=SBX.fresh();
+  W.SAVE_LOCK=1;ls.set(KEY,JSON.stringify(st));try{location.reload()}catch(e){}},
+ exit(){if(!SBX.on())return;const main=ls.get(MAIN);try{ls.set(SBX_K,JSON.stringify(S))}catch(e){}
+  W.SAVE_LOCK=1;if(main!==null)ls.set(KEY,main);else ls.del(KEY);ls.del(MAIN);try{location.reload()}catch(e){}},
+ reset(){if(!SBX.on())return;W.SAVE_LOCK=1;ls.set(KEY,JSON.stringify(SBX.fresh()));try{location.reload()}catch(e){}},
+ // minden szimulációs lépésben: korlátlan erőforrások
+ sim(){if(!SBX.on())return;try{if(S.cash<1e11)S.cash=1e12;const tk=T[S.u.t][1];if(S.fuel<tk)S.fuel=tk;S.hp=100}catch(e){}},
+ card(){const on=SBX.on();return `<div class="card" style="border-color:${on?'#6dff8a':'#4a3a2a'}">🧪 <b>Sandbox mód</b> ${on?'<span style="color:#6dff8a">· BEKAPCSOLVA</span>':''}<div class="mu">Szabad játék külön mentéssel: minden fejlesztés a csúcson, korlátlan pénz és üzemanyag, a páncél nem sérül. Bárhol fúrhatsz, a teljes világ (vulkánok, mély rétegek) bejárható. A normál játékod félrekerül, és kilépéskor pontosan ott folytatódik.</div>`+
+  (on?`<div class="row"><button class="b g" onclick="SBX.exit()">⏏ Vissza a normál játékba</button><button class="b" onclick="NAT.ask('Újrakezded a sandbox-világot?','Újrakezdés',()=>SBX.reset())">↺ Sandbox újrakezdése</button></div>`
+     :`<button class="b g" style="width:100%" onclick="NAT.ask('Átlépsz a sandbox módba? A normál játékod mentése megmarad, és a kilépéskor onnan folytatod.','Sandbox',()=>SBX.enter())">🧪 Sandbox mód indítása</button>`)+`</div>`},
+ badge(){if(typeof document==='undefined'||!document.getElementById)return;let b=document.getElementById('sbxB');const on=SBX.on();
+  if(on&&!b){const t=document.getElementById('top');if(!t)return;b=document.createElement('span');b.id='sbxB';b.textContent='🧪 SANDBOX';b.style.cssText='margin-left:8px;padding:2px 7px;border-radius:8px;background:#1f4a2a;color:#9dffb0;font:bold 10px Georgia,serif;letter-spacing:.05em;border:1px solid #6dff8a;align-self:center';const br=t.querySelector('.brand');(br||t).after?br.after(b):t.appendChild(b)}
+  else if(!on&&b)b.remove()}
+};
+W.SBX=SBX;
+if(W.on){on('sim',()=>SBX.sim());let bt=0;on('frame',dt=>{bt+=dt;if(bt>1){bt=0;try{SBX.badge()}catch(e){}}})}
+})(typeof window!=='undefined'?window:globalThis);

@@ -44,7 +44,7 @@ const GRD={st:0,
    x.globalAlpha=ph>.85?(1-ph)/.15:1;stone(x,p[0],p[1],Math.max(1.6,z),sd,base,rot)}
   x.globalAlpha=1;
   // 4) a vágóélek által elhordott forgács: apró, árnyalt szemcsék, a csúcstól oldalra, majd a fal mentén hátra
-  const NG=[45,95,150][q]||95,spd=.35+rt*1.1+(stall?0:0);
+  const NG=[30,60,150][q]||60,spd=.35+rt*1.1+(stall?0:0);
   for(let i=0;i<NG;i++){const ph=(T*spd*(.7+h(i)*.6)+h(i+1))%1,sg=h(i+2)<.5?-1:1,s0=h(i+3)*.35,s=sg*(s0+ph*(1.9-s0)),[a,b,nx,ny]=cont(s),d=.04+h(i+4)*(.3+.38*(1-Math.min(1,Math.abs(s))))+Math.sin(T*7+i)*.015,p=P(a+nx*d,b+ny*d),r=Math.max(.7,(.025+h(i+5)*h(i+6)*.09)*K),f=h(i+7);
    x.globalAlpha=ph>.9?(1-ph)*10:1;x.fillStyle=sh(base,f<.35?-.55:f<.7?-.25:.18);
    if(r<1.3){x.fillRect(p[0]-r,p[1]-r,r*2,r*2);if(r>1.1){x.fillStyle='rgba(255,245,225,.35)';x.fillRect(p[0]-r,p[1]-r,r,r*.8)}}
