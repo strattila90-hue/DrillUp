@@ -65,6 +65,9 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.53
+- Grafika: új „Turbó (leggyorsabb)” fokozat a Beállításokban – a legalacsonyabb minőség kisebb belső felbontással (0,75×) a gyenge telefonokhoz. Az Auto mód ezt magától is megteszi: ha a leggyengébb fokozaton is lassú, kisebb felbontásra vált, és tartósan sima futás után visszaáll.
+
 ## v5.52
 - Simább futás telefonon: a játékkép fölötti kerek gombok (kamera, kijelzők, platform, tanulás) és a felugró üzenetek nem használnak elmosott hátteret a mozgó kép fölött (a GPU-nak ezeket képkockánként újra kellett mosnia); helyette kicsit átlátszatlanabb hátteret kaptak. A fő játékvászon átlátszatlan, így a böngészőnek nem kell a lap alá keverni.
 

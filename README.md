@@ -65,6 +65,9 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.53
+- Graphics: new "Turbo (fastest)" quality option in Settings – lowest quality with a smaller internal resolution (0.75×) for weak phones. Auto mode now does the same by itself: if the game is still slow on the lowest level it drops to the smaller resolution, and switches back after a long smooth stretch.
+
 ## v5.52
 - Smoother on phones: the round in-game buttons (camera, panels, pad, lecture) and the toasts no longer use a blurred backdrop over the moving game picture (the GPU had to re-blur those areas every frame); they get a slightly more opaque background instead. The main game canvas is opaque, so the browser does not have to blend it with the page underneath.
 

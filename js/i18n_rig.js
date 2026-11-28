@@ -41,7 +41,7 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 ,"Szabad játék külön mentéssel: minden fejlesztés a csúcson, korlátlan pénz és üzemanyag, a páncél nem sérül. Bárhol fúrhatsz, a teljes világ (vulkánok, mély rétegek) bejárható. A normál játékod félrekerül, és kilépéskor pontosan ott folytatódik.":"Free play with a separate save: every upgrade maxed, unlimited money and fuel, the armour never gets damaged. Drill anywhere and roam the whole world (volcanoes, deep layers). Your normal game is set aside and continues exactly where you left it when you exit."
 ,"⏏ Vissza a normál játékba":"⏏ Back to the normal game","↺ Sandbox újrakezdése":"↺ Restart sandbox","🧪 Sandbox mód indítása":"🧪 Start sandbox mode"
 ,"Újrakezded a sandbox-világot?":"Restart the sandbox world?","Újrakezdés":"Restart"
-,"Átlépsz a sandbox módba? A normál játékod mentése megmarad, és a kilépéskor onnan folytatod.":"Switch to sandbox mode? Your normal save is kept and you continue from it when you exit."
+,"Átlépsz a sandbox módba? A normál játékod mentése megmarad, és a kilépéskor onnan folytatod.":"Switch to sandbox mode? Your normal save is kept and you continue from it when you exit.","Turbó (leggyorsabb)":"Turbo (fastest)"
 });
 W.I18N_LONG=(W.I18N_LONG||[]).concat([
  [/🪝 A gép a felszínen – a ⌂ innen a felszínen vezet haza \((\d+) m\)\./,'🪝 The machine is on the surface – ⌂ now leads home over the surface ($1 m).'],
