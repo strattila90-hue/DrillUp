@@ -1,0 +1,36 @@
+/* DrillUp Core Quest – natív app-érzet (csak felület, a játékállapothoz nem nyúl).
+   • Felugró üzenet (toast): finoman beúszik és kiúszik; az olvasási idő a szöveg hosszához igazodik; koppintásra eltűnik.
+   • Gombnyomás: rövid tapintható visszajelzés (rezgés, ha a Beállításokban engedélyezett) és benyomódó gomb.
+   • Fülváltás: a fül tartalma finoman beúszik (csak valódi váltáskor, frissítéskor nem).
+   • Tiszteli a „kevesebb mozgás” rendszerbeállítást. */
+(function(W){
+'use strict';
+if(typeof document==='undefined'||typeof document.getElementById!=='function'||typeof document.addEventListener!=='function')return;/* teszt-/nem böngészős környezet */
+W.MODS=W.MODS||[];W.MODS.push('feel');
+const FEEL={tt:0,lastHap:0,lastTab:null,
+ // ---- toast ----
+ // egyszerre egy üzenet: ha az előző még friss (1,2 s-nál fiatalabb), az új sorba áll (legfeljebb 3); azonos szöveg csak meghosszabbítja
+ q:[],cur:'',st:0,
+ toast(t){t=String(t==null?'':t);const e=document.getElementById('toast');if(!e)return;const on=e.classList.contains('tshow');
+  if(on&&t===FEEL.cur){FEEL.arm(t);return}
+  if(on&&Date.now()-FEEL.st<1200){if(FEEL.q[FEEL.q.length-1]!==t){FEEL.q.push(t);if(FEEL.q.length>3)FEEL.q.shift()}return}
+  FEEL.show(t)},
+ show(t){const e=document.getElementById('toast');if(!e)return;FEEL.cur=t;FEEL.st=Date.now();e.textContent=t;e.classList.add('tshow');e.setAttribute('aria-hidden','false');FEEL.arm(t)},
+ arm(t){clearTimeout(FEEL.tt);const ms=Math.max(2400,Math.min(6000,1600+t.length*42));FEEL.tt=setTimeout(FEEL.hide,ms)},
+ hide(){const e=document.getElementById('toast');if(!e)return;e.classList.remove('tshow');e.setAttribute('aria-hidden','true');FEEL.cur='';clearTimeout(FEEL.tt);
+  if(FEEL.q.length){const n=FEEL.q.shift();FEEL.tt=setTimeout(()=>FEEL.show(n),260)}},
+ // ---- haptika ----
+ hap(ms){const now=Date.now();if(now-FEEL.lastHap<70)return;FEEL.lastHap=now;try{if(W.NAT&&NAT.hap)NAT.hap(ms);else if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
+};
+W.FEEL=FEEL;
+// a régi toast() helyett (a többi modul változatlanul hívja)
+try{W.toast=FEEL.toast}catch(e){}
+const init=()=>{const e=document.getElementById('toast');if(e){e.setAttribute('role','status');e.setAttribute('aria-live','polite');e.setAttribute('aria-hidden','true');
+  e.addEventListener('pointerdown',()=>FEEL.hide())}};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+// gombnyomás: tapintható visszajelzés minden kezelőelemen (a játékvászon és a kar kivételével – azoknak saját visszajelzése van)
+document.addEventListener('pointerdown',e=>{try{const b=e.target&&e.target.closest&&e.target.closest('button,.b,.mb,.mt,.pb,.kzk,.pnr,select');if(b&&!b.disabled&&!b.closest('#joy'))FEEL.hap(7)}catch(_){}},{capture:true,passive:true});
+// fülváltás: beúszó tartalom
+const wrap=()=>{const ov=W.view;if(typeof ov!=='function'||ov._feel)return;const nv=function(){const r=ov.apply(this,arguments);try{const t=typeof tab!=='undefined'?tab:null;if(t!==FEEL.lastTab){const prev=FEEL.lastTab;FEEL.lastTab=t;if(prev!==null){const v=document.getElementById('v');if(v){v.classList.remove('tin');void v.offsetWidth;v.classList.add('tin')}}}}catch(e){}return r};nv._feel=1;W.view=nv};
+wrap();setTimeout(wrap,0);
+})(typeof window!=='undefined'?window:globalThis);

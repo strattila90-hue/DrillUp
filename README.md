@@ -65,6 +65,9 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.55
+- Premium, native-app feel: native system font for the interface (titles keep the decorative serif) with tabular numbers; the header shows the money as the key stat and uses round borderless icon buttons; the bottom navigation has a pill behind the active icon and neat notification dots; toasts are compact pills (max two lines) that slide in/out, queue one at a time, stay as long as the text needs and can be tapped away; close buttons are subdued brass ghost buttons with a larger touch area instead of bright red circles; every button gives a short haptic tick and a pressed state; tab content slides in on switching; no overscroll bounce, no text selection on the UI, larger footer touch targets, better secondary-text contrast; respects reduced motion.
+
 ## v5.54
 - Fixes from a three-part code review: the sandbox no longer overwrites the rolling backups of the normal game, keeps your settings (graphics, language) in both directions, and never deletes the normal save if restoring it fails; imported saves drop the sandbox flag and loading a save inside the sandbox is refused; an unknown graphics setting falls back to Auto instead of breaking the canvas. Winch: the surface trail home is set before the lay-down (so stopping or reloading during it cannot strand the machine), input is blocked during the lay-down, the hill reference level is frozen while hauling, and in a valley a shallow machine is put straight on the surface. Boiler window: a held valve/repair is released when the window hides, status texts no longer churn in English, the button overlap check uses both rail buttons, and the close button cannot click through. The native app's pre-update save now really runs; the service worker handles cache-write errors.
 

@@ -530,3 +530,43 @@ body.cin .kzw{display:none!important}
 /* ===== v5.52: teljesítmény – a mozgó játékkép fölött nincs elmosott háttér (telefonon képkockánként újraszámolná) ===== */
 #stage *,#toast,#stoCard,#srfCard,#awCard{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 #cinBtn,#pnBtn,#lgBtn,#lecBtn,.stmb{background:rgba(12,13,15,.78)!important}
+
+/* ===== v5.55: natív app-érzet ===== */
+#toast{display:block!important;visibility:hidden;opacity:0;transform:translate(-50%,-14px)!important;transition:opacity .22s ease,transform .26s cubic-bezier(.2,.9,.3,1.2),visibility 0s linear .26s;pointer-events:none;border-radius:14px!important}
+#toast.tshow{visibility:visible;opacity:1;transform:translate(-50%,0)!important;transition:opacity .2s ease,transform .3s cubic-bezier(.2,.9,.3,1.25),visibility 0s;pointer-events:auto}
+.b,.mb,.mt,.pb,.pnr,#nv button,#top button{transition:transform .09s ease,filter .09s ease}
+.b:active:not(:disabled),.mb:active,.mt:active,.pnr:active,#nv button:active,#top button:active{transform:scale(.96);filter:brightness(.9)}
+#v.tin{animation:tabIn .22s cubic-bezier(.2,.8,.3,1)}@keyframes tabIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#toast,#toast.tshow{transition:none}#v.tin{animation:none}.b:active,.mb:active{transform:none}}
+
+/* ===== v5.55: prémium, natív app-érzetű felület ===== */
+:root{--ui-font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mu:#b9a98c}
+html,body{overscroll-behavior:none}
+button,.b,.mb,.mt,#nv button,select{touch-action:manipulation}
+#top,#nv,#v,#toast,.dock,#pnPop{-webkit-user-select:none;user-select:none}
+/* natív betűtípus a kezelőfelületen; a címek és a márka maradnak díszes talpas betűsek */
+#v,#nv,#toast,#hd,.dock,#pnPop,.kzw .kzs,.kzw .kzl,.kzk{font-family:var(--ui-font)}
+#v h1,#v h2,#v h3,#v .ttl,#top .brand{font-family:Georgia,'Palatino Linotype',serif}
+#v,#hd,.kzh b,.rpmBox{font-variant-numeric:tabular-nums}
+#v{line-height:1.45}
+/* fejléc: a pénz a fő adat, a gombok kerek, keret nélküli ikon-gombok */
+#hd{font-size:16px!important;font-weight:700;color:#ffd27a!important;letter-spacing:.01em}
+#top .tbn{width:40px;height:40px;min-width:40px;min-height:40px;padding:0!important;border-radius:50%!important;border:0!important;box-shadow:none!important;background:rgba(255,255,255,.07)!important;display:inline-grid;place-items:center;position:relative}
+#top .tbn::after{content:'';position:absolute;inset:-4px}
+#top .tbn:active{transform:scale(.92)!important;background:rgba(255,255,255,.14)!important}
+#top .brand{font-size:14px!important;letter-spacing:.02em}
+/* alsó navigáció: az aktív fül ikonja mögött pirula, értesítő pötty az ikonhoz igazítva */
+#nv button{font-size:11px!important;font-weight:600;letter-spacing:.2px;color:#b8a78a}
+#nv button.on{color:#ffc65a}
+#nv button .ni{display:inline-grid;place-items:center;min-width:52px;height:28px;border-radius:15px;margin-bottom:2px;transition:background .18s ease}
+#nv button.on .ni{background:rgba(255,170,40,.18)}
+#nv button::before{display:none!important}
+#nv button .ok{top:4px!important;right:calc(50% - 22px)!important;width:8px;height:8px;border-radius:50%;font-size:0!important;background:#6dff8a;box-shadow:0 0 0 2px #1a140e}
+/* felugró üzenet: kompakt pirula, legfeljebb két sor */
+#toast{width:auto!important;max-width:86vw;min-width:0;padding:9px 16px!important;font-size:13px!important;line-height:1.35!important;border-radius:18px!important;background:rgba(22,16,10,.94)!important;border:1px solid rgba(255,200,90,.38)!important;box-shadow:0 8px 24px rgba(0,0,0,.55)!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600}
+/* felugró kártyák bezáró gombja: visszafogott sárgaréz szellem-gomb nagy érintési felülettel */
+#stoCard .srx,#srfCard .srx,#awCard .srx{width:32px!important;height:32px!important;background:rgba(0,0,0,.42)!important;color:#f2e2c2!important;border:1px solid rgba(232,184,74,.65)!important;font-size:14px!important;position:relative}
+#stoCard .srx::after,#srfCard .srx::after,#awCard .srx::after{content:'';position:absolute;inset:-8px}
+.kzx{background:rgba(0,0,0,.42)!important;border:1px solid rgba(232,184,74,.7)!important;color:#f2e2c2!important}
+/* menü lábléc: nagyobb érintési felület */
+.mlinks a,.mlinks button{min-height:44px;display:inline-flex;align-items:center;padding:0 10px}
