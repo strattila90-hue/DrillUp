@@ -65,6 +65,9 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.57
+- Műhely: a tervrajz kisebb (legfeljebb a képernyő 28%-a), a Fejlesztés gomb pedig a görgethető terület aljához tapad, amíg a kártyája látszik, így mindig elérhető; az adattábla számoszlopai jobbra igazítottak, egyforma szélességű számjegyekkel.
+
 ## v5.56
 - Letisztultabb képernyők: a Raktár fül nagy számokat, sávot és egysoros összefoglalót mutat, a magyarázatok a „Részletek” / „Tudnivalók” alatt nyithatók le; a Dicsőségfal relikviarácsa tömör, 3 oszlopos, visszafogott keretekkel az ismeretlen relikviáknál; a meg nem vehető Depó-fejlesztések ára halványabb; az alsó kezelőpult apró feliratai olvashatóbbak (továbbra is háttér nélkül).
 

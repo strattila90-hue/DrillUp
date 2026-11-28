@@ -584,3 +584,9 @@ button,.b,.mb,.mt,#nv button,select{touch-action:manipulation}
 .upT:not(.ok) .pp{opacity:.6}
 /* alsó kezelőpult: olvashatóbb apró feliratok (háttér nélkül, ahogy kérted) */
 .gauges.hudG .gl,.gauges.hudG small,.gauges.hudG .lab{font-size:9px!important;letter-spacing:.02em}
+/* Műhely: a tervrajz nem szorítja ki a fejlesztés gombot; a táblázat számoszlopai jobbra, egy vonalban */
+.bpw svg{max-height:28vh}
+.bpt th:not(:first-child),.bpt td:not(:first-child){text-align:right}
+.bpt td{font-variant-numeric:tabular-nums;font-size:13.5px}
+/* Műhely: a fejlesztés gomb a görgethető terület aljához tapad, amíg a kártya látszik (mindig elérhető) */
+.bpbuy{position:sticky;bottom:6px;z-index:2;box-shadow:0 -6px 14px rgba(15,11,8,.85),0 3px 0 #7a4a08!important}
