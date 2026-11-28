@@ -65,6 +65,9 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.54
+- Javítások háromrészes kódellenőrzés alapján: a sandbox nem írja felül a normál játék tartalék mentéseit, mindkét irányban megtartja a beállításokat (grafika, nyelv), és ha a visszaállítás nem sikerül, nem törli a normál mentést; az importált mentésről lekerül a sandbox-jel, sandboxban pedig nem lehet mentést betölteni; ismeretlen grafikai beállítás Autóra esik vissza (nem rontja el a vásznat). Csörlő: a felszíni hazaút már a lefektetés előtt beáll (megszakítás / újratöltés sem ragasztja le a gépet), a lefektetés alatt az irányítás tiltva, a domb viszonyítási szintje húzás közben befagy, völgyben a sekélyen lévő gép azonnal a felszínre kerül. Kazánablak: rejtett ablaknál a nyomva tartott szelep/javítás elenged, angolul nem íródnak újra folyton a szövegek, az ütközésvizsgálat mindkét gombot nézi, a bezáró gomb nem kattint át. A natív app frissítés előtti mentése most valóban lefut; a service worker kezeli a gyorsítótár-írási hibákat.
+
 ## v5.53
 - Grafika: új „Turbó (leggyorsabb)” fokozat a Beállításokban – a legalacsonyabb minőség kisebb belső felbontással (0,75×) a gyenge telefonokhoz. Az Auto mód ezt magától is megteszi: ha a leggyengébb fokozaton is lassú, kisebb felbontásra vált, és tartósan sima futás után visszaáll.
 

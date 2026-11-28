@@ -15,11 +15,13 @@ const SBX={
  fresh(){const n=init();n.sbx=1;try{for(const k in U){const a=U[k][1];if(Array.isArray(a))n.u[k]=a.length-1}}catch(e){}n.cash=1e12;n.hp=100;n.en=1;
   try{n.fuel=T[n.u.t][1]}catch(e){n.fuel=1e6}n.kz={p:.8,f:.8,lk:0,au:1};return n},
  enter(){if(SBX.on())return;try{save()}catch(e){}const cur=ls.get(KEY);if(cur!==null&&!ls.set(MAIN,cur))return toast('⚠ Nem sikerült félretenni a mentést (tárhely).');
-  const prev=ls.get(SBX_K);let st=null;try{st=prev?JSON.parse(prev):null}catch(e){st=null}if(!st||st.sbx!==1)st=SBX.fresh();
+  const prev=ls.get(SBX_K);let st=null;try{st=prev?JSON.parse(prev):null}catch(e){st=null}if(!st||st.sbx!==1)st=SBX.fresh();try{st.set=JSON.parse(JSON.stringify(S.set))}catch(e){}/* a beállítások (grafika, nyelv…) átkerülnek */
   W.SAVE_LOCK=1;ls.set(KEY,JSON.stringify(st));try{location.reload()}catch(e){}},
- exit(){if(!SBX.on())return;const main=ls.get(MAIN);try{ls.set(SBX_K,JSON.stringify(S))}catch(e){}
-  W.SAVE_LOCK=1;if(main!==null)ls.set(KEY,main);else ls.del(KEY);ls.del(MAIN);try{location.reload()}catch(e){}},
- reset(){if(!SBX.on())return;W.SAVE_LOCK=1;ls.set(KEY,JSON.stringify(SBX.fresh()));try{location.reload()}catch(e){}},
+ exit(){if(!SBX.on())return;let main=ls.get(MAIN);try{ls.set(SBX_K,JSON.stringify(S))}catch(e){}
+  try{if(main!==null){const m=JSON.parse(main);m.set=JSON.parse(JSON.stringify(S.set));main=JSON.stringify(m)}}catch(e){}
+  if(main!==null&&!ls.set(KEY,main))return toast('⚠ Nem sikerült visszaállítani a normál játékot (tárhely) – a sandbox nyitva marad.');
+  W.SAVE_LOCK=1;if(main===null)ls.del(KEY);ls.del(MAIN);try{location.reload()}catch(e){}},
+ reset(){if(!SBX.on())return;const n=SBX.fresh();try{n.set=JSON.parse(JSON.stringify(S.set))}catch(e){}W.SAVE_LOCK=1;ls.set(KEY,JSON.stringify(n));try{location.reload()}catch(e){}},
  // minden szimulációs lépésben: korlátlan erőforrások
  sim(){if(!SBX.on())return;try{if(S.cash<1e11)S.cash=1e12;const tk=T[S.u.t][1];if(S.fuel<tk)S.fuel=tk;S.hp=100}catch(e){}},
  card(){const on=SBX.on();return `<div class="card" style="border-color:${on?'#6dff8a':'#4a3a2a'}">🧪 <b>Sandbox mód</b> ${on?'<span style="color:#6dff8a">· BEKAPCSOLVA</span>':''}<div class="mu">Szabad játék külön mentéssel: minden fejlesztés a csúcson, korlátlan pénz és üzemanyag, a páncél nem sérül. Bárhol fúrhatsz, a teljes világ (vulkánok, mély rétegek) bejárható. A normál játékod félrekerül, és kilépéskor pontosan ott folytatódik.</div>`+

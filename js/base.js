@@ -28,11 +28,11 @@ const Save={VER,KEY,addMig,lastBak:0,err:null,info:null,
  save(S){if(!S||!isFinite(S.cash)||!isFinite(S.depth)||!isFinite(S.fuel)){Save.err='Sérült játékállapot – a mentést kihagytam';return false}
   let str;try{str=JSON.stringify(S)}catch(e){Save.err='A mentés nem készíthető el';return false}
   if(!ls.set(KEY,str)){ls.del(BAK2);ls.del(BAK);ls.del('drillup1_corrupt');if(!ls.set(KEY,str)){Save.err='A mentés nem sikerült (elfogyott a tárhely)';return false}}
-  const now=Date.now();if(now-Save.lastBak>6e5){Save.lastBak=now;const old=ls.get(BAK);if(old)ls.set(BAK2,old);ls.set(BAK,str)}
+  const now=Date.now();if(S.sbx!==1&&now-Save.lastBak>6e5){/* sandboxban a tartalékok a normál játékot őrzik */Save.lastBak=now;const old=ls.get(BAK);if(old)ls.set(BAK2,old);ls.set(BAK,str)}
   Save.err=null;return true},
  exportStr(S){return JSON.stringify({app:'drillup',v:VER,at:Date.now(),data:S})},
  importStr(str,san,init){let o;try{o=JSON.parse(str)}catch(e){return 'Érvénytelen fájl (nem JSON).'}
-  const d=isObj(o)&&o.app==='drillup'?o.data:o;if(!isObj(d)||typeof d.cash!=='number')return 'Ez nem Drill Up mentés.';
+  const d=isObj(o)&&o.app==='drillup'?o.data:o;if(!isObj(d)||typeof d.cash!=='number')return 'Ez nem Drill Up mentés.';delete d.sbx;
   const cur=ls.get(KEY);if(cur!==null)ls.set('drillup1_pre_import',cur);
   migrate(d,d.v||1);const S=fill(d,init());S.v=VER;if(san)san(S,init);
   if(!ls.set(KEY,JSON.stringify(S)))return 'Nem sikerült menteni (elfogyott a tárhely).';return null}};
@@ -40,7 +40,7 @@ W.Save=Save;
 // ---------- teljesítmény-szabályozó ----------
 const Gov={mode:'a',q:2,lr:0,ema:16.7,lowT:0,highT:0,cool:0,
  init(m){Gov.setMode(m==null?'a':m)},
- setMode(m){Gov.mode=(m==='a'||m==null)?'a':m==='t'?'t':+m;Gov.lowT=Gov.highT=0;Gov.lr=Gov.mode==='t'?1:0;Gov.q=Gov.mode==='a'?Gov.guess():Gov.mode==='t'?0:Math.min(2,Math.max(0,Gov.mode))},
+ setMode(m){const n=+m;Gov.mode=(m==='a'||m==null)?'a':m==='t'?'t':isFinite(n)?Math.min(2,Math.max(0,n|0)):'a';Gov.lowT=Gov.highT=0;Gov.lr=Gov.mode==='t'?1:0;Gov.q=Gov.mode==='a'?Gov.guess():Gov.mode==='t'?0:Math.min(2,Math.max(0,Gov.mode))},
  guess(){const n=W.navigator||{};return ((n.deviceMemory||4)<=2||(n.hardwareConcurrency||4)<=4||(n.maxTouchPoints||0)>0)?1:2},/* telefonon/táblán közepes minőségről indul, és csak tartósan sima futásnál lép fel */
  frame(ms){if(Gov.mode!=='a')return;Gov.ema+=(ms-Gov.ema)*.05;if(Gov.cool>0)Gov.cool-=ms;
   if(Gov.ema>22){Gov.lowT+=ms;Gov.highT=0}else if(Gov.ema<19){Gov.highT+=ms;Gov.lowT=0}else{Gov.lowT=Gov.highT=0}

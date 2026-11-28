@@ -85,7 +85,7 @@ h3{margin:14px 0 4px}select,input[type=range]{width:100%;font:inherit;padding:6p
 <script src="js/tunnels.js"></script>
 <script src="js/lamps.js"></script><script src="js/rig.js"></script><script src="js/pad.js"></script><script src="js/joy.js"></script><script src="js/complex.js"></script><script src="js/complex2.js"></script><script src="js/vart.js"></script><script src="js/grind.js"></script><script src="js/tbm.js"></script><script src="js/statgen.js"></script><script src="js/winch.js"></script><script src="js/sandbox.js"></script>
 <script>
-const $=s=>document.querySelector(s),G=9.81,A=Math.PI*.36,R=6371e3,VER='5.53';
+const $=s=>document.querySelector(s),G=9.81,A=Math.PI*.36,R=6371e3,VER='5.54';
 const NFC={},nf=(n,d=0)=>{const l=(typeof I18N!=='undefined'&&I18N.lang==='en')?'en-US':'hu-HU',k=l+d;let f=NFC[k];if(!f){try{f=NFC[k]=new Intl.NumberFormat(l,{maximumFractionDigits:d})}catch(e){return n.toLocaleString(l,{maximumFractionDigits:d})}}return f.format(n)};/* gyorsítótárazott formázó: a toLocaleString minden hívásnál új formázót épít (képkockánként sokszor) */
 const fd=n=>nf(n,n<100?2:1)+' m'+(n>=1000?` (${nf(n/1000,3)} km)`:'');
 const fk=k=>k<1?nf(k*1000,1)+' g':k>=1e4?nf(k/1000,2)+' t':nf(k,1)+' kg';
@@ -294,8 +294,9 @@ function sanitizeSave(o,init){const d=init(),num=(k,lo,hi)=>{const v=o[k];o[k]=(
  if(!o.set||typeof o.set!=='object')o.set=d.set;if(typeof o.set.vol!=='number'||!isFinite(o.set.vol))o.set.vol=60;o.set.vol=Math.min(100,Math.max(0,o.set.vol));if(!(o.set.sc>0))o.set.sc=60}
 let saveWarned=0;
 const save=()=>{if(window.SAVE_LOCK)return;EV('save',S);if(window.Save){if(!Save.save(S)&&Save.err&&!saveWarned){saveWarned=1;toast('⚠ '+Save.err)}else if(!Save.err)saveWarned=0}else localStorage.setItem('drillup1',JSON.stringify(S))};
+window.save=save;/* a natív app (frissítés előtt) is el tudja menteni az állást */
 async function expSave(){save();const str=Save.exportStr(S);try{await navigator.clipboard.writeText(str)}catch(e){}try{const b=new Blob([str],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='drillup-mentes-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){}toast('💾 Mentés exportálva (vágólapra és fájlba).')}
-function impStr(str){const err=Save.importStr(String(str).trim(),sanitizeSave,init);if(err)return toast('⚠ '+err);window.SAVE_LOCK=1;toast('📥 Mentés betöltve – újraindítás…');setTimeout(()=>location.reload(),600)}
+function impStr(str){if(window.SBX&&SBX.on())return toast('🧪 Sandboxban nem lehet mentést betölteni – előbb lépj vissza a normál játékba.');const err=Save.importStr(String(str).trim(),sanitizeSave,init);if(err)return toast('⚠ '+err);window.SAVE_LOCK=1;toast('📥 Mentés betöltve – újraindítás…');setTimeout(()=>location.reload(),600)}
 function impSave(f){if(!f)return;const r=new FileReader();r.onload=()=>impStr(r.result);r.readAsText(f)}
 function impText(){let s=null;try{s=prompt(I18N.lang==='en'?'Paste the exported save text (it was copied to the clipboard on export):':'Illeszd be az exportált mentés szövegét (exportáláskor a vágólapra került):','')}catch(e){}if(s&&s.trim())impStr(s)}
 setInterval(tick,250);setInterval(save,5e3);document.addEventListener('visibilitychange',()=>{save();if(!document.hidden){tick();try{if(typeof AC!=='undefined'&&AC&&AC.state!=='running'&&AC.resume)AC.resume()}catch(e){}}});

@@ -17,12 +17,12 @@ const JOY={dir:null,lat:false,drag:null,
  el(){return typeof document!=='undefined'&&document.getElementById?document.getElementById('joy'):null},
  put(dx,dy,lat){const k=document.getElementById('joyK'),j=JOY.el();if(!k||!j)return;k.style.transform=`translate(${dx}px,${dy}px)`;j.classList.toggle('lat',!!lat);
   // a kar rúdja a középső csapágytól a fogantyúig (SVG, 0..100 egység)
-  try{const w=j.getBoundingClientRect().width||126,ux=50+dx*100/w,uy=50+dy*100/w;for(const id of['joyR','joyRo','joyRh']){const l=document.getElementById(id);if(l){l.setAttribute('x2',ux.toFixed(1));l.setAttribute('y2',uy.toFixed(1))}}}catch(_){}
+  try{const w=JOY.w||(JOY.w=j.getBoundingClientRect().width)||126,ux=50+dx*100/w,uy=50+dy*100/w;for(const id of['joyR','joyRo','joyRh']){const l=document.getElementById(id);if(l){l.setAttribute('x2',ux.toFixed(1));l.setAttribute('y2',uy.toFixed(1))}}}catch(_){}
   for(const d in DIRS){const a=j.querySelector('.j'+d);if(a)a.classList.toggle('on',JOY.dir===d)}},
  center(){JOY.dir=null;JOY.lat=false;JOY.put(0,0,false)},
  go(d){if(d===JOY.dir)return;JOY.dir=d;try{if(d)go(d);else stp()}catch(e){}},
  down(e){const j=JOY.el();if(!j)return;e.preventDefault();e.stopPropagation();const r=j.getBoundingClientRect();
-  JOY.drag={cx:r.left+r.width/2,cy:r.top+r.height/2,R:r.width*.34,id:e.pointerId,t:Date.now(),moved:false,was:JOY.lat,sx:e.clientX,sy:e.clientY};try{j.setPointerCapture(e.pointerId)}catch(_){}
+  JOY.w=r.width;JOY.drag={cx:r.left+r.width/2,cy:r.top+r.height/2,R:r.width*.34,id:e.pointerId,t:Date.now(),moved:false,was:JOY.lat,sx:e.clientX,sy:e.clientY};try{j.setPointerCapture(e.pointerId)}catch(_){}
   // reteszelt gombnál előbb mozdulni kell (különben ez koppintás = állj); szabad gombnál azonnal követi az ujjat
   if(!JOY.lat){const k=Math.hypot(e.clientX-JOY.drag.cx,e.clientY-JOY.drag.cy);if(k>JOY.drag.R*.35){JOY.drag.moved=true;JOY.move(e)}}},
  move(e){const g=JOY.drag;if(!g||e.pointerId!==g.id)return;if(!g.moved){if(Math.hypot(e.clientX-g.sx,e.clientY-g.sy)<7)return;g.moved=true}let dx=e.clientX-g.cx,dy=e.clientY-g.cy;const m=Math.hypot(dx,dy);if(m>g.R){dx*=g.R/m;dy*=g.R/m}
