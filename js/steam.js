@@ -103,19 +103,19 @@ const STM={held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst
    st.appendChild(w);
    const ev=(id,dn,up)=>{const b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(b.disabled)return;try{b.setPointerCapture(e.pointerId)}catch(x){}b.classList.add('dn');dn()});['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,e=>{e.stopPropagation();b.classList.remove('dn');up&&up()}))};
    ev('kzBF',()=>STM.stoke());ev('kzBV',()=>STM.ventDown(),()=>STM.ventUp());ev('kzBR',()=>STM.repDown(),()=>STM.repUp());ev('kzBA',()=>STM.auto());
-   w.querySelector('.kzx').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{PN.set('kz',0)}catch(x){}STM.ui(true)})}
+   const cx=w.querySelector('.kzx');cx.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation()});cx.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();try{PN.set('kz',0)}catch(x){}STM.ui(true)})}
   STM.W=w;const o=STM.st(),B=STM.B(),on=!!o&&STM.active()&&!(W.CIN&&CIN.on)&&!(W.PN&&!PN.vis('kz'));
   for(const id of['stmF','stmV','stmR']){const b=document.getElementById(id);if(b)b.style.display='none'}
-  w.style.display=on?'':'none';if(!on)return true;
+  w.style.display=on?'':'none';if(!on){STM.held=0;STM.rh=0;return true}/* rejtett ablaknál a nyomva tartott szelep/javítás nem ragadhat be */
   // hely: a páncél-kijelző alatt (a játéktér bal oldalán)
   try{const cv=document.getElementById('cv'),hr=W.PN?PN.rc('hull'):null;const top=Math.round((cv?cv.offsetTop:0)+(hr?hr.y+hr.h+8:104));if(w._t!==top){w._t=top;w.style.top=top+'px'}
    // kis kijelzőn tömör nézet (tárcsa nélkül), hogy ne lógjon a kamera / kijelző gombokra
-   const rb=document.getElementById('cinBtn')||document.getElementById('pnBtn');if(rb){const lim=(st.classList.contains('kzR')?(rb._t0||rb.offsetTop):rb.offsetTop)-6;if(!st.classList.contains('kzR'))rb._t0=rb.offsetTop;const cmp=top+128>lim;w.classList.toggle('cmp',cmp);st.classList.toggle('kzR',top+w.offsetHeight>lim)}}catch(e){}
+   const rbs=['cinBtn','pnBtn'].map(i=>document.getElementById(i)).filter(b=>b&&b.offsetParent!==null);if(rbs.length){const rt=Math.min(...rbs.map(b=>b.offsetTop)),lim=rt-6;if(rt>0){const cmp=top+128>lim;w.classList.toggle('cmp',cmp);st.classList.toggle('kzR',top+w.offsetHeight>lim)}}/* a gombok függőleges helye a vízszintes eltolástól független, így nem kell tárolni */}catch(e){}
   const pb=(o.p*BAR).toFixed(1).replace('.',',')+' bar',pc=o.p>1.2?'#ff5a45':o.p>1?'#f0b83a':o.p<.4?'#6cc4ff':'#7cf09a';const P=document.getElementById('kzP');if(P.textContent!==pb)P.textContent=pb;P.style.color=pc;
   document.getElementById('kzF').style.width=Math.round(o.f*100)+'%';
-  const FL=document.getElementById('kzFL'),fl=B[2]===2?'ADAGOLÓ':o.au?'AUTO':'KÉZI';if(FL.textContent!==fl)FL.textContent=fl;
+  const FL=document.getElementById('kzFL'),fl=B[2]===2?'ADAGOLÓ':o.au?'AUTO':'KÉZI';if(FL._s!==fl){FL._s=fl;FL.textContent=fl}
   const hot=o.p>1.05&&B[1]<1,hint=o.lk?['Szivárgás – tartsd a 🔧 gombot','#ff5a45']:hot?['Túl magas – tartsd a ♨ gombot','#ff9a30']:o.p<.45?[B[2]===2||o.au?'Melegszik…':'Hideg – tüzelj 🔥','#6cc4ff']:['Optimális – teljes teljesítmény','#7cf09a'];
-  const Sx=document.getElementById('kzS');if(Sx.textContent!==hint[0])Sx.textContent=hint[0];Sx.style.color=hint[1];
+  const Sx=document.getElementById('kzS');if(Sx._s!==hint[0]){Sx._s=hint[0];Sx.textContent=hint[0]}Sx.style.color=hint[1];/* a forrásszöveghez hasonlít (angolul a DOM már a fordítást tartalmazza) */
   w.classList.toggle('alarm',!!(hot||o.lk));
   const bF=document.getElementById('kzBF'),bV=document.getElementById('kzBV'),bR=document.getElementById('kzBR'),bA=document.getElementById('kzBA'),flt=STM.faults();
   bF.disabled=B[2]===2;bF.classList.toggle('low',o.f<.25&&B[2]<2&&!o.au);bV.classList.toggle('hot',o.p>1.0);bV.classList.toggle('on',!!STM.held);

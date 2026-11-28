@@ -16,7 +16,7 @@ const HILL={e0:0,rot:0,sl:0,
  vis(x0,x1){if(Math.abs(HILL.e0)>.05)return true;if(x1<330&&x0>-280)return false;return true},
  zone(x){return cl((Math.abs(x)-760)/160,0,1)},
  // frissítés minden képkockán: a felszínen a viszonyítási szint követi a terepet, föld alatt befagy
- frame(dt,rx,ry){if(typeof S==='undefined')return;if(S.depth<.5&&ry<.6){const t=HILL.E(rx),k=Math.min(1,dt*10);HILL.e0+=(t-HILL.e0)*k;if(Math.abs(t-HILL.e0)<.002)HILL.e0=t;S.e0=+HILL.e0.toFixed(3)}
+ frame(dt,rx,ry){if(typeof S==='undefined')return;if(S.depth<.5&&ry<.6&&!(W.WIN&&WIN.seq)){/* csörlőzés közben a viszonyítási szint befagy */const t=HILL.E(rx),k=Math.min(1,dt*10);HILL.e0+=(t-HILL.e0)*k;if(Math.abs(t-HILL.e0)<.002)HILL.e0=t;S.e0=+HILL.e0.toFixed(3)}
   else if(typeof S.e0==='number'&&isFinite(S.e0)&&Math.abs(S.e0-HILL.e0)>.001&&S.depth>=.5&&!HILL._fz){HILL.e0=S.e0}
   HILL._fz=S.depth>=.5},
  // a gép dőlése és függőleges eltolása a lejtőn (pixelben K-val szorozva a hívó oldalon)

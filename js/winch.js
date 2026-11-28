@@ -10,10 +10,13 @@
 W.MODS=W.MODS||[];W.MODS.push('winch');
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const WIN={seq:null,
- on(){if(WIN.seq&&typeof S!=='undefined'&&!(S.win&&S.st==='H'))WIN.seq=null;return !!WIN.seq},
+ on(){if(WIN.seq&&typeof S!=='undefined'&&!(S.win&&S.st==='H'))WIN.seq=null;if(WIN.post&&typeof S!=='undefined'&&S.st!=='H')WIN.post=0;return !!WIN.seq||!!WIN.post},
  // indítás: true = átvette az irányítást
  start(){try{if(typeof S==='undefined'||!(S.depth>0)||WIN.seq)return !!WIN.seq;if(W.NET&&NET.falling)return false;
-  const g=W.TER?TER.ground(S.x):0,dist=Math.max(0,S.depth-g),dur=cl(3+dist/450,3,10)*1000;
+  const g=W.TER?TER.ground(S.x):0;
+  // völgyben a gép már a terep felszínén (vagy fölötte) van: nincs mit húzni, csak a viszonyítási szint igazodik
+  if(S.depth<=g+.01){S.depth=0;try{if(W.HILL){HILL.e0=HILL.E(S.x);S.e0=+HILL.e0.toFixed(3);HILL._fz=false}}catch(e){}WIN.trail();S.st='idle';S.mode='';return true}
+  const dist=Math.max(0,S.depth-g),dur=cl(3+dist/450,3,10)*1000;
   WIN.seq={t0:Date.now(),dur,x0:S.x,d0:S.depth,g,p:0};S.win=1;WIN.post=0;
   try{if(W.ARC)ARC.pl=null}catch(e){}
   // a gép a horgon orral lefelé lóg: a "D" irány képe (függőleges, a fej lent)
@@ -36,11 +39,13 @@ const WIN={seq:null,
   if(q.p>=1){WIN.seq=null;S.win=0;S.x=q.x0;S.depth=0;
    // a viszonyítási szint a terephez igazodik (mint amikor a járat kiér a felszínre)
    try{if(W.HILL){HILL.e0=HILL.E(S.x);S.e0=+HILL.e0.toFixed(3);HILL._fz=false}}catch(e){}
-   S.tr=[];try{if(typeof clank==='function')clank(.6);if(typeof hiss==='function')hiss(.3)}catch(e){}
+   WIN.trail();try{if(typeof clank==='function')clank(.6);if(typeof hiss==='function')hiss(.3)}catch(e){}
    if(W.HYD&&HYD.enabled()){HYD.pose=1;HYD.start(-1);WIN.post=1}else{if(W.HYD)HYD.pose=0;WIN.done()}}
   return true},
  post:0,
- done(){WIN.post=0;const X=W.PAD?PAD.X:0,d=S.x-X;S.tr=Math.abs(d)>.5?[[d>0?'R':'L',Math.abs(d)]]:[];S.st='idle';S.mode='';
+ // a felszíni hazaút (a lefektetés előtt beállítva, így megszakítás / újratöltés után is megvan)
+ trail(){const X=W.PAD?PAD.X:0,d=S.x-X;S.tr=Math.abs(d)>.5?[[d>0?'R':'L',Math.abs(d)]]:[]},
+ done(){WIN.post=0;WIN.trail();const d=S.x-(W.PAD?PAD.X:0);S.st='idle';S.mode='';
   try{msg(S.tr.length?'🪝 A gép a felszínen – a ⌂ innen a felszínen vezet haza ('+Math.round(Math.abs(d))+' m).':'☀ Hazaértél a bázisra!')}catch(e){}},
  // rajz: kötél a farok fölött függőlegesen fel (a daru gerendájáig, ha látszik), horog a farkon
  draw(V){const q=WIN.seq;if(!q||!V.lw)return;const x=V.x,K=V.K||10,t=V.lw(-13.5,0),top=-20;
