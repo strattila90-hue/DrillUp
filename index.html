@@ -85,7 +85,7 @@ h3{margin:14px 0 4px}select,input[type=range]{width:100%;font:inherit;padding:6p
 <script src="js/tunnels.js"></script>
 <script src="js/lamps.js"></script><script src="js/rig.js"></script><script src="js/pad.js"></script><script src="js/joy.js"></script><script src="js/complex.js"></script><script src="js/complex2.js"></script><script src="js/vart.js"></script><script src="js/grind.js"></script><script src="js/tbm.js"></script><script src="js/statgen.js"></script><script src="js/winch.js"></script>
 <script>
-const $=s=>document.querySelector(s),G=9.81,A=Math.PI*.36,R=6371e3,VER='5.46';
+const $=s=>document.querySelector(s),G=9.81,A=Math.PI*.36,R=6371e3,VER='5.47';
 const NFC={},nf=(n,d=0)=>{const l=(typeof I18N!=='undefined'&&I18N.lang==='en')?'en-US':'hu-HU',k=l+d;let f=NFC[k];if(!f){try{f=NFC[k]=new Intl.NumberFormat(l,{maximumFractionDigits:d})}catch(e){return n.toLocaleString(l,{maximumFractionDigits:d})}}return f.format(n)};/* gyorsítótárazott formázó: a toLocaleString minden hívásnál új formázót épít (képkockánként sokszor) */
 const fd=n=>nf(n,n<100?2:1)+' m'+(n>=1000?` (${nf(n/1000,3)} km)`:'');
 const fk=k=>k<1?nf(k*1000,1)+' g':k>=1e4?nf(k/1000,2)+' t':nf(k,1)+' kg';
@@ -332,7 +332,7 @@ function OUTL(x,draw){if(window.Gov&&Gov.q===0){draw(x);return}let m;try{m=x.get
  s.setTransform(1,0,0,1,0,0);s.globalCompositeOperation='source-over';s.clearRect(0,0,bw,bh);s.drawImage(olC,0,0);s.globalCompositeOperation='source-in';s.fillStyle='#0b0d10';s.fillRect(0,0,bw,bh);s.globalCompositeOperation='source-over';
  // talajárnyék (csak vízszintes gépnél, a felszínen): lágy ellipszis a lánctalp alatt
  if(Math.abs(m.b)<Math.abs(m.a)*.08&&typeof S!=='undefined'&&S.depth<1){x.save();x.setTransform(m.a,m.b,m.c,m.d,m.e,m.f);const sg=x.createRadialGradient(-6,2.15,.2,-6,2.15,7.5);sg.addColorStop(0,'rgba(0,0,0,.55)');sg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=sg;x.save();x.translate(-6,2.15);x.scale(1,.12);x.beginPath();x.arc(0,0,7.5,0,7);x.restore();x.fill();x.restore()}
- x.save();x.setTransform(1,0,0,1,0,0);for(let k=0;k<8;k++){const q=k*Math.PI/4;x.drawImage(olS,0,0,bw,bh,bx+Math.cos(q)*T,by+Math.sin(q)*T,bw,bh)}
+ x.save();x.setTransform(1,0,0,1,0,0);const nO=window.Gov&&Gov.q<2?4:8;/* közepes minőségen 4 átlós eltolás (fele annyi teljes rétegrajz), a körvonal alig vékonyabb */for(let k=0;k<nO;k++){const q=nO===8?k*Math.PI/4:k*Math.PI/2+Math.PI/4,tq=nO===8?T:T*1.15;x.drawImage(olS,0,0,bw,bh,bx+Math.cos(q)*tq,by+Math.sin(q)*tq,bw,bh)}
  x.drawImage(olC,0,0,bw,bh,bx,by,bw,bh);x.restore()}
 function trackDraw(x,o){if(window.VART&&VART.ok2()&&VART.track(x,o))return;const{dep,trk,pv}=o,xr=-10.9,xf=-1.9,r=.45,cyT=1.55,L2=xf-xr,Pm=2*L2+2*Math.PI*r,N=48,sp=Pm/N,rr=(a,b,c,d,q)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,c,d,q);else x.rect(a,b,c,d)};
  const pos=s0=>{let s=((s0%Pm)+Pm)%Pm;if(s<L2)return[xr+s,cyT-r,0];s-=L2;if(s<Math.PI*r){const a=-Math.PI/2+s/r;return[xf+r*Math.cos(a),cyT+r*Math.sin(a),a+Math.PI/2]}s-=Math.PI*r;if(s<L2)return[xf-s,cyT+r,Math.PI];s-=L2;const a=Math.PI/2+s/r;return[xr+r*Math.cos(a),cyT+r*Math.sin(a),a+Math.PI/2]};

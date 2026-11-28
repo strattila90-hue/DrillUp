@@ -65,6 +65,10 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.47
+- Recovery winch survives closing the app mid-haul: the state is saved, and after reloading the winch carries on from where the machine is (previously the old route-return logic could have sent it back down).
+- Performance: on medium quality the machine outline uses 4 diagonal offsets instead of 8 (half the full-layer draws, visually the same).
+
 ## v5.46
 - Performance: the full-screen bloom (high quality only) now refreshes its downscaled glow layer every 3rd frame instead of reading back the whole canvas every frame (about a third of its cost), and number formatting uses cached formatters instead of building a new one on every call (several times per frame).
 
