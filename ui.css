@@ -590,3 +590,6 @@ button,.b,.mb,.mt,#nv button,select{touch-action:manipulation}
 .bpt td{font-variant-numeric:tabular-nums;font-size:13.5px}
 /* Műhely: a fejlesztés gomb a görgethető terület aljához tapad, amíg a kártya látszik (mindig elérhető) */
 .bpbuy{position:sticky;bottom:6px;z-index:2;box-shadow:0 -6px 14px rgba(15,11,8,.85),0 3px 0 #7a4a08!important}
+
+/* Depó: tétlen műveleti sáv nem tapad a tartalomra (nem takar), visszafogott */
+.dpBar.idle{position:static;background:transparent;border-color:rgba(107,86,54,.4);box-shadow:none}
