@@ -10,7 +10,7 @@
 W.MODS=W.MODS||[];W.MODS.push('winch');
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const WIN={seq:null,
- on(){return !!WIN.seq},
+ on(){if(WIN.seq&&typeof S!=='undefined'&&!(S.win&&S.st==='H'))WIN.seq=null;return !!WIN.seq},
  // indítás: true = átvette az irányítást
  start(){try{if(typeof S==='undefined'||!(S.depth>0)||WIN.seq)return !!WIN.seq;if(W.NET&&NET.falling)return false;
   const X=W.PAD?PAD.X:0,dist=Math.hypot(S.x-X,S.depth),dur=cl(3+dist/450,3,10)*1000;
@@ -24,6 +24,8 @@ const WIN={seq:null,
  snd(d){try{if(typeof hiss==='function')hiss(.35);if(typeof clank==='function')clank(.55);if(W.MX&&MX.hum)MX.hum(70,120,Math.min(9,d),.1,9,.2)}catch(e){}},
  // a step() elején hívja: igaz = a csörlő mozgatja a gépet
  step(dt){let q=WIN.seq;
+  // új játék / mentés betöltése a csörlőzés közben: a régi sorozat eldobása (ne írja felül az új állapotot)
+  if(q&&!(S.win&&S.st==='H')){WIN.seq=null;q=null}
   // mentésből visszatöltve (a csörlőzés közben bezárt játék): onnan folytatja, ahol a gép van
   if(!q&&S.win){if(S.st==='H'&&S.depth>0){S.win=0;WIN.start();q=WIN.seq}else if(S.depth<=0){S.win=0;if(S.st==='H'){S.tr=[];S.st='idle';S.mode=''}}}
   if(!q)return false;q.p=cl((Date.now()-q.t0)/q.dur,0,1);const e=ease(q.p),X=W.PAD?PAD.X:0;
@@ -32,7 +34,7 @@ const WIN={seq:null,
    try{if(typeof clank==='function')clank(.6);if(typeof hiss==='function')hiss(.3)}catch(e){}
    // a daru vízszintesre forgatja és a platformra fekteti (a hidraulikus felállító visszafelé)
    if(W.HYD&&HYD.enabled()){HYD.pose=1;HYD.start(-1)}else if(W.HYD)HYD.pose=0;
-   try{msg('🪝 A gép a felszínen, az indítóálláson.')}catch(e){}}
+  }
   return true},
  // rajz: kötél a farok fölött függőlegesen fel (a daru gerendájáig, ha látszik), horog a farkon
  draw(V){const q=WIN.seq;if(!q||!V.lw)return;const x=V.x,K=V.K||10,t=V.lw(-13.5,0),g=W.PAD&&PAD._g,top=g&&Math.abs(t[0]-V.SX(PAD.X))<K*12?g.top+K*.5:-20;

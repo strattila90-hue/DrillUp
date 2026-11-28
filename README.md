@@ -65,6 +65,10 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.48
+- English: translations for the winch, shallow-drilling, dust-generator and volcano texts, plus a few older messages that were still shown in Hungarian (back at base, free fall, workshop sign, unloading hint).
+- Fixes from a code review: starting a new game or loading a save during a winch haul no longer lets the old haul overwrite the new state; the depot rail drawing can no longer loop forever on invalid input and no longer leaks its line width; the fast-return streak effect stays off during winch hauls; the hydraulic legs are not drawn inverted while they are still tiny; no duplicate arrival message after the winch.
+
 ## v5.47
 - Recovery winch survives closing the app mid-haul: the state is saved, and after reloading the winch carries on from where the machine is (previously the old route-return logic could have sent it back down).
 - Performance: on medium quality the machine outline uses 4 diagonal offsets instead of 8 (half the full-layer draws, visually the same).
