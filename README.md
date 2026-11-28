@@ -65,6 +65,9 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.59
+- Less lag on phones: touch devices now start on the lightest quality and only step up after a long smooth stretch; Auto reacts faster (1.5 s instead of 2.5 s) and reaches the smaller internal resolution quickly; on low/medium quality the bit close-up is rendered into an offscreen canvas ~10×/s and blitted in between (it was ~300 draw calls every frame). Measured on a 4× slowed CPU in Auto mode: drilling 63 → 43 ms per frame, base 54 → 44 ms, surface 60 → 52 ms.
+
 ## v5.58
 - Strange caves while drilling: fixed, seed-based discoverable cavities – ancient painted caves (20–600 m), glowing fungus caves, underground lakes, alien crystal caves (down to 12 km), unknown metal structures (15–60 km) – and the unique Gate of Hell at ~6.66 km (lava lake, lava falls, obsidian gate with glowing runes, rising embers). Drilling into one gives a discovery message and a one-time reward growing with depth; the Knowledge tab keeps a log. Their lights break through the underground darkness.
 - Workshop: all six drill bits redrawn as realistic 3/4 views (mill-tooth and TCI tricones, PDC with spiral blades, impregnated diamond crown, hybrid, crystalline); wear dulls the cutters.

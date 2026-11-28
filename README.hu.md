@@ -65,6 +65,9 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.59
+- Kevesebb akadás telefonon: érintőképernyős eszközön a legkönnyebb fokozatról indul, és csak tartósan sima futás után lép feljebb; az Auto gyorsabban reagál (2,5 helyett 1,5 s), és hamar eléri a kisebb belső felbontást; alacsony/közepes minőségen a fúrófej közeli nézete háttérvászonra rajzolódik ~10×/s, köztük egyetlen képként másolódik (eddig képkockánként ~300 rajzolási hívás volt). 4× lassított processzoron, Auto módban mérve: fúrás 63 → 43 ms/képkocka, bázis 54 → 44 ms, felszín 60 → 52 ms.
+
 ## v5.58
 - Különös barlangok fúrás közben: rögzített, a mentés szerinti helyeken felfedezhető üregek – ősi barlangrajzos üreg (20–600 m), világító gombás barlang, föld alatti tó, idegen kristálybarlang (12 km-ig), ismeretlen fémszerkezet (15–60 km) – és az egyedi Pokol bejárata ~6,66 km mélyen (lávató, lávazuhatagok, obszidiánkapu izzó rúnákkal, felszálló parázs). Belefúráskor felfedezés-üzenet és egyszeri, a mélységgel növő jutalom; a Tudás fülön napló. Fényeik áttörik a földalatti sötétséget.
 - Műhely: mind a hat fúrófej újrarajzolva valósághű 3/4 nézetben (marófogas és TCI görgős fej, spirális PDC, impregnált gyémánt korona, hibrid, kristály); a kopás tompítja a vágóéleket.
