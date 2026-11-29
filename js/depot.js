@@ -51,17 +51,17 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
   if(DEP.job)return;
   const any=sum(S.cg)>1e-6||sum(S.fin)>0;if(!any)return toast('A gép raktára üres.');
   if(DEP.stock()>=val('s')-1e-6&&sum(S.cg)>1e-6)return toast('A raktártelep tele van – adj el vonattal vagy fejleszd.');
-  DEP.job=true;DEP.jobT=0;DEP.refresh()},
+  DEP.job=true;DEP.jobT=0;DEP.paid=0;DEP.refresh()},
  stop(){if(!DEP.job)return;DEP.job=false;DEP.refresh()},
  step(dt){ // a szalag: kg/s sebességgel viszi át a rakományt a gépből a depóba
   if(!DEP.job)return;if(!base()||S.st!=='idle'){DEP.job=false;DEP.refresh();return}
   DEP.age();DEP.clampCq();let budget=val('b')*dt,space=Math.max(0,val('s')-DEP.stock());
   const val1=n=>{const b0=bp(n);return(b0!=null?price(n,b0):0)};const names=Object.keys(S.cg).filter(n=>S.cg[n]>0).sort((a,b)=>val1(b)-val1(a)||S.cg[b]-S.cg[a]);
   for(const n of names){if(budget<=0||space<=0)break;const have=S.cg[n],m=Math.min(have,budget,space),fr=m/have,cm=(S.cq[n]||0)*fr,qin=((m-cm)+cm*CVAL)/m,old=S.dp[n]||0;
-   S.dq[n]=(old*DEP.q(n)+m*qin)/(old+m);S.dp[n]=old+m;S.cg[n]=have-m;if(S.cg[n]<1e-9)delete S.cg[n];if(S.cq[n])S.cq[n]-=cm;budget-=m;space-=m}
+   S.dq[n]=(old*DEP.q(n)+m*qin)/(old+m);S.dp[n]=old+m;{const b0=bp(n);if(b0!=null){const pay=m*price(n,b0)*qin;if(pay>0&&isFinite(pay)){S.cash+=pay;DEP.paid=(DEP.paid||0)+pay;if(!S.dpp)S.dpp={};S.dpp[n]=(S.dpp[n]||0)+m}}}S.cg[n]=have-m;if(S.cg[n]<1e-9)delete S.cg[n];if(S.cq[n])S.cq[n]-=cm;budget-=m;space-=m}
   DEP.clampCq();
   const left=sum(S.cg);DEP.jobT+=dt;
-  if(left<=1e-6){for(const n in S.fin){S.dpf[n]=(S.dpf[n]||0)+S.fin[n]}S.fin={};S.cg={};S.cq={};DEP.job=false;if(W.ding)ding();msg('🏗 Kirakodás kész – a nyersanyag a depóban van.');DEP.autoEnd();DEP.refresh();return}
+  if(left<=1e-6){for(const n in S.fin){S.dpf[n]=(S.dpf[n]||0)+S.fin[n]}S.fin={};S.cg={};S.cq={};DEP.job=false;if(W.ding)ding();msg('🏗 Kirakodás kész – a nyersanyag a depóban van'+(DEP.paid>0?', kifizetve: '+ft(DEP.paid):'')+'.');DEP.paid=0;DEP.autoEnd();DEP.refresh();return}
   if(space<=0){if(DEP.auto&&!DEP.trainAway()&&DEP.plan().out.length){msg('🚂 A raktártelep megtelt – a vonat elviszi a készletet, a kirakodás folytatódik.');DEP.ship();return}DEP.auto=false;DEP.job=false;msg('🏗 A raktártelep megtelt – a maradék a gépen marad. '+(DEP.trainAway()?'A vonat úton van: ha visszaért, adj el és ürítsd újra.':'Adj el vonattal, majd ürítsd újra.'));DEP.refresh()}},
  // „Kirakodás és eladás” egy gombnyomásra: kirakodik, a végén (és ha közben megtelik a depó) a vonat elviszi a készletet
  auto:false,
@@ -72,10 +72,10 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
  act(){const b=base(),away=DEP.trainAway(),has=sum(S.cg)>1e-6||sum(S.fin)>0,p=DEP.plan();
   if(!b)return{t:'🏠 Menj a bázisra',dis:1,k:'x'};
   if(S.st!=='idle'&&!DEP.job)return{t:'✋ Állítsd meg a gépet',dis:1,k:'x'};
-  if(DEP.job)return{t:'■ Megállít – '+fk(sum(S.cg))+' maradt',dis:0,k:'stop',fn:()=>{DEP.auto=false;DEP.stop()}};
+  if(DEP.job)return{t:'■ Megállít – '+fk(sum(S.cg))+' maradt'+(DEP.paid>0?' · +'+ft(DEP.paid):''),dis:0,k:'stop',fn:()=>{DEP.auto=false;DEP.stop()}};
   if(has)return{t:'⬇ Kirakodás – '+fk(sum(S.cg)),dis:0,k:'start',fn:()=>DEP.start()};
   if(away)return{t:'🚂 Úton… '+Math.max(0,Math.ceil((S.tw.t1-now())/1e3))+' mp',dis:1,k:'away'};
-  if(p.out.length)return{t:'🚂 Eladás – '+ft(p.cash)+' ('+fk(p.kg)+')',dis:0,k:'sell',fn:()=>DEP.ship()};
+  if(p.out.length)return{t:p.cash>0?'🚂 Eladás – '+ft(p.cash)+' ('+fk(p.kg)+')':'🚂 Elszállítás – '+fk(p.kg),dis:0,k:'sell',fn:()=>DEP.ship()};
   return{t:'Nincs mit kirakodni vagy eladni',dis:1,k:'none'}},
  allOk(){return base()&&S.st==='idle'&&!DEP.job&&(sum(S.cg)>1e-6||sum(S.fin)>0)},
  bar(){const a=DEP.act(),al=DEP.allOk();return`<div class="dpBar${a.dis&&!al?' idle':''}">${al?'<button class="b g" id="dpAll" onclick="DEP.all()">⬇🚂 Kirakodás és eladás</button>':''}<button class="b ${a.k==='sell'||a.k==='start'?'':'g'}" id="dpAct" ${a.dis?'disabled':''} onclick="DEP.primary()">${a.t}</button></div>`},
@@ -84,16 +84,16 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
  plan(){ // a vonat a legértékesebb (Ft/kg) anyagot viszi előre, a kapacitásig
   DEP.age();const capK=val('v'),it=[];
   for(const n in S.dpf){const c=S.dpf[n],f=FD.find(x=>x[0]==n);if(f&&c>0)it.push({k:'f',n,c,m:f[4],u:f[5]/Math.max(f[4],1e-9),p:f[5]})}
-  for(const n in S.dp){const kg=S.dp[n],b=bp(n);if(kg>0&&b!=null){const p=price(n,b)*DEP.q(n);it.push({k:'m',n,c:kg,m:1,u:p,p})}}
+  for(const n in S.dp){const kg=S.dp[n],b=bp(n);if(kg>0&&b!=null){const p=price(n,b)*DEP.q(n);it.push({k:'m',n,c:kg,m:1,u:p,p,pre:Math.min(kg,(S.dpp&&S.dpp[n])||0)})}}
   it.sort((a,b)=>b.u-a.u);let left=capK,cash=0,kg=0;const out=[];
-  for(const e of it){if(left<=0)break;let take=e.k==='f'?Math.min(e.c,Math.floor(left/Math.max(e.m,1e-9))):Math.min(e.c,left);if(!(take>0))continue;const m=take*e.m;out.push({k:e.k,n:e.n,take});cash+=take*e.p;kg+=m;left-=m}
+  for(const e of it){if(left<=0)break;let take=e.k==='f'?Math.min(e.c,Math.floor(left/Math.max(e.m,1e-9))):Math.min(e.c,left);if(!(take>0))continue;const m=take*e.m;const pre=Math.min(take,e.pre||0);out.push({k:e.k,n:e.n,take,pre});cash+=(take-pre)*e.p;kg+=m;left-=m}
   return{out,cash,kg}},
  ship(){
   if(!base())return toast('A vonatot a bázison lehet megrakni.');if(DEP.trainAway())return toast('A vonat úton van.');
   const p=DEP.plan();if(!p.out.length)return toast('Nincs mit eladni – előbb ürítsd ki a gépet a depóba.');
-  for(const e of p.out){if(e.k==='f'){S.dpf[e.n]-=e.take;if(S.dpf[e.n]<=0)delete S.dpf[e.n]}else{S.dp[e.n]-=e.take;if(S.dp[e.n]<1e-6){delete S.dp[e.n];delete S.dq[e.n]}}}
+  for(const e of p.out){if(e.k==='f'){S.dpf[e.n]-=e.take;if(S.dpf[e.n]<=0)delete S.dpf[e.n]}else{S.dp[e.n]-=e.take;if(S.dpp&&S.dpp[e.n]){S.dpp[e.n]-=e.pre||0;if(S.dpp[e.n]<1e-6)delete S.dpp[e.n]}if(S.dp[e.n]<1e-6){delete S.dp[e.n];delete S.dq[e.n];if(S.dpp)delete S.dpp[e.n]}}}
   S.cash+=p.cash;S.tw={t0:now(),t1:now()+val('m')*1e3,kg:p.kg,cash:p.cash};
-  msg('🚂 A vonat elindult ('+fk(p.kg)+') – kifizetve: '+ft(p.cash));toast('🚂 Eladva: '+ft(p.cash));if(W.beep){beep(180,.5,.18,'sawtooth');setTimeout(()=>beep(240,.4,.14,'sawtooth'),280)}
+  msg('🚂 A vonat elindult ('+fk(p.kg)+')'+(p.cash>0?' – kifizetve: '+ft(p.cash):' – az árát már a kirakodáskor megkaptad'));toast(p.cash>0?'🚂 Eladva: '+ft(p.cash):'🚂 Elszállítva: '+fk(p.kg));if(W.beep){beep(180,.5,.18,'sawtooth');setTimeout(()=>beep(240,.4,.14,'sawtooth'),280)}
   DEP.refresh()},
  // ---------- épületek ----------
  upgrade(k){const B=BLD[k];if(!B)return;if(!base())return toast('Fejleszteni csak a bázison lehet.');const l=lv(k);if(l>=MAXL)return;if(!DEP.gain(k))return toast('Maximális szint (Lv 20).');const p=pAt(k,l+1);if(S.cash<p)return toast('Nincs elég pénzed.');
@@ -108,6 +108,7 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
   const map=k=>{const s=o[k],r={};if(s&&typeof s==='object'&&!Array.isArray(s))for(const n in s)if(known.has(n)&&typeof s[n]==='number'&&isFinite(s[n])&&s[n]>0)r[n]=Math.min(s[n],CLAMP);o[k]=r};
   map('dp');map('cq');
   const dq={};for(const n in o.dp)dq[n]=num(o.dq&&o.dq[n],.3,1,1);o.dq=dq;
+  const pp={};if(o.dpp&&typeof o.dpp==='object'&&!Array.isArray(o.dpp))for(const n in o.dp){const v=o.dpp[n];if(typeof v==='number'&&isFinite(v)&&v>0)pp[n]=Math.min(v,o.dp[n])}o.dpp=pp;
   const f={};if(o.dpf&&typeof o.dpf==='object'&&!Array.isArray(o.dpf))for(const n in o.dpf)if(FD.some(x=>x[0]==n)&&Number.isFinite(o.dpf[n])&&o.dpf[n]>0)f[n]=Math.min(1e9,Math.floor(o.dpf[n]));o.dpf=f;
   for(const n in o.cq){const c=o.cg&&o.cg[n]||0;if(!(c>0))delete o.cq[n];else if(o.cq[n]>c)o.cq[n]=c}
   const bd={},ob=o.bd&&typeof o.bd==='object'?o.bd:{};for(const k in BLD)bd[k]=Number.isInteger(ob[k])?Math.min(MAXL,Math.max(0,ob[k])):0;o.bd=bd;
