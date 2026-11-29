@@ -151,4 +151,21 @@ t('élő játék: mélyen, veszélyek mellett a HUD-frissítés hiba nélkül fu
  g.sb.ANOM.shadowT=5;ok(H.sig(L,H.hyd(99,.3),true)!==H.sig(L,H.hyd(99,.3),false))});
 t('stílus: nincs backdrop-filter / elmosás / gradiens; „kevesebb mozgás” tisztelve; a sáv kisebb, mint a jobb oldali műszeroszlop melletti hely',()=>{const c=fs.readFileSync(ROOT+'/js/hazhud.js','utf8'),css=c.slice(c.indexOf('st.textContent'));ok(!/backdrop-filter\s*:|blur\(|gradient\(/.test(css));ok(/prefers-reduced-motion:reduce/.test(css));ok(/tabular-nums/.test(css));
  const u=fs.readFileSync(ROOT+'/ui.css','utf8'),m=u.match(/\.gauges\.hudR\{position:absolute;right:(\d+)px;[^}]*width:(\d+)px/);ok(m);const occ=+m[1]+ +m[2];for(const x of css.matchAll(/max-width:calc\(100% - (\d+)px\)/g))ok(+x[1]>=occ+4,'sáv-tartalék '+x[1]+' ≥ '+(occ+4))});
+
+group('SFX1) Veszély-hangok és rezgés');
+t('küszöb → jelzés: a magasabb fokozat kiváltja az alacsonyabbat',()=>{const X=boot().sb.HSFX,c=v=>X.cues(v);eq(c({}),[]);eq(c({rockBurstRisk:.74,convergencePct:30,gasPPM:299,hydraulicTempC:75}),[]);
+ eq(c({rockBurstRisk:.75,convergencePct:31,gasPPM:300,hydraulicTempC:76}),['rbWarn','groan','gasWarn','hydWarn']);eq(c({rockBurstRisk:1,convergencePct:75,gasPPM:700,hydraulicTempC:96}),['rbWarn','pinch','gasCrit','hydCrit'])});
+t('lehűlési idők: 2,5 / 5 / 3 / 3,5 / 1,8 / 5 / 2,5 s – a kapu közben zár, utána nyit',()=>{const X=boot().sb.HSFX;const cd={rbWarn:2.5,groan:5,pinch:3,gasWarn:3.5,gasCrit:1.8,hydWarn:5,hydCrit:2.5};
+ for(const k in cd){eq(X.CUE[k].cd,cd[k]);ok(X.gate(k,100));ok(!X.gate(k,100+cd[k]-.01),k+' lehűlés alatt');ok(X.gate(k,100+cd[k]+.01),k+' utána')}ok(!X.gate('nincs',1))});
+t('AudioContext nélkül (fejhallgatós Node) és navigator.vibrate nélkül biztonságos no-op',()=>{const g=boot(),X=g.sb.HSFX;eq(X.ctx(),null);X.now=10;eq(X.play('burst'),false);eq(X.hap('burst'),false);eq(X.noise(),null);
+ X.now=20;g.T.S.gm={rb:.9,cv:80,gp:800,ht:99};eq(g.frames(60),[]);eq(X.voices,0)});
+t('hangkörnyezettel: lejátszik, legfeljebb 4 hang szól egyszerre, a zajpuffer egyszer készül; némítva nem szól',()=>{const g=boot(),X=g.sb.HSFX,vm=require('vm');vm.runInContext('aInit()',g.sb);ok(X.ctx());X.now=1;
+ ok(X.play('burst'));const b=X.noise();ok(b);eq(X.voices,1,'egy jelzés = egy hang (két réteg)');X.now=2;ok(X.play('gasCrit'));X.now=3;ok(X.play('hydCrit'));X.now=4;ok(X.play('rbWarn'));eq(X.voices,4);
+ X.now=50;eq(X.play('pinch'),false,'telített: legfeljebb 4');eq(X.voices,4);X.stopAll();let dc=0;const src={},c={n:2};X.voices=1;X.act.push(src);X._end([{disconnect(){dc++}},{disconnect(){dc++}}],src,c);const src2={};X.act.push(src2);X._end([{disconnect(){dc++}}],src2,c);src.onended();eq(X.voices,1,'az első réteg vége még nem szabadít');src2.onended();eq([X.voices,dc,X.act.length],[0,3,0],'onended: leválás + felszabadulás');eq(X.noise(),b,'ugyanaz a puffer');X.stopAll();eq(X.voices,0);g.T.S.set.vol=0;X.now=99;eq(X.play('groan'),false)});
+t('rezgés: a minták a táblázat szerint; kevesebb mozgásnál, főmenüben, letiltva nem rezeg; 1,5 s-onként legfeljebb egyszer',()=>{const g=boot(),X=g.sb.HSFX,calls=[];g.sb.navigator.vibrate=p=>calls.push(p);X.now=1;
+ ok(X.hap('rbWarn'));eq(calls[0],[25,40,25]);eq(X.hap('burst'),false,'1,5 s ritkítás');X.now=3;X.hap('burst');eq(calls[1],[90,40,50]);X.now=5;X.hap('gasWarn');eq(calls[2],[20,60,20]);X.now=7;X.hap('hydCrit');eq(calls[3],[30,40,30]);X.now=9;eq(X.hap('groan'),false,'nincs minta');
+ g.T.S.set.hap=0;X.now=20;eq(X.hap('burst'),false);g.T.S.set.hap=1;g.sb.matchMedia=()=>({matches:true});X.now=30;eq(X.hap('burst'),false);g.sb.matchMedia=undefined;
+ const m=boot({menu:true}),XM=m.sb.HSFX,c2=[];m.sb.navigator.vibrate=p=>c2.push(p);XM.now=1;eq(XM.hap('burst'),false);eq(XM.play('burst'),false);eq(c2,[])});
+t('a kőzetütés eseménye a hangot indítja; a főmenü megnyitásakor a szóló veszély-hangok leállnak',()=>{const g=boot(),X=g.sb.HSFX,vm=require('vm');vm.runInContext('aInit()',g.sb);X.now=5;const h=g.sb.HK['gm.burst'];ok(h&&h.length);h.forEach(f=>f({}));ok(X.last.burst===5);
+ ok(X.voices>0);g.setMenu(true);X.frame(.3);eq(X.voices,0);eq(X.act.length,0)});
 };
