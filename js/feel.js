@@ -12,13 +12,13 @@ const FEEL={tt:0,lastHap:0,lastTab:null,
  // egyszerre egy üzenet: ha az előző még friss (1,2 s-nál fiatalabb), az új sorba áll (legfeljebb 3); azonos szöveg csak meghosszabbítja
  q:[],cur:'',st:0,
  toast(t){t=String(t==null?'':t);const e=document.getElementById('toast');if(!e)return;const on=e.classList.contains('tshow');
-  if(on&&t===FEEL.cur){FEEL.arm(t);return}
+  if(on&&t===FEEL.cur){if(Date.now()-FEEL.st<6000)FEEL.arm(t);return}/* ismételt azonos szöveg legfeljebb 6 s-ig hosszabbít */
   if(on&&Date.now()-FEEL.st<1200){if(FEEL.q[FEEL.q.length-1]!==t){FEEL.q.push(t);if(FEEL.q.length>3)FEEL.q.shift()}return}
   FEEL.show(t)},
- show(t){const e=document.getElementById('toast');if(!e)return;FEEL.cur=t;FEEL.st=Date.now();e.textContent=t;e.classList.add('tshow');e.setAttribute('aria-hidden','false');FEEL.arm(t)},
+ show(t){const e=document.getElementById('toast');if(!e)return;if(FEEL.qt){clearTimeout(FEEL.qt);FEEL.qt=0;if(FEEL.q.length){FEEL.q.push(t);t=FEEL.q.shift()}}FEEL.cur=t;FEEL.st=Date.now();e.textContent=t;e.classList.add('tshow');e.setAttribute('aria-hidden','false');FEEL.arm(t)},
  arm(t){clearTimeout(FEEL.tt);const ms=Math.max(2400,Math.min(6000,1600+t.length*42));FEEL.tt=setTimeout(FEEL.hide,ms)},
  hide(){const e=document.getElementById('toast');if(!e)return;e.classList.remove('tshow');e.setAttribute('aria-hidden','true');FEEL.cur='';clearTimeout(FEEL.tt);
-  if(FEEL.q.length){const n=FEEL.q.shift();FEEL.tt=setTimeout(()=>FEEL.show(n),260)}},
+  if(FEEL.q.length&&!FEEL.qt){FEEL.qt=setTimeout(()=>{FEEL.qt=0;const n=FEEL.q.shift();if(n!=null)FEEL.show(n)},260)}},/* a sorban álló időzítő külön mezőben: egy közben érkező üzenet nem törli */
  // ---- haptika ----
  hap(ms){const now=Date.now();if(now-FEEL.lastHap<70)return;FEEL.lastHap=now;try{if(W.NAT&&NAT.hap)NAT.hap(ms);else if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
 };

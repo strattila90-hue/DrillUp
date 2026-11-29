@@ -65,6 +65,11 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.64
+- Kamera: a jármű KÖZEPE (nem a fúrófej csúcsa) van a kép közepén, simán követi az irányt. Távoli nézet: az új minitérképre koppintva a világ jóval nagyobb része látszik (0,55×), a kijelzők normál méretűek maradnak; újabb koppintásra vissza.
+- Minitérkép (fent középen): felszín, bázis, vulkánok, kifúrt járatok, felfedezett barlangok és a gép helye; a 👁 menüből elrejthető.
+- A barlangok a játékmenet részei: az üregben a gép nem fúr, hanem áthalad (gyorsabb, kevesebb üzemanyag, nincs hozam), a Pokol bejáratának hősége pedig a gyenge páncélt sebzi.
+- Javítások: a felugró üzenetek a v5.55 óta láthatatlanok voltak (a régi függvény felülírta az újat) – újra látszanak; a sorba állított üzenet nem veszhet el, az ismétlődő üzenet nem tarthatja fenn magát a végtelenségig; a barlangok a mentés valódi kezdőértékét használják (új mentésnél elmozdulhattak), a rajzolásuk hiba esetén is helyreállítja a vászon állapotát, és a barlangtípusok eloszlása a tervezett; a fúrófej közeli nézete bezáráskor / megálláskor azonnal eltűnik; az érintőképernyős laptopok nem indulnak kényszerből a legalacsonyabb minőségen.
 ## v5.63
 - Kőzetmechanika: 8 mélységi sáv és a Kola SG-3 (12 262 m) mérföldkő, folyamatos hő- és nyomásprofil. Kőzetütés-kockázat (0,75-nél figyelmeztetés, kontrollált kőzetütés), falösszenyomódás és haladási ellenállás.
 - Vágóél-hőmérséklet: a PDC-lapka 650–700 °C fölött gyorsan kopik, a görgős/TCI fej hőtűrőbb; a kopott fej 50% fölött enyhén, 80% fölött erősen lassít.

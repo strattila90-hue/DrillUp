@@ -46,7 +46,8 @@ const FACE={ang:0,lt:0,cyc(i,T,hard){const cy=(.8+hash(i*5.3)*.7)*(1+hard*.8),u=
  cc:null,ct:-1e9,cvis:false,crc:null,
  inset(V){const q=W.Gov?Gov.q:2;if(q>=2||typeof document==='undefined'||!document.createElement)return FACE.insetRaw(V);
   const x=V.x,ts=V.ts||0;let dp=1;try{dp=x.getTransform().a||1}catch(e){}
-  if(FACE.cc&&ts-FACE.ct<100&&ts>=FACE.ct&&FACE.cdp===dp&&FACE.cw===V.w){if(FACE.cvis){x.drawImage(FACE.cc,0,0,FACE.cc.width,FACE.cc.height,0,0,FACE.cc.width/dp,FACE.cc.height/dp);if(W.PN&&FACE.crc)PN.reg('face',FACE.crc[0],FACE.crc[1],FACE.crc[2],FACE.crc[3])}return}
+  const vis=!(S.set.fcl===0||!FACE.active()||(W.$&&$('#mm'))||(W.PN&&!PN.vis('face')));if(!vis){FACE.cvis=false;FACE.ct=-1e9;return}
+  if(FACE.cc&&ts-FACE.ct<100&&ts>=FACE.ct&&ts>0&&FACE.cdp===dp&&FACE.cw===V.w){if(FACE.cvis){x.drawImage(FACE.cc,0,0,FACE.cc.width,FACE.cc.height,0,0,FACE.cc.width/dp,FACE.cc.height/dp);if(W.PN&&FACE.crc)PN.reg('face',FACE.crc[0],FACE.crc[1],FACE.crc[2],FACE.crc[3])}return}
   const W2=124,H2=158;let c=FACE.cc;if(!c){c=FACE.cc=document.createElement('canvas')}const cw=Math.ceil(W2*dp),ch=Math.ceil(H2*dp);if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch}
   const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,ch);g.setTransform(dp,0,0,dp,0,0);
   const n0=W.PN?PN.R.length:0;FACE.insetRaw(Object.assign({},V,{x:g}));const r=W.PN&&PN.L.face;FACE.cvis=W.PN?PN.R.length>n0&&!!r:true;if(FACE.cvis)FACE.crc=[r.x,r.y,r.w,r.h];
