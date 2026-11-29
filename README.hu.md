@@ -65,6 +65,9 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.65
+- A bázis épületei újrarajzolva a Depó stílusában: irányítóközpont (szegecselt acél, sárgaréz díszítés, üvegezett irányítóterem operátorokkal, megfigyelőszint, lépcsőtorony), alkatrészraktár (bordás fal rozsdacsíkokkal, redőnykapu, zománctábla, felülvilágítók, polcok), konténerudvar, személyzeti épület és étkező (téglahomlokzat, belső terek, tetőtartály, parkoló autók), energetikai központ és trafóudvar (generátorcsarnok, sávos kémények, szigetelős transzformátorok, kerítés). A nappali és éjszakai változat egyszer, előre rajzolódik meleg fényű ablakokkal; képkockánként nincs többletköltség.
+
 ## v5.64
 - Kamera: a jármű KÖZEPE (nem a fúrófej csúcsa) van a kép közepén, simán követi az irányt. Távoli nézet: az új minitérképre koppintva a világ jóval nagyobb része látszik (0,55×), a kijelzők normál méretűek maradnak; újabb koppintásra vissza.
 - Minitérkép (fent középen): felszín, bázis, vulkánok, kifúrt járatok, felfedezett barlangok és a gép helye; a 👁 menüből elrejthető.
