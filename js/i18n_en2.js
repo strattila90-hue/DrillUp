@@ -1,6 +1,7 @@
 /* DrillUp Core Quest – English dictionary, part 2: minerals, classroom, volcanoes, layer descriptions, energy facts. */
 (function(W){'use strict';
 W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
+"ÜZEM.":"FUEL","PORG.":"DUST",
 "⭐ Csillag a GitHubon":"⭐ Star on GitHub",
 "📋 Beillesztés":"📋 Paste",
 "Az előadás csak álló gépnél indul.":"The lecture only starts while the machine is standing still.",
