@@ -65,6 +65,13 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.63
+- Rock mechanics: 8 depth zones and the Kola SG-3 (12,262 m) milestone, with a continuous temperature and pressure profile. Rock burst risk (warning at 0.75, controlled bursts), wall convergence and travel resistance.
+- Cutter temperature: PDC cutters wear fast above 650–700 °C, roller/TCI bits tolerate heat better; a worn bit slows mildly above 50% and strongly above 80%.
+- Powertrain at depth: diesel exhaust → ventilation load and cabin O₂; electric drive toggle; hydraulic temperature bands with leaks (repaired at base); gas and water pockets, 💨 vent.
+- Deep-Earth anomalies: deep biosphere, ringwoodite pocket, LLSVP seismic shadow. Filterable discovery log in the Knowledge tab (Scientific / Anomalies & Myth / Relics).
+- Hazard HUD (4 lamps + HYD indicator), procedural hazard sounds and short haptics.
+
 ## v5.62
 - EMERGENCY BRAKE: holding it now brings the machine to a full stop; the struts lock it in the shaft (even after release). ▲ or ⌂: the winch hauls it back up to the surface; ▼: releases it.
 - Depot: money is paid instantly while unloading, in proportion to the amount unloaded (the train only hauls it away); the button shows the amount paid live and the cash display flashes.
