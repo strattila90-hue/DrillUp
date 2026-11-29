@@ -6,7 +6,7 @@
 W.MODS=W.MODS||[];W.MODS.push('tunnels');
 const HW=2.2,PIS=1+4*Math.pow(1.85/2.2,2),G=9.81,AB=40,A=Math.PI*1.85*1.85,VTOL=[10,14,20,28,40,60],VMIN=1.6,SAFE=3;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const NET={hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,bkT:0,shake:0,alarmT:0,idx:null,
+const NET={hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,bkT:0,fin:0,asp:0,shake:0,alarmT:0,idx:null,
  // ---------- gyors keresés: 32 m-es rács (az utolsó, éppen növekvő szakasz és a nagyon hosszúak külön listában) ----------
  CELL:32,
  cells(g,fn){const P=HW+.1,x0=Math.min(g[0],g[2])-P,x1=Math.max(g[0],g[2])+P,d0=Math.min(g[1],g[3])-P,d1=Math.max(g[1],g[3])+P,C=NET.CELL;
@@ -67,10 +67,12 @@ const NET={hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,bkT:0,
     if(NET.assist)tgt=Math.max(tgt,clamp((NET.vz>vl?need*1.15+G-k*NET.vz*NET.vz:G-k*NET.vz*NET.vz)/(AB*eff),0,1));
     if(NET.vz>35)tgt=Math.max(tgt,clamp((G-k*NET.vz*NET.vz+3)/(AB*eff),0,1))} // sebességkorlátozó: mély aknában sem gyorsul 35 m/s fölé
    NET.bk+=(tgt-NET.bk)*Math.min(1,h/.25);
-   const ab=NET.bk*AB*eff;let a=G-k*NET.vz*NET.vz-ab;if(NET.vz<=0&&a<0)a=0;
+   // 1. fokozat: rácsszárnyak – gyorsan nyílnak, a légellenállást növelik (v²); 2. fokozat: súrlódó kitámasztók blokkolásgátlóval (~9 Hz, átlagban változatlan fékerő)
+   NET.fin+=((NET.bk>.03||NET.bkIn?1:0)-NET.fin)*Math.min(1,h/.08);NET.asp=(NET.asp+h*Math.PI*18)%(Math.PI*2);
+   const ab=NET.bk*AB*eff*(NET.vz>4&&NET.bk>.5?1+.12*Math.sin(NET.asp):1);let a=G-k*(1+.8*NET.fin)*NET.vz*NET.vz-ab;if(NET.vz<=0&&a<0)a=0;
    let vN=Math.max(0,NET.vz+a*h);if(NET.vz>=VMIN&&vN<VMIN)vN=VMIN;const dd=(NET.vz+vN)/2*h;
    NET.bkT=Math.max(0,NET.bkT+m*ab*(NET.vz+vN)/2*h/NET.hcap()-NET.cool()*h);
-   if(S.depth+dd>=fl-1e-9){S.depth=fl;NET.falling=false;NET.assist=false;NET.vz=0;NET.crash(vN);break}
+   if(S.depth+dd>=fl-1e-9){S.depth=fl;NET.falling=false;NET.assist=false;NET.vz=0;NET.crash(Math.max(0,vN-2.2*clamp(NET.bk*1.15,0,1)));break} // a kinyitott teleszkópok elnyelik az ütközés egy részét
    S.depth+=dd;NET.vz=vN;NET.fd+=dd}
   const fell=S.depth-d0;if(fell>1e-9){S.max=Math.max(S.max,S.depth);NET.trail('D',fell)}
   return true}};
@@ -92,7 +94,7 @@ function aud(){if(typeof AC==='undefined'||!AC)return;if(!AU){AU={};AU.so=AC.cre
 const rr=(x,a,b,c,d,r)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,c,d,r);else x.rect(a,b,c,d)};
 if(W.on){
  // nem eséskor: a fék nyomása és hűlése valós időben, rázkódás lecsengése, riasztás
- on('frame',dt=>{if(!NET.falling){NET.bk+=((NET.bkIn?1:0)-NET.bk)*Math.min(1,dt/.25);NET.bkT=Math.max(0,NET.bkT-NET.cool()*dt)}
+ on('frame',dt=>{if(!NET.falling){NET.bk+=((NET.bkIn?1:0)-NET.bk)*Math.min(1,dt/.25);NET.fin+=((NET.bk>.03||NET.bkIn?1:0)-NET.fin)*Math.min(1,dt/.08);NET.bkT=Math.max(0,NET.bkT-NET.cool()*dt)}
   NET.shake=Math.max(0,NET.shake-dt/.8);
   if(NET.falling&&NET.vz>12&&NET.bk<.5){NET.alarmT+=dt;if(NET.alarmT>.35){NET.alarmT=0;if(W.beep)beep(1500,.1,.1)}}
   NET.t=(NET.t||0)+dt;if(NET.t>=.08){NET.t=0;try{aud()}catch(e){}const b=$('#bBK');if(b)b.classList.toggle('on',NET.bk>.1)}});
