@@ -103,4 +103,39 @@ t('porszemcse-generátor: üres tankkal a mélyben a tank 1,5%-áig tölt; a leg
  S.gm={o2:0,ht:250,lk:1,vl:100,cv:100,wi:5000};ok(g.sb.DRV.pf()>=.15);ok(g.sb.GM.trv()>=.25);ok(g.sb.GM.spd()>=.08)});
 t('élő játék: dízellel mélyen, nagy fordulaton a szellőzés nő; a felszínen az O₂ visszatöltődik; hiba nélkül',()=>{const g=deepG(5000),S=g.T.S;S.u.d=2;S.u.f=3;S.hf=3;S.rp=120;g.T.go('D');const e=g.frames(400);eq(e,[]);ok(S.gm.vl>40,'vl '+S.gm.vl);
  S.gm.o2=20;S.st='idle';S.depth=0;S.tr=[];S.x=0;g.frames(120);ok(S.gm.o2>25,'o2 '+S.gm.o2);const vm=require('vm');vm.runInContext("sheetT='info'",g.sb);ok(/Szellőzés/.test(vm.runInContext('sheetHTML()',g.sb)))});
+
+group('AN1) Mélyföldi anomáliák: mélységablak, egyszeri felfedezés, mentés és Sandbox-elkülönítés');
+t('a felfedezési mélység a mentés magjából jön, a megadott sávon belül (15–85%)',()=>{const g=boot(),S=g.T.S,A=g.sb.ANOM;S.geo=S.geo||{};
+ for(const sd of[1,42,777,99999]){S.geo.seed=sd;const b=A.depthOf('bio'),r=A.depthOf('rw'),l=A.depthOf('llsvp');ok(b>=1500+.15*10500-1e-6&&b<=1500+.85*10500+1e-6,'bio '+b);ok(r>=410e3&&r<=660e3);ok(l>=2e6&&l<=2890e3);eq(A.depthOf('bio'),b,'determinisztikus')}
+ S.geo.seed=42;const b=A.depthOf('bio');ok(!A.inWindow('bio',b-1));ok(A.inWindow('bio',b));ok(A.inWindow('bio',12e3));ok(!A.inWindow('bio',12001));ok(!A.inWindow('rw',b))});
+t('fúrás közben egyszer fedezhető fel; a jutalom a mélységgel nő; járatban haladva vagy állva nem',()=>{const g=boot(),S=g.T.S,A=g.sb.ANOM;S.geo.seed=42;const d=A.depthOf('bio');
+ eq(A.check(d+10,false),null);eq(A.check(d-10,true),null);const m0=S.cash;eq(A.check(d+10,true),'bio');ok(S.cash>m0);const m1=S.cash;eq(A.check(d+20,true),null);eq(S.cash,m1);ok(A.has('bio'));
+ ok(A.reward(A.AN[0],12e3)>A.reward(A.AN[0],2e3));ok(S.log.some(x=>/Mélységi bioszféra/.test(x)))});
+t('ringwoodit: hő-enyhülés + ritka ásvány; LLSVP: szeizmikus árnyék a telemetrián',()=>{const g=boot(),S=g.T.S,A=g.sb.ANOM,G=g.sb.GM;S.depth=5e5;S.gm={ct:2500,ht:90};A.find('rw',5e5);ok(S.gm.ct<=2350+1e-9&&S.gm.ct>=G.tempC(5e5)-1e-9);eq(S.gm.ht,80);
+ const kg=g.sb.DEP?Object.values(g.sb.S?{}:{}).length:0;void kg;ok(JSON.stringify(S).includes('Ringwoodit'),'ásvány a raktárban');ok(!A.shadow());A.find('llsvp',2.5e6);ok(A.shadow());A.tick(13);ok(!A.shadow())});
+t('élő játék: mélyre fúrva a bioszféra előkerül (hiba nélkül), mentés/betöltés után is felfedezett marad',()=>{const g=deepG(1e3),S=g.T.S,A=g.sb.ANOM;S.geo.seed=42;const d=A.depthOf('bio');S.depth=d-2;S.tr=[['D',d-2]];S.tn=[[0,0,0,d-2]];g.T.go('D');eq(g.frames(240),[]);ok(A.has('bio'),'mélység '+S.depth+' / '+d);
+ g.T.save();const g2=boot({store:g.store});ok(g2.sb.ANOM.has('bio'));const n=g2.T.S.cash;eq(g2.sb.ANOM.check(d+5,true),null);eq(g2.T.S.cash,n)});
+t('Sandbox-elkülönítés: a sandboxban tett felfedezés nem kerül a Normál mentésbe, és fordítva',()=>{const g=boot(),A=g.sb.ANOM;A.find('bio',3000);g.T.save();g.sb.SBX.enter();
+ const g2=boot({store:g.store});eq(g2.T.S.sbx,1);ok(!g2.sb.ANOM.has('bio'),'a sandbox tiszta');g2.sb.ANOM.find('llsvp',2.5e6);g2.T.save();g2.sb.SBX.exit();
+ const g3=boot({store:g2.store});ok(g3.T.S.sbx!==1);ok(g3.sb.ANOM.has('bio'));ok(!g3.sb.ANOM.has('llsvp'),'a sandbox felfedezése nem szivárgott át');
+ g3.sb.SBX.enter();const g4=boot({store:g3.store});ok(g4.sb.ANOM.has('llsvp')&&!g4.sb.ANOM.has('bio'),'a sandbox a saját állapotát folytatja')});
+t('hibás anomália-adatok szűrése betöltéskor',()=>{const g=boot(),S=g.T.S,A=g.sb.ANOM;S.gm={an:{bio:{t:1,d:2000,rw:5},xx:{t:1},rw:'rossz'}};eq(Object.keys(A.got()),['bio'])});
+
+group('AN2) Felfedezési napló: kategóriák és szűrés');
+t('a bejegyzések kategóriát kapnak: scientific / mythic / relic, és szűrhetők',()=>{const g=boot(),S=g.T.S,L=g.sb.LOGB,A=g.sb.ANOM;S.gm={ms:{kola:1,b1:1}};A.find('bio',3000);S.cav={hell:1,'cry_1_2_0':1};S.rel={};S.rel[g.sb.REL.list[0].id]=1;
+ const sto=g.sb.STO;const lit=sto.DB.find(e=>e.k==='📖'),real=sto.DB.find(e=>e.k!=='📖');S.sty=[lit.id,real.id];
+ const E=L.entries(),c=k=>E.filter(e=>e.cat===k).map(e=>e.t);ok(c('scientific').includes('Kola SG-3 mélységi rekord'));ok(c('scientific').includes('Felső kontinentális kéreg'));ok(c('scientific').includes('Mélységi bioszféra'));ok(c('scientific').includes(real.t));
+ ok(c('mythic').includes('A Pokol bejárata')&&c('mythic').includes(g.sb.CAV.T.cry.n)&&c('mythic').includes(lit.t));eq(c('relic'),[g.sb.REL.list[0].n]);
+ for(const k of['scientific','mythic','relic'])ok(L.filter(k).every(e=>e.cat===k));eq(L.filter('all').length,E.length);const n=L.count();eq(n.all,n.scientific+n.mythic+n.relic)});
+t('szűrő-gombok a Tudás fülön: a kiválasztott kategória látszik, a többi nem; érvénytelen szűrő → Mind',()=>{const g=boot(),S=g.T.S,L=g.sb.LOGB,vm=require('vm');S.cav={hell:1};S.gm={ms:{kola:1}};
+ const tab=()=>vm.runInContext('vs[4]()',g.sb);ok(/Felfedezési napló/.test(tab()));L.f='mythic';let h=L.html();ok(/A Pokol bejárata/.test(h)&&!/Kola SG-3/.test(h));ok(/lgP on[^>]*><span>Anomáliák &amp; Mítosz|lgP on" role="tab" aria-selected="true" onclick="LOGB.setF\('mythic'\)"/.test(h));
+ L.f='scientific';h=L.html();ok(/Kola SG-3/.test(h)&&!/A Pokol bejárata/.test(h));L.f='relic';ok(/még nincs bejegyzés/.test(L.html()));L.setF('xyz');eq(L.f,'all');ok(!/backdrop-filter\s*:|blur\(/.test(require('fs').readFileSync(ROOT+'/js/deepanom.js','utf8')),'nincs elmosás')});
+
+group('AN3) Repó-higiénia: fordítások és service worker');
+t('az új modulok minden magyar szövege szerepel az angol szótárban (js/i18n_en.js)',()=>{const g=boot(),D=g.sb.I18N_DICT;const miss=[];
+ const mods=[['GM',g.sb.GM.TX],['DRV',g.sb.DRV.TX],['ANOM',g.sb.ANOM.TX]].concat(g.sb.HZH?[['HZH',g.sb.HZH.TX]]:[]).concat(g.sb.HSFX&&g.sb.HSFX.TX?[['HSFX',g.sb.HSFX.TX]]:[]);
+ for(const[m,TX]of mods)for(const k in TX){const v=TX[k];if(!(v in D)||!D[v])miss.push(m+'.'+k+': '+v)}eq(miss,[])});
+t('az index.html minden helyi szkriptje és stíluslapja szerepel az sw.js gyorsítótár-listáján (A), és minden listázott fájl létezik',()=>{const h=fs.readFileSync(ROOT+'/index.html','utf8'),sw=fs.readFileSync(ROOT+'/sw.js','utf8');
+ const A=JSON.parse(sw.match(/A=(\[[^\]]*\])/)[1].replace(/'/g,'"'));const loc=[...h.matchAll(/<script src="([^"]+)"/g),...h.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(m=>m[1]).filter(f=>!/^https?:/.test(f));
+ eq(loc.filter(f=>!A.includes(f)),[]);eq(A.filter(f=>f!=='./'&&!fs.existsSync(ROOT+'/'+f)),[]);for(const f of['js/geomech.js','js/drivehaz.js','js/deepanom.js'])ok(A.includes(f)&&loc.includes(f),f);ok(/const V='drillup-v\d+'/.test(sw));ok(+sw.match(/drillup-v(\d+)/)[1]>155,'a V verzió emelve')});
 };
