@@ -65,6 +65,14 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.62
+- ZUHANÓFÉK: nyomva tartva teljesen megállítja a gépet, a karok rögzítik az aknában (felengedve is). ▲ vagy ⌂: a csörlő a felúton a felszínre húzza; ▼: elengedi.
+- Depó: az ürítés közben azonnal, a kirakott mennyiséggel arányosan jár a pénz (a vonat már csak elszállítja); a gombon élőben látszik a kifizetett összeg, a pénzkijelző felvillan.
+- Tankolás: kútoszlop tömlővel az Üzemanyag-tároló mellett, tankoláskor a tömlő a gépig ér, áramlik az üzemanyag, a kijelző pörgeti a litereket. A bázisra érkezéskor a gép magától teletankol (ha van rá pénz).
+- Felszíni portáldaru újrarajzolva (rácsos lábak, szekrényes gerenda, futómacska, 4 ágú kötél, horogszerkezet, kezelőfülke, ellensúly); a statikus rész egyszer renderelődik.
+- Fúrófej-galéria: nagyobb rajzok, gyorsítótárazott SVG, a használt fej kártyáján „HASZNÁLATBAN” szalag és fénylő keret.
+- Gyorsabb menü-háttér (előre renderelt részecskék).
+
 ## v5.61
 - ZUHANÓFÉK űrkutatási és repülőgépes elvek szerint, bányagépre szabva: 1. fokozat – rácsszárnyak nyílnak (a szűk aknában növelik a légellenállást), 2. fokozat – négy futómű-típusú kitámasztó (olajpneumatikus teleszkóp, ollós nyomatékkar, hidraulikus munkahenger) szénkerámia fékbetéttel és volfrámkarbid fogakkal. Blokkolásgátló pulzálás nagy sebességnél; landoláskor a kinyitott teleszkópok elnyelik az ütközés egy részét.
 - Légtartály a személyzetnek: kompozit oxigénpalack a hajótesten (O₂-sáv, szelepfej, nyomásmérő). Föld alatt a levegő időnként cserélődik – ilyenkor a lefúvószelep sziszegve kienged egy kis felhőt.

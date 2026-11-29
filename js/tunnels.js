@@ -49,9 +49,12 @@ const NET={hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,bkT:0,
   const dd=Math.max(-S.depth,clamp(ds-S.depth,-4*dt,4*dt));S.depth+=dd;NET.trail(dd>0?'D':'U',Math.abs(dd))},
  hcap(){return 1.9e8*(1+S.u.h)},
  cool(){return .04+(W.ENG&&ENG.ready()?.2:0)}, // a fék hűlése: működő motor (olajhűtő) mellett sokkal gyorsabb
- begin(){if(NET.falling)return;if(!NET.free(S.x,S.depth)){S.depth+=.05;NET.trail('D',.05)}NET.falling=true;NET.assist=false;NET.fd=0;S.mode='';NET.alarmT=0;
-  msg(S.set.abk?'⚠ Szabadesés! Az automata fékasszisztens lassít a talaj közelében (a ZUHANÓFÉK gombbal te is fékezhetsz – a gép a fékezés közben is tovább süllyed).':'⚠ SZABADESÉS! Tartsd nyomva a ZUHANÓFÉK gombot – lassít, de a gép tovább zuhan a járat aljáig!');if(W.alarm3)alarm3()},
- slip(){if(!NET.falling&&NET.openBelow(S.x,S.depth)&&(S.st==='U'||S.st==='H')){S.st='idle';NET.begin()}},
+ begin(){if(NET.falling)return;const rel=!!S.bkh;S.bkh=0;if(!NET.free(S.x,S.depth)){S.depth+=.05;NET.trail('D',.05)}NET.falling=true;NET.assist=false;NET.fd=0;S.mode='';NET.alarmT=0;
+  msg(rel?'▼ A zuhanófék karjai elengedtek – a gép újra zuhan (tartsd nyomva a ZUHANÓFÉK gombot a megálláshoz).':S.set.abk?'⚠ Szabadesés! Az automata fékasszisztens lassít a talaj közelében; a ZUHANÓFÉK gombot nyomva tartva a gép teljesen megáll az aknában.':'⚠ SZABADESÉS! Tartsd nyomva a ZUHANÓFÉK gombot – a karok lefékezik és rögzítik a gépet az aknában.');if(W.alarm3)alarm3()},
+ // teljes megállás: a karok rögzítik a gépet az aknában (S.bkh) – ▲/⌂: a csörlő a felúton a felszínre húzza, ▼: elengedi
+ grip(){NET.falling=false;NET.assist=false;NET.vz=0;S.bkh=1;S.st='idle';S.mode='';
+  msg('🛑 A zuhanófék megállította a gépet – a karok rögzítik az aknában. ▲ vagy ⌂: vissza a felszínre a felúton · ▼: elengedés.');try{if(W.clank)clank(.7)}catch(e){}try{if(navigator.vibrate)navigator.vibrate([30,40,30])}catch(e){}},
+ slip(){if(S.bkh)return;if(!NET.falling&&NET.openBelow(S.x,S.depth)&&(S.st==='U'||S.st==='H')){S.st='idle';NET.begin()}},
  crash(v){const tol=VTOL[S.u.h],dmg=NET.fd<SAFE?0:Math.max(0,Math.pow(v/tol,2)-.36)*55;NET.shake=clamp(v/tol,0,1);
   if(dmg>0){S.hp=Math.max(0,S.hp-dmg);msg('💥 Becsapódás '+v.toFixed(1)+' m/s sebességgel – a váz '+dmg.toFixed(0)+'%-ot sérült.');if(W.clank){clank(1);scr(.5,200,50,.8)}}
   else if(v>2){msg('⬇ Landolás '+v.toFixed(1)+' m/s sebességgel – sérülés nélkül.');if(W.clank)clank(.4)}
@@ -70,10 +73,10 @@ const NET={hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,bkT:0,
    // 1. fokozat: rácsszárnyak – gyorsan nyílnak, a légellenállást növelik (v²); 2. fokozat: súrlódó kitámasztók blokkolásgátlóval (~9 Hz, átlagban változatlan fékerő)
    NET.fin+=((NET.bk>.03||NET.bkIn?1:0)-NET.fin)*Math.min(1,h/.08);NET.asp=(NET.asp+h*Math.PI*18)%(Math.PI*2);
    const ab=NET.bk*AB*eff*(NET.vz>4&&NET.bk>.5?1+.12*Math.sin(NET.asp):1);let a=G-k*(1+.8*NET.fin)*NET.vz*NET.vz-ab;if(NET.vz<=0&&a<0)a=0;
-   let vN=Math.max(0,NET.vz+a*h);if(NET.vz>=VMIN&&vN<VMIN)vN=VMIN;const dd=(NET.vz+vN)/2*h;
+   const man=NET.bkIn&&NET.bk>.85;let vN=Math.max(0,NET.vz+a*h);if(NET.vz>=VMIN&&vN<VMIN&&!man)vN=VMIN;const dd=(NET.vz+vN)/2*h; // kézi zuhanófék: megállhat (az asszisztens csak lassít a landoláshoz)
    NET.bkT=Math.max(0,NET.bkT+m*ab*(NET.vz+vN)/2*h/NET.hcap()-NET.cool()*h);
    if(S.depth+dd>=fl-1e-9){S.depth=fl;NET.falling=false;NET.assist=false;NET.vz=0;NET.crash(Math.max(0,vN-2.2*clamp(NET.bk*1.15,0,1)));break} // a kinyitott teleszkópok elnyelik az ütközés egy részét
-   S.depth+=dd;NET.vz=vN;NET.fd+=dd}
+   S.depth+=dd;NET.vz=vN;NET.fd+=dd;if(man&&vN<=.05){NET.grip();break}}
   const fell=S.depth-d0;if(fell>1e-9){S.max=Math.max(S.max,S.depth);NET.trail('D',fell)}
   return true}};
 W.NET=NET;
@@ -94,7 +97,8 @@ function aud(){if(typeof AC==='undefined'||!AC)return;if(!AU){AU={};AU.so=AC.cre
 const rr=(x,a,b,c,d,r)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,c,d,r);else x.rect(a,b,c,d)};
 if(W.on){
  // nem eséskor: a fék nyomása és hűlése valós időben, rázkódás lecsengése, riasztás
- on('frame',dt=>{if(!NET.falling){NET.bk+=((NET.bkIn?1:0)-NET.bk)*Math.min(1,dt/.25);NET.fin+=((NET.bk>.03||NET.bkIn?1:0)-NET.fin)*Math.min(1,dt/.08);NET.bkT=Math.max(0,NET.bkT-NET.cool()*dt)}
+ on('frame',dt=>{if(S.bkh&&(S.depth<=0||!NET.openBelow(S.x,S.depth)))S.bkh=0; // kiért az aknából (felszín, oldaljárat, akna alja)
+  if(!NET.falling){NET.bk+=((NET.bkIn||S.bkh?1:0)-NET.bk)*Math.min(1,dt/.25);NET.fin+=((NET.bk>.03||NET.bkIn?1:0)-NET.fin)*Math.min(1,dt/.08);NET.bkT=Math.max(0,NET.bkT-NET.cool()*dt)}
   NET.shake=Math.max(0,NET.shake-dt/.8);
   if(NET.falling&&NET.vz>12&&NET.bk<.5){NET.alarmT+=dt;if(NET.alarmT>.35){NET.alarmT=0;if(W.beep)beep(1500,.1,.1)}}
   NET.t=(NET.t||0)+dt;if(NET.t>=.08){NET.t=0;try{aud()}catch(e){}const b=$('#bBK');if(b)b.classList.toggle('on',NET.bk>.1)}});

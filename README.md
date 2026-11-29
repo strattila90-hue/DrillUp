@@ -65,6 +65,14 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.62
+- EMERGENCY BRAKE: holding it now brings the machine to a full stop; the struts lock it in the shaft (even after release). ▲ or ⌂: the winch hauls it back up to the surface; ▼: releases it.
+- Depot: money is paid instantly while unloading, in proportion to the amount unloaded (the train only hauls it away); the button shows the amount paid live and the cash display flashes.
+- Refuelling: a fuel pump with a hose next to the fuel storage; when refuelling the hose reaches the machine, fuel flows and the display counts up. Arriving at base now tops the tank up automatically (if you can afford it).
+- Surface gantry crane redrawn (lattice legs, box girder, trolley, 4-fall rope, hook block, cab, counterweight); its static part is rendered once.
+- Drill bit gallery: bigger drawings, cached SVG, a "IN USE" ribbon and glowing frame on the equipped bit.
+- Faster menu background (pre-rendered particles).
+
 ## v5.61
 - EMERGENCY BRAKE built on spaceflight and aircraft principles, adapted to a mining machine: stage 1 – grid fins deploy (adding drag in the narrow shaft), stage 2 – four landing-gear-style struts (oleo-pneumatic telescope, torque-link scissor, hydraulic actuator) with carbon-ceramic pads and tungsten-carbide teeth. Anti-skid pulsing at high speed; on touchdown the extended struts absorb part of the impact.
 - Crew air tank: a composite oxygen bottle strapped to the hull (O₂ band, valve head, pressure gauge). Underground the cabin air is exchanged now and then – the relief valve hisses out a small cloud.
