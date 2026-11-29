@@ -54,7 +54,8 @@ const CAV={T,cache:new Map(),
    const t=T[c.t],rw=Math.round((t.rw||0)*(1+S.depth/3000)/1000)*1000;S.cash+=rw;
    try{if(typeof ding==='function')ding();if(W.FEEL)FEEL.hap(c.t==='hell'?[30,60,30,60,90]:[18,40,18]);}catch(e){}
    try{msg((c.t==='hell'?'🔥🔥 ':'')+t.ic+' Felfedezés: '+t.n+' ('+Math.round(c.d)+' m) – '+t.t+(rw?' Jutalom: +'+ft(rw)+'.':''),1)}catch(e){}
-   try{toast(t.ic+' '+t.n+'! +'+ft(rw))}catch(e){}}},
+   try{toast(t.ic+' '+t.n+'! +'+ft(rw))}catch(e){}
+   try{if(W.CUT)CUT.play(c.t==='hell'?'hell':'cave',{t:c.t,n:t.n,ic:t.ic,txt:t.t,dep:c.d})}catch(e){}}},
  count(){return Object.keys(CAV.found()).length},
  // szabad tér az üregben a haladási irányban (m): az üregben a gép nem fúr, hanem áthalad (gyorsabb, kevesebb üzemanyag, nincs hozam)
  ahead(x,d,dx,dd){if(!(d>3))return 0;const L=CAV.near(x-3,x+3,d-3,d+3).filter(c=>CAV.inside(c,x,d));if(!L.length)return 0;const c=L[0];let s=0;

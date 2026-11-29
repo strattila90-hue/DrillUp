@@ -40,6 +40,7 @@ const ANOM={TX,AN,shadowT:0,pillT:0,
    if(id==='bio')msg('🔬 '+TX.sample,1);
    if(id==='llsvp'){ANOM.shadowT=12;msg(TX.shadow,1)}}catch(e){}
   try{msg(a.ic+' '+TX.found+': '+TX[id]+' ('+Math.round(d).toLocaleString('hu-HU')+' m). '+TX.reward+': +'+ft(rw)+'.',1)}catch(e){}
+  try{if(W.CUT)CUT.play('anom',{t:({bio:'fun',rw:'cry'})[id]||'ali',ic:a.ic,n:TX[id],txt:TX.found+': '+TX[id]+' ('+Math.round(d).toLocaleString('hu-HU')+' m).',dep:d})}catch(e){}
   try{if(typeof ding==='function')ding()}catch(e){}
   ANOM.pill(a,rw);const hk=W.HK&&W.HK['anom.find'];if(hk)for(const f of hk.slice()){try{f(a)}catch(x){}}return id},
  // kis, nem blokkoló értesítő (lapos színek, nincs elmosás)

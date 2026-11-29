@@ -65,6 +65,10 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.67
+- Filmes bevezető: letterbox, filmszemcse, vignetta, valódi kameramunka vágásokkal – becsapódó ráközelítés a Föld metszetéről a fúrás helyére, nagytotál a bázisról, a legénység követése, alsó gépállás az ajtónál, gyújtás-közeli villanással a kipufogónál, drámai felállás alsó nézetből, becsapódó ráközelítés a fúrófejre – és címkártyák; a kabinban egy kőtömb csapódik a szélvédőnek (megreped, piros riasztófény), majd a fúrófej egy izzó kristályüregbe tör át.
+- Kisfilmek váratlan eseményeknél (5–8 s, letterbox, koppintásra kihagyható, közben a szimuláció szünetel, a Beállításokban kikapcsolható): ismeretlen barlangok (kristály, tó, gomba, ősi rom, idegen lelet – a fal megreped, a fej áttör, a lámpafény feltárja az üreget), mélységi anomáliák, a Pokol kapuja, kőzetkitörés (lassítva), gázgyulladás (tűzgolyó) és vízbetörés (vízsugarak, emelkedő víz). Ugyanaz a fajta legfeljebb 90 s-onként.
+
 ## v5.66
 - Bevezető animáció új játékosnak (~32 s, kihagyható, a Beállításokból újra lejátszható): miért vagy itt (a Föld metszete lüktető maggal és a 6371 km-es cél), hajnal a bázison – a legénység odasétál a M.E.D.V.E.-hez (a játék saját géprajzával) és beszáll, kazángyújtás füsttel, hidraulikával, hanggal, a gép fúrási helyzetbe áll és a földbe mar, majd belső nézet a kabinból – forgó fúrófej, repülő törmelék, suhanó rétegek, pörgő mélységmérő – és a játék lényege (gyűjts, adj el, fejlessz, juss mélyebbre). Egyszer jelenik meg automatikusan, utána jön az oktató; a már haladó játékosokat nem szakítja meg.
 
