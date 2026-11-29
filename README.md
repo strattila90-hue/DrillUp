@@ -65,6 +65,9 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.65
+- Base buildings redrawn in the depot's style: control centre (riveted steel, brass trim, glass control room with operators, observation deck, stair tower), parts warehouse (ribbed walls with rust streaks, roller door, enamel sign, skylights, shelving), container yard, staff building and canteen (brick front, interiors, roof tank, parked cars), energy centre and substation (generator hall, banded chimneys, transformers with insulators, fence). Day and night versions are pre-rendered once with warm lit windows; no extra per-frame cost.
+
 ## v5.64
 - Camera: the vehicle's centre (not the drill tip) is now in the middle of the screen, following its direction smoothly. Far view: tap the new minimap to see a much larger part of the world (0.55×) while the HUD stays full size; tap again to go back.
 - Minimap (top centre): surface, base, volcanoes, drilled tunnels, discovered caves and the machine; can be hidden from the 👁 menu.
