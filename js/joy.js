@@ -1,4 +1,4 @@
-/* Drill Up – rozsdás, régi irányváltókar (joystick-logika) a mozgáshoz (a négy iránygomb és az ÁLLJ helyett).
+/* Drill Up – szegecselt sárgaréz talpú, fekete gömbfejű irányváltókar (joystick-logika) a mozgáshoz (a négy iránygomb és az ÁLLJ helyett).
    Húzd a gombot: az uralkodó irányba (▲▼◀▶) indul a gép. Elengedve visszaugrik középre és megáll –
    kivéve, ha végállásba (ütközésig) tolod: ott marad (reteszel), a gép megy tovább. A gomb megérintése: állj, középre.
    Ha a gép magától megáll (üzemanyag, kemény kőzet, megtelt raktár…), a reteszelt gomb is visszaáll. */
@@ -8,11 +8,11 @@ W.MODS=W.MODS||[];W.MODS.push('joy');
 const DIRS={U:[0,-1],D:[0,1],L:[-1,0],R:[1,0]},COL={U:'#4fd0ff',D:'#ff9a1a',L:'#7cff6a',R:'#7cff6a'};
 const JOY={dir:null,lat:false,drag:null,
  ui(){return`<div class="joy lev" id="joy" role="application" aria-label="Irányváltókar: húzd az irányba; végállásban marad">
-  <svg class="jS" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="jRod" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a7a6a"/><stop offset=".45" stop-color="#3b3129"/><stop offset="1" stop-color="#1c1712"/></linearGradient>
-   <radialGradient id="jBoss" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="#a0846a"/><stop offset=".55" stop-color="#5a3c26"/><stop offset="1" stop-color="#22150c"/></radialGradient></defs>
-   <circle cx="50" cy="50" r="10" fill="url(#jBoss)" stroke="#170e07" stroke-width="1.5"/><circle cx="46" cy="46" r="2.2" fill="#c9a27a" opacity=".55"/>
+  <svg class="jS" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="jRod" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe09a"/><stop offset=".45" stop-color="#b07f2c"/><stop offset="1" stop-color="#4a3208"/></linearGradient>
+   <radialGradient id="jBoss" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="#ffe3a0"/><stop offset=".55" stop-color="#9c6e24"/><stop offset="1" stop-color="#3a2608"/></radialGradient></defs>
+   <circle cx="50" cy="50" r="10" fill="url(#jBoss)" stroke="#170e07" stroke-width="1.5"/><circle cx="46" cy="46" r="2.2" fill="#fff4d0" opacity=".6"/>
    <line id="joyR" x1="50" y1="50" x2="50" y2="50" stroke="#120c07" stroke-width="10" stroke-linecap="round" opacity=".55" transform="translate(1.5,2)"/>
-   <line id="joyRo" x1="50" y1="50" x2="50" y2="50" stroke="#6e5c4b" stroke-width="8" stroke-linecap="round"/><line id="joyRh" x1="50" y1="50" x2="50" y2="50" stroke="#c9b29a" stroke-width="2.2" stroke-linecap="round" opacity=".7" transform="translate(-1.2,-1.6)"/><circle cx="50" cy="50" r="4.2" fill="#2a1d13" stroke="#8a6a4a" stroke-width="1"/></svg>
+   <line id="joyRo" x1="50" y1="50" x2="50" y2="50" stroke="url(#jRod)" stroke-width="7" stroke-linecap="round"/><line id="joyRh" x1="50" y1="50" x2="50" y2="50" stroke="#fff0c0" stroke-width="1.8" stroke-linecap="round" opacity=".7" transform="translate(-1.2,-1.6)"/><circle cx="50" cy="50" r="4.2" fill="#2a1d13" stroke="#e0b860" stroke-width="1"/></svg>
   <i class="jA jU">▲</i><i class="jA jD">▼</i><i class="jA jL">◀</i><i class="jA jR">▶</i><b class="jK" id="joyK"><span></span></b></div>`},
  el(){return typeof document!=='undefined'&&document.getElementById?document.getElementById('joy'):null},
  put(dx,dy,lat){const k=document.getElementById('joyK'),j=JOY.el();if(!k||!j)return;k.style.transform=`translate(${dx}px,${dy}px)`;j.classList.toggle('lat',!!lat);

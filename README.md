@@ -65,6 +65,11 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.60
+- Redrawn control panel in an industrial (steampunk) style: riveted brass joystick base with a black ball knob, brass-framed segmented speed slider with a chrome handle, brass/steel gauges without backing plates.
+- The Surface button is now a clicky mechanical slide lever (up = head to the surface, down = stop) that latches in place.
+- Probe is a dark steel tile, EMERGENCY BRAKE a red mushroom button in a hazard-striped frame; uniform sizes, no empty gaps in the rows.
+
 ## v5.59
 - Less lag on phones: touch devices now start on the lightest quality and only step up after a long smooth stretch; Auto reacts faster (1.5 s instead of 2.5 s) and reaches the smaller internal resolution quickly; on low/medium quality the bit close-up is rendered into an offscreen canvas ~10×/s and blitted in between (it was ~300 draw calls every frame). Measured on a 4× slowed CPU in Auto mode: drilling 63 → 43 ms per frame, base 54 → 44 ms, surface 60 → 52 ms.
 

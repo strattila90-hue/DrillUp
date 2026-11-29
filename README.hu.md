@@ -65,6 +65,11 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.60
+- Újrarajzolt kezelőpult ipari (steampunk) stílusban: szegecselt sárgaréz talpú joystick fekete gömbfejjel, réz keretes szegmenses fordulat-csúszka krómfogantyúval, sárgaréz/acél peremű műszerek háttérlemez nélkül.
+- A Felszín gomb helyett kattanós, mechanikus tolókar (fel = indulás a felszínre, le = állj), végállásban reteszel.
+- A Szonda sötét acélcsempe, a ZUHANÓFÉK csíkos keretű, piros gombafejű vészgomb; egységes méretek, a sorokban nincs üres hézag.
+
 ## v5.59
 - Kevesebb akadás telefonon: érintőképernyős eszközön a legkönnyebb fokozatról indul, és csak tartósan sima futás után lép feljebb; az Auto gyorsabban reagál (2,5 helyett 1,5 s), és hamar eléri a kisebb belső felbontást; alacsony/közepes minőségen a fúrófej közeli nézete háttérvászonra rajzolódik ~10×/s, köztük egyetlen képként másolódik (eddig képkockánként ~300 rajzolási hívás volt). 4× lassított processzoron, Auto módban mérve: fúrás 63 → 43 ms/képkocka, bázis 54 → 44 ms, felszín 60 → 52 ms.
 
