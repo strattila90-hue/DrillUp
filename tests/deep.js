@@ -61,4 +61,46 @@ t('bitWearPct: a kopás-szorzó a vágóél-hővel nő, 0..100 között marad; a
 t('fúrófej-panel és Adatok panel: a vágóél és a kőzetmechanika megjelenik',()=>{const g=deepG(12e3),vm=require('vm');vm.runInContext("sheetT='head'",g.sb);ok(/Vágóél/.test(vm.runInContext('sheetHTML()',g.sb)));vm.runInContext("sheetT='info'",g.sb);const h=vm.runInContext('sheetHTML()',g.sb);ok(/Kőzetütés-kockázat/.test(h)&&/Falösszenyomódás/.test(h))});
 t('a kért nevű állapot-nézetek (geoState / wearState) helyes tartományban',()=>{const g=deepG(12262),G=g.sb.GM;const a=G.geoState(),b=G.wearState();
  eq(Object.keys(a),['depthM','lithostaticMPa','rockTempC','gasPPM','waterInflowLpm','rockBurstRisk','rockBurstCooldownS','convergencePct']);eq(Object.keys(b),['bitWearPct','cutterTempC','fatiguePct','hullIntegrityPct','boreDragFactor']);near(a.rockTempC,180,1e-9);near(a.lithostaticMPa,331,1e-9)});
+
+const denv=o=>Object.assign({mode:'diesel',thr:.5,d:5000,rockT:120,drill:false,moving:false,en:true,ld:.6,base:false,hTier:2,ct:200,gasT:0,waterT:0},o);
+group('DRV1) Hajtáslánc: dízel szellőzés-túlterhelés, elektromos hő- és nedvesség-veszteség');
+t('dízel, teljes fordulat, 5 km mélyen fúrva: a szellőzés 85% fölé megy, az O₂ 0,3–1,0 %/s-mal fogy, a teljesítmény 20–50%-kal csökken',()=>{const D=boot().sb.DRV,g=D.fix({});const e=denv({thr:1,drill:true});const ev=[];
+ for(let i=0;i<40;i++)ev.push(...D.step(g,.5,e));ok(g.vl>85,'vl '+g.vl);ok(ev.includes('vOver'));const o0=g.o2;D.step(g,1,e);const dr=o0-g.o2;ok(dr>=.3-1e-9&&dr<=1+1e-9,'fogyás '+dr);
+ const f=D.dieselDerate('diesel',g.vl);ok(f>=.5-1e-9&&f<=.8+1e-9,'derate '+f);ok(D.pfOf(g,e)<=.8);eq(D.dieselDerate('diesel',80),1);eq(D.dieselDerate('electric',100),1)});
+t('kis fordulaton a dízel nem terheli túl a szellőzést; a gőz többet, a turbina kevesebbet füstöl; a felszínen alig',()=>{const D=boot().sb.DRV;ok(D.vlTarget(denv({thr:.2,drill:true}))<60);
+ ok(D.vlTarget(denv({mode:'steam',thr:.8,drill:true}))>D.vlTarget(denv({mode:'diesel',thr:.8,drill:true})));ok(D.vlTarget(denv({mode:'turbine',thr:.8,drill:true}))<D.vlTarget(denv({mode:'diesel',thr:.8,drill:true})));ok(D.vlTarget(denv({d:0,thr:1,drill:true}))<20)});
+t('elektromos üzem: nincs kipufogógáz-terhelés; 120 °C fölött / víznél 15–35% hatásfok-veszteség, a jobb páncél felezi',()=>{const D=boot().sb.DRV;eq(D.vlTarget(denv({mode:'electric',thr:1,drill:true,d:2e4})),4);eq(D.vlTarget(denv({mode:'nuclear',thr:1,drill:true})),4);
+ eq(D.elecLoss('electric',100,0,0),0);near(D.elecLoss('electric',121,0,0),.15,.002);near(D.elecLoss('electric',400,0,0),.35,1e-9);near(D.elecLoss('electric',9000,0,0),.35,1e-9);near(D.elecLoss('electric',50,600,0),.35,1e-9);ok(D.elecLoss('electric',50,30,0)>=.15);
+ near(D.elecLoss('electric',400,0,5),.175,1e-9);eq(D.elecLoss('diesel',400,500,0),0);
+ const g=boot(),S=g.T.S,DD=g.sb.DRV;S.u.d=2;eq(DD.mode(),'diesel');DD.toggleEl();eq(DD.mode(),'electric');eq(DD.torque('electric'),.7);S.u.d=5;eq(DD.torque('electric'),1);DD.toggleEl();eq(DD.mode(),'nuclear');S.u.d=0;eq(DD.mode(),'steam')});
+t('driveState: a kért mezők, a fordulat-csúszka a throttlePct',()=>{const g=boot(),S=g.T.S,D=g.sb.DRV;S.rp=120;const d=D.driveState();eq(Object.keys(d),['driveMode','throttlePct','fuelPct','oxygenPct','ventilationLoadPct','hydraulicTempC','hydraulicLeakRate']);eq(d.throttlePct,100);S.rp=20;eq(D.driveState().throttlePct,0);ok(d.fuelPct>=0&&d.fuelPct<=100)});
+
+group('DRV2) Hidraulika: hősávok és szivárgás');
+t('35–75 °C névleges, 75–95 °C 5–15% veszteség, 95 °C fölött 15% + szivárgás',()=>{const D=boot().sb.DRV;eq([35,50,75].map(h=>D.hydEff(h,0)),[1,1,1]);near(D.hydEff(75.01,0),.95,.001);near(D.hydEff(85,0),.9,1e-9);near(D.hydEff(95,0),.85,1e-9);near(D.hydEff(120,0),.85,1e-9);near(D.hydEff(50,1),.7,1e-9)});
+t('túlhevülés: 95 °C fölött nő a hydraulicLeakRate (eseményekkel), a bázison javul, hűlve lassan csökken',()=>{const D=boot().sb.DRV,g=D.fix({});const hot=denv({drill:true,thr:1,ld:1.3,rockT:6000,hTier:0});const ev=[];
+ for(let i=0;i<400;i++)ev.push(...D.step(g,.5,hot));ok(g.ht>95,'ht '+g.ht);ok(g.lk>.25&&g.lk<=1);ok(ev.includes('h75')&&ev.includes('h95')&&ev.includes('leak'));
+ const idle=denv({en:false,rockT:15,hTier:5});for(let i=0;i<120;i++)D.step(g,1,idle);ok(g.ht<75);const lk=g.lk;ok(lk>0,'a szivárgás nem tűnik el magától azonnal');D.step(g,5,idle);ok(g.lk<lk);D.step(g,.1,denv({base:true}));eq(g.lk,0)});
+t('normál üzemben (közepes fordulat, gyenge kőzet) a hidraulika a névleges sávban marad',()=>{const D=boot().sb.DRV,g=D.fix({});for(let i=0;i<300;i++)D.step(g,1,denv({drill:true,thr:.4,ld:.8,rockT:40,hTier:1}));ok(g.ht>=35&&g.ht<=75,'ht '+g.ht)});
+
+group('DRV3) Gáz- és vízzsebek');
+t('gasPPM: ≥ 300 figyelmeztetés, ≥ 700 kritikus, egyszer-egyszer; a gáz növeli a szellőzési terhelést és az O₂-fogyást',()=>{const D=boot().sb.DRV,g=D.fix({});const e=denv({mode:'electric',thr:.2,gasT:900,drill:true});const ev=[];for(let i=0;i<80;i++)ev.push(...D.step(g,.5,e));
+ eq(ev.filter(x=>x==='gas300').length,1);eq(ev.filter(x=>x==='gas700').length,1);ok(g.gp>=700);ok(D.vlTarget(denv({mode:'electric',gp:800}))>D.vlTarget(denv({mode:'electric',gp:0}))+40);ok(g.o2<100,'a gáz fogyasztja a levegőt')});
+t('≥ 700 ppm: gyors fúrás + dízel kipufogó → gyulladás (kontrollált); elektromos, lassú, hideg vágóél → nincs gyújtóforrás',()=>{const D=boot().sb.DRV;D.rnd=()=>0;
+ const a=D.fix({gp:800});const ev=D.step(a,.5,denv({mode:'diesel',thr:1,drill:true,gasT:800,ct:700}));ok(ev.includes('ign'));eq(a.gp,100);ok(a.igc>39);ok(a.o2<=85+1e-9);
+ const b=D.fix({gp:800});const ev2=D.step(b,.5,denv({mode:'electric',thr:.2,drill:true,gasT:800,ct:300}));ok(!ev2.includes('ign'),'nincs gyújtás');
+ const g=boot(),S=g.T.S,DD=g.sb.DRV;g.engineOn();S.depth=3000;S.hp=100;S.st='D';S.mode='drill';DD.rnd=()=>0;S.gm={gp:900};DD.on('ign',Object.assign(DD.st(),{lastIgn:9}));ok(S.hp<100&&S.hp>=5);eq(S.st,'idle')});
+t('szellőztetés: a gáz 35%-ra esik, utána 20 s töltés; az O₂-tartály mutatója a kabinlevegőt követi',()=>{const g=boot(),S=g.T.S,D=g.sb.DRV;S.gm={gp:800,o2:40};ok(D.vent());near(S.gm.gp,280,1e-9);eq(D.vent(),false);
+ const O=g.sb.O2;O.vent=0;O.p=1;for(let i=0;i<200;i++)O.upd(.05);near(O.p,.4,.02)});
+t('waterInflowLpm: nyomás-arányos zsebek a töredezett kéregben; hűti a vágóélt és a hidraulikát, de növeli az ellenállást és az elektromos veszteséget',()=>{const g=boot(),S=g.T.S,D=g.sb.DRV,G=g.sb.GM;S.geo=S.geo||{};S.geo.seed=777;
+ let wx=null;for(let x=0;x<3e4&&!wx;x+=300)for(let d=500;d<4e3;d+=125){const w=D.waterAt(x+10,d);if(w>0){wx=[x+10,d,w];break}}ok(wx,'van vízzseb');eq(D.waterAt(wx[0],wx[1]),wx[2],'determinisztikus');
+ eq(D.waterAt(0,25e3),0);eq(D.waterAt(0,1),0);let gx=null;for(let x=0;x<3e4&&!gx;x+=300)for(let d=500;d<4e3;d+=100){if(D.gasAt(x+5,d)>0){gx=1;break}}ok(gx,'van gázzseb');eq(D.gasAt(0,1e5),0);
+ const st=D.fix({});const ev=[];for(let i=0;i<30;i++)ev.push(...D.step(st,.5,denv({waterT:400,drill:true})));ok(st.wi>300&&ev.includes('water'));
+ ok(G.ctTarget({d:3000,drill:true,r:1,rpm:1,hw:0,wi:400})<G.ctTarget({d:3000,drill:true,r:1,rpm:1,hw:0,wi:0}));ok(G.drag({cv:0},600)>1.3);ok(D.elecLoss('electric',30,st.wi,0)>.15);ok(D.htTarget(denv({}),{lk:0,wi:600})<D.htTarget(denv({}),{lk:0,wi:0}))});
+
+group('DRV4) Biztonsági tartalékok és élő játék');
+t('napelemes felszíni hajtás változatlanul működik (a felszínen nincs DRV/GM szorzó)',()=>{const g=boot(),S=g.T.S,L=g.sb.SOL;L.hr=12;S.fuel=0;S.depth=0;S.x=0;S.tr=[];S.gm={o2:0,ht:200,lk:1,vl:100,cv:100};eq(g.sb.DRV.pf(),1);eq(g.sb.GM.trv(),1);g.T.go('R');g.frames(60);ok(S.x>0,'mozdult: '+S.x)});
+t('porszemcse-generátor: üres tankkal a mélyben a tank 1,5%-áig tölt; a legrosszabb állapotban is marad haladás (≥ 0,15 / ≥ 0,25)',()=>{const g=boot(),S=g.T.S,P=g.sb.SPG;S.depth=800;S.x=0;S.tr=[['D',800]];S.fuel=0;S.cg={};S.cash=0;ok(P.need());P.sim(600);near(S.fuel,P.goal(),1e-6);near(P.goal()/g.T.tank(),.015,1e-9);
+ S.gm={o2:0,ht:250,lk:1,vl:100,cv:100,wi:5000};ok(g.sb.DRV.pf()>=.15);ok(g.sb.GM.trv()>=.25);ok(g.sb.GM.spd()>=.08)});
+t('élő játék: dízellel mélyen, nagy fordulaton a szellőzés nő; a felszínen az O₂ visszatöltődik; hiba nélkül',()=>{const g=deepG(5000),S=g.T.S;S.u.d=2;S.u.f=3;S.hf=3;S.rp=120;g.T.go('D');const e=g.frames(400);eq(e,[]);ok(S.gm.vl>40,'vl '+S.gm.vl);
+ S.gm.o2=20;S.st='idle';S.depth=0;S.tr=[];S.x=0;g.frames(120);ok(S.gm.o2>25,'o2 '+S.gm.o2);const vm=require('vm');vm.runInContext("sheetT='info'",g.sb);ok(/Szellőzés/.test(vm.runInContext('sheetHTML()',g.sb)))});
 };
