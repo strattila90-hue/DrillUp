@@ -65,6 +65,9 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.66
+- Intro cinematic for new players (~32 s, skippable, replayable from Settings): why you are here (a cut-away Earth with its pulsing core and the 6,371 km goal), dawn at the base as the crew walks to the M.E.D.V.E. (drawn with the game's own machine renderer) and climbs aboard, boiler ignition with smoke, hydraulics and sound, the machine standing up and biting into the ground, then a first-person view from the cab – spinning bit, flying debris, rushing rock layers, a live depth counter – explaining the core loop (collect, sell, upgrade, go deeper). Shown once automatically; the tutorial follows it; existing players are not interrupted.
+
 ## v5.65
 - Base buildings redrawn in the depot's style: control centre (riveted steel, brass trim, glass control room with operators, observation deck, stair tower), parts warehouse (ribbed walls with rust streaks, roller door, enamel sign, skylights, shelving), container yard, staff building and canteen (brick front, interiors, roof tank, parked cars), energy centre and substation (generator hall, banded chimneys, transformers with insulators, fence). Day and night versions are pre-rendered once with warm lit windows; no extra per-frame cost.
 
