@@ -1,6 +1,12 @@
 /* DrillUp Core Quest – English dictionary, part 2: minerals, classroom, volcanoes, layer descriptions, energy facts. */
 (function(W){'use strict';
 W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
+"ÜZEM.":"FUEL","PORG.":"DUST",
+"HASZNÁLATBAN":"IN USE",
+"🛑 A zuhanófék megállította a gépet – a karok rögzítik az aknában. ▲ vagy ⌂: vissza a felszínre a felúton · ▼: elengedés.":"🛑 The emergency brake stopped the machine – the struts lock it in the shaft. ▲ or ⌂: back up to the surface · ▼: release.",
+"▼ A zuhanófék karjai elengedtek – a gép újra zuhan (tartsd nyomva a ZUHANÓFÉK gombot a megálláshoz).":"▼ The brake struts let go – the machine is falling again (hold EMERGENCY BRAKE to stop).",
+"⚠ Szabadesés! Az automata fékasszisztens lassít a talaj közelében; a ZUHANÓFÉK gombot nyomva tartva a gép teljesen megáll az aknában.":"⚠ Free fall! The automatic brake assist slows down near the floor; hold EMERGENCY BRAKE to stop the machine completely in the shaft.",
+"⚠ SZABADESÉS! Tartsd nyomva a ZUHANÓFÉK gombot – a karok lefékezik és rögzítik a gépet az aknában.":"⚠ FREE FALL! Hold EMERGENCY BRAKE – the struts stop the machine and lock it in the shaft.",
 "⭐ Csillag a GitHubon":"⭐ Star on GitHub",
 "📋 Beillesztés":"📋 Paste",
 "Az előadás csak álló gépnél indul.":"The lecture only starts while the machine is standing still.",

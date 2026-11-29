@@ -65,11 +65,35 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
-## v5.60
+## v5.64
 - Camera: the vehicle's centre (not the drill tip) is now in the middle of the screen, following its direction smoothly. Far view: tap the new minimap to see a much larger part of the world (0.55×) while the HUD stays full size; tap again to go back.
 - Minimap (top centre): surface, base, volcanoes, drilled tunnels, discovered caves and the machine; can be hidden from the 👁 menu.
 - Caves are now gameplay: inside a cave the machine passes through instead of drilling (faster, less fuel, no yield), and the Gate of Hell's heat damages weak armour.
 - Fixes: toasts were invisible since v5.55 (the old toast function overrode the new one) – they show again; queued toasts can no longer be lost and a repeated message can't keep one up forever; cave sites use the save's real seed (they could shift on a fresh save), cave drawing restores canvas state even on errors and the cave types are distributed as intended; the bit close-up hides immediately when closed or when drilling stops; touch laptops are no longer forced to the lowest quality.
+## v5.63
+- Rock mechanics: 8 depth zones and the Kola SG-3 (12,262 m) milestone, with a continuous temperature and pressure profile. Rock burst risk (warning at 0.75, controlled bursts), wall convergence and travel resistance.
+- Cutter temperature: PDC cutters wear fast above 650–700 °C, roller/TCI bits tolerate heat better; a worn bit slows mildly above 50% and strongly above 80%.
+- Powertrain at depth: diesel exhaust → ventilation load and cabin O₂; electric drive toggle; hydraulic temperature bands with leaks (repaired at base); gas and water pockets, 💨 vent.
+- Deep-Earth anomalies: deep biosphere, ringwoodite pocket, LLSVP seismic shadow. Filterable discovery log in the Knowledge tab (Scientific / Anomalies & Myth / Relics).
+- Hazard HUD (4 lamps + HYD indicator), procedural hazard sounds and short haptics.
+
+## v5.62
+- EMERGENCY BRAKE: holding it now brings the machine to a full stop; the struts lock it in the shaft (even after release). ▲ or ⌂: the winch hauls it back up to the surface; ▼: releases it.
+- Depot: money is paid instantly while unloading, in proportion to the amount unloaded (the train only hauls it away); the button shows the amount paid live and the cash display flashes.
+- Refuelling: a fuel pump with a hose next to the fuel storage; when refuelling the hose reaches the machine, fuel flows and the display counts up. Arriving at base now tops the tank up automatically (if you can afford it).
+- Surface gantry crane redrawn (lattice legs, box girder, trolley, 4-fall rope, hook block, cab, counterweight); its static part is rendered once.
+- Drill bit gallery: bigger drawings, cached SVG, a "IN USE" ribbon and glowing frame on the equipped bit.
+- Faster menu background (pre-rendered particles).
+
+## v5.61
+- EMERGENCY BRAKE built on spaceflight and aircraft principles, adapted to a mining machine: stage 1 – grid fins deploy (adding drag in the narrow shaft), stage 2 – four landing-gear-style struts (oleo-pneumatic telescope, torque-link scissor, hydraulic actuator) with carbon-ceramic pads and tungsten-carbide teeth. Anti-skid pulsing at high speed; on touchdown the extended struts absorb part of the impact.
+- Crew air tank: a composite oxygen bottle strapped to the hull (O₂ band, valve head, pressure gauge). Underground the cabin air is exchanged now and then – the relief valve hisses out a small cloud.
+- During underground quakes the instrument panel and gauge needles tremble slightly.
+
+## v5.60
+- Redrawn control panel in an industrial (steampunk) style: riveted brass joystick base with a black ball knob, brass-framed segmented speed slider with a chrome handle, brass/steel gauges without backing plates.
+- The Surface button is now a clicky mechanical slide lever (up = head to the surface, down = stop) that latches in place.
+- Probe is a dark steel tile, EMERGENCY BRAKE a red mushroom button in a hazard-striped frame; uniform sizes, no empty gaps in the rows.
 
 ## v5.59
 - Less lag on phones: touch devices now start on the lightest quality and only step up after a long smooth stretch; Auto reacts faster (1.5 s instead of 2.5 s) and reaches the smaller internal resolution quickly; on low/medium quality the bit close-up is rendered into an offscreen canvas ~10×/s and blitted in between (it was ~300 draw calls every frame). Measured on a 4× slowed CPU in Auto mode: drilling 63 → 43 ms per frame, base 54 → 44 ms, surface 60 → 52 ms.

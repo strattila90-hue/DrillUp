@@ -65,11 +65,35 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
-## v5.60
+## v5.64
 - Kamera: a jármű KÖZEPE (nem a fúrófej csúcsa) van a kép közepén, simán követi az irányt. Távoli nézet: az új minitérképre koppintva a világ jóval nagyobb része látszik (0,55×), a kijelzők normál méretűek maradnak; újabb koppintásra vissza.
 - Minitérkép (fent középen): felszín, bázis, vulkánok, kifúrt járatok, felfedezett barlangok és a gép helye; a 👁 menüből elrejthető.
 - A barlangok a játékmenet részei: az üregben a gép nem fúr, hanem áthalad (gyorsabb, kevesebb üzemanyag, nincs hozam), a Pokol bejáratának hősége pedig a gyenge páncélt sebzi.
 - Javítások: a felugró üzenetek a v5.55 óta láthatatlanok voltak (a régi függvény felülírta az újat) – újra látszanak; a sorba állított üzenet nem veszhet el, az ismétlődő üzenet nem tarthatja fenn magát a végtelenségig; a barlangok a mentés valódi kezdőértékét használják (új mentésnél elmozdulhattak), a rajzolásuk hiba esetén is helyreállítja a vászon állapotát, és a barlangtípusok eloszlása a tervezett; a fúrófej közeli nézete bezáráskor / megálláskor azonnal eltűnik; az érintőképernyős laptopok nem indulnak kényszerből a legalacsonyabb minőségen.
+## v5.63
+- Kőzetmechanika: 8 mélységi sáv és a Kola SG-3 (12 262 m) mérföldkő, folyamatos hő- és nyomásprofil. Kőzetütés-kockázat (0,75-nél figyelmeztetés, kontrollált kőzetütés), falösszenyomódás és haladási ellenállás.
+- Vágóél-hőmérséklet: a PDC-lapka 650–700 °C fölött gyorsan kopik, a görgős/TCI fej hőtűrőbb; a kopott fej 50% fölött enyhén, 80% fölött erősen lassít.
+- Hajtáslánc mélyben: dízel-kipufogó → szellőzési terhelés és kabin-O₂; elektromos üzem kapcsolóval; hidraulika-hősávok szivárgással (a bázison javul); gáz- és vízzsebek, 💨 szellőztetés.
+- Mélyföldi anomáliák: mélységi bioszféra, ringwoodit-zseb, LLSVP szeizmikus árnyék. Szűrhető felfedezési napló a Tudás fülön (Tudományos / Anomáliák & Mítosz / Relikviák).
+- Veszélyjelző HUD (4 lámpa + HYD-jelző), procedurális veszély-hangok és rövid rezgés.
+
+## v5.62
+- ZUHANÓFÉK: nyomva tartva teljesen megállítja a gépet, a karok rögzítik az aknában (felengedve is). ▲ vagy ⌂: a csörlő a felúton a felszínre húzza; ▼: elengedi.
+- Depó: az ürítés közben azonnal, a kirakott mennyiséggel arányosan jár a pénz (a vonat már csak elszállítja); a gombon élőben látszik a kifizetett összeg, a pénzkijelző felvillan.
+- Tankolás: kútoszlop tömlővel az Üzemanyag-tároló mellett, tankoláskor a tömlő a gépig ér, áramlik az üzemanyag, a kijelző pörgeti a litereket. A bázisra érkezéskor a gép magától teletankol (ha van rá pénz).
+- Felszíni portáldaru újrarajzolva (rácsos lábak, szekrényes gerenda, futómacska, 4 ágú kötél, horogszerkezet, kezelőfülke, ellensúly); a statikus rész egyszer renderelődik.
+- Fúrófej-galéria: nagyobb rajzok, gyorsítótárazott SVG, a használt fej kártyáján „HASZNÁLATBAN” szalag és fénylő keret.
+- Gyorsabb menü-háttér (előre renderelt részecskék).
+
+## v5.61
+- ZUHANÓFÉK űrkutatási és repülőgépes elvek szerint, bányagépre szabva: 1. fokozat – rácsszárnyak nyílnak (a szűk aknában növelik a légellenállást), 2. fokozat – négy futómű-típusú kitámasztó (olajpneumatikus teleszkóp, ollós nyomatékkar, hidraulikus munkahenger) szénkerámia fékbetéttel és volfrámkarbid fogakkal. Blokkolásgátló pulzálás nagy sebességnél; landoláskor a kinyitott teleszkópok elnyelik az ütközés egy részét.
+- Légtartály a személyzetnek: kompozit oxigénpalack a hajótesten (O₂-sáv, szelepfej, nyomásmérő). Föld alatt a levegő időnként cserélődik – ilyenkor a lefúvószelep sziszegve kienged egy kis felhőt.
+- Föld alatti rengéskor a műszerfal és a műszerek mutatói finoman remegnek.
+
+## v5.60
+- Újrarajzolt kezelőpult ipari (steampunk) stílusban: szegecselt sárgaréz talpú joystick fekete gömbfejjel, réz keretes szegmenses fordulat-csúszka krómfogantyúval, sárgaréz/acél peremű műszerek háttérlemez nélkül.
+- A Felszín gomb helyett kattanós, mechanikus tolókar (fel = indulás a felszínre, le = állj), végállásban reteszel.
+- A Szonda sötét acélcsempe, a ZUHANÓFÉK csíkos keretű, piros gombafejű vészgomb; egységes méretek, a sorokban nincs üres hézag.
 
 ## v5.59
 - Kevesebb akadás telefonon: érintőképernyős eszközön a legkönnyebb fokozatról indul, és csak tartósan sima futás után lép feljebb; az Auto gyorsabban reagál (2,5 helyett 1,5 s), és hamar eléri a kisebb belső felbontást; alacsony/közepes minőségen a fúrófej közeli nézete háttérvászonra rajzolódik ~10×/s, köztük egyetlen képként másolódik (eddig képkockánként ~300 rajzolási hívás volt). 4× lassított processzoron, Auto módban mérve: fúrás 63 → 43 ms/képkocka, bázis 54 → 44 ms, felszín 60 → 52 ms.
