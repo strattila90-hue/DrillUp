@@ -65,6 +65,9 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.66
+- Bevezető animáció új játékosnak (~32 s, kihagyható, a Beállításokból újra lejátszható): miért vagy itt (a Föld metszete lüktető maggal és a 6371 km-es cél), hajnal a bázison – a legénység odasétál a M.E.D.V.E.-hez (a játék saját géprajzával) és beszáll, kazángyújtás füsttel, hidraulikával, hanggal, a gép fúrási helyzetbe áll és a földbe mar, majd belső nézet a kabinból – forgó fúrófej, repülő törmelék, suhanó rétegek, pörgő mélységmérő – és a játék lényege (gyűjts, adj el, fejlessz, juss mélyebbre). Egyszer jelenik meg automatikusan, utána jön az oktató; a már haladó játékosokat nem szakítja meg.
+
 ## v5.65
 - A bázis épületei újrarajzolva a Depó stílusában: irányítóközpont (szegecselt acél, sárgaréz díszítés, üvegezett irányítóterem operátorokkal, megfigyelőszint, lépcsőtorony), alkatrészraktár (bordás fal rozsdacsíkokkal, redőnykapu, zománctábla, felülvilágítók, polcok), konténerudvar, személyzeti épület és étkező (téglahomlokzat, belső terek, tetőtartály, parkoló autók), energetikai központ és trafóudvar (generátorcsarnok, sávos kémények, szigetelős transzformátorok, kerítés). A nappali és éjszakai változat egyszer, előre rajzolódik meleg fényű ablakokkal; képkockánként nincs többletköltség.
 

@@ -24,7 +24,7 @@ const TUT={i:0,on:false,
  skip(){TUT.on=false;TUT.mark();try{const b=document.getElementById('tutBox');if(b)b.style.display='none'}catch(e){}},
  steps:ST.length,
  setHtml(){return`<button class="b g" style="width:100%" onclick="TUT.start()">🎓 ${en()?'Replay the tutorial':'Bemutató újra'}</button>`},
- tick(){if(TUT.on||TUT.done()||!TUT.ok())return;if(document.getElementById('mm')||!document.getElementById('cv'))return;TUT.start()}
+ tick(){if(TUT.on||TUT.done()||!TUT.ok())return;if(W.INTRO&&(INTRO.on||!INTRO.done()))return;/* előbb a bevezető animáció */if(document.getElementById('mm')||!document.getElementById('cv'))return;TUT.start()}
 };
 W.TUT=TUT;
 if(W.on){let a=0;on('frame',dt=>{a+=dt;if(a>1.5){a=0;try{TUT.tick()}catch(e){}}})}
