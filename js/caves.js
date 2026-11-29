@@ -26,7 +26,7 @@ const T={
   t:'Óriási üreg lávatóval és izzó obszidiánkapuval – a legendák szerint innen nincs visszaút. Te mégis itt vagy.'}
 };
 const CAV={T,cache:new Map(),
- seed(){try{return (S.geo&&Number.isInteger(S.geo.seed))?S.geo.seed:12345}catch(e){return 12345}},
+ seed(){try{if(W.GEO&&GEO.ens){const g=GEO.ens();if(Number.isInteger(g.seed))return g.seed}return (S.geo&&Number.isInteger(S.geo.seed))?S.geo.seed:12345}catch(e){return 12345}},
  found(){try{if(!S.cav||typeof S.cav!=='object'||Array.isArray(S.cav))S.cav={};return S.cav}catch(e){return{}}},
  // a Pokol bejárata: egyetlen, rögzített hely
  hell(){const sd=CAV.seed();return{id:'hell',t:'hell',x:Math.round((h1(sd*.37+5)-.5)*700),d:6660,rx:70,ry:26}},
@@ -37,7 +37,7 @@ const CAV={T,cache:new Map(),
   const slots=Math.max(1,Math.min(6,Math.round((d1-d0)/500)));
   for(let s=0;s<slots;s++){const r=h1(sd*.001+i*17.3+j*91.7+s*7.1);let best=null;
    for(const tk in T){const t=T[tk];if(!t.d)continue;const dd0=Math.max(d0,t.d[0]),dd1=Math.min(d1,t.d[1]);if(dd1<=dd0)continue;
-    const z=h1(sd*.002+i*3.1+j*5.7+s*11.3+tk.length*13.7);if(z<t.p&&(!best||z/t.p<best.z))best={tk,z:z/t.p,dd0,dd1}}
+    const z=h1(sd*.002+i*3.1+j*5.7+s*11.3+(tk.charCodeAt(0)+tk.charCodeAt(1)*7)*13.7);if(z<t.p&&(!best||z/t.p<best.z))best={tk,z:z/t.p,dd0,dd1}}
    if(!best)continue;const t=T[best.tk],u=h1(r*97+1),v=h1(r*53+2);
    const sub=(best.dd1-best.dd0)/slots,dc=best.dd0+sub*s+sub*(.2+.6*v);
    if(dc<best.dd0||dc>best.dd1)continue;
@@ -56,6 +56,12 @@ const CAV={T,cache:new Map(),
    try{msg((c.t==='hell'?'🔥🔥 ':'')+t.ic+' Felfedezés: '+t.n+' ('+Math.round(c.d)+' m) – '+t.t+(rw?' Jutalom: +'+ft(rw)+'.':''),1)}catch(e){}
    try{toast(t.ic+' '+t.n+'! +'+ft(rw))}catch(e){}}},
  count(){return Object.keys(CAV.found()).length},
+ // szabad tér az üregben a haladási irányban (m): az üregben a gép nem fúr, hanem áthalad (gyorsabb, kevesebb üzemanyag, nincs hozam)
+ ahead(x,d,dx,dd){if(!(d>3))return 0;const L=CAV.near(x-3,x+3,d-3,d+3).filter(c=>CAV.inside(c,x,d));if(!L.length)return 0;const c=L[0];let s=0;
+  while(s<240){const n=s+.5;if(!CAV.inside(c,x+dx*n,d+dd*n))break;s=n}return s},
+ // a Pokol bejáratában a hőség sebzi a gyengébb páncélt
+ heat(dt){if(typeof S==='undefined'||!(S.depth>6000)||S.sbx===1)return;const H=CAV.hell();if(!CAV.inside(H,S.x,S.depth))return;const lv=(S.u&&S.u.h)|0,k=Math.max(0,1-lv/4);if(k<=0)return;
+  S.hp=Math.max(1,S.hp-dt*2.2*k);CAV.hw=(CAV.hw||0)-dt;if(CAV.hw<=0){CAV.hw=12;try{toast('🔥 Pokoli hőség – a páncél olvad! ('+Math.round(S.hp)+'%) Erősebb páncéllal biztonságos.')}catch(e){}}},
  // Tudás fül: napló
  html(){const F=CAV.found(),ids=Object.keys(F);let h=`<h3>🕳 Felfedezett barlangok (${ids.length})</h3>`;
   if(!ids.length)return h+'<div class="mu">Még nem fúrtál bele ismeretlen üregbe. Fúrás közben a mélyben barlangok, föld alatti tavak, idegen kristályok – és a legenda szerint ~6,7 km mélyen maga a Pokol bejárata – várnak.</div>';
@@ -67,15 +73,14 @@ const CAV={T,cache:new Map(),
  draw(V){if(!V||!V.SX||V.ry==null)return;const x=V.x,K=V.K||10,w=V.w,h=V.h,F=CAV.found(),T0=(V.ts||0)/1e3,q=W.Gov?Gov.q:1;
   const x0=V.rx-(w/2)/K-80,x1=V.rx+(w/2)/K+80,d0=V.ry-(h/2)/K-60,d1=V.ry+(h/2)/K+60;if(d1<5)return;
   for(const c of CAV.near(x0,x1,d0,d1)){const near=Math.hypot(c.x-S.x,c.d-S.depth)<160+c.rx;if(!F[c.id]&&!near)continue;
-   const cx=V.SX(c.x),cy=V.SY(c.d),RX=c.rx*K,RY=c.ry*K;x.save();
+   const cx=V.SX(c.x),cy=V.SY(c.d),RX=c.rx*K,RY=c.ry*K;x.save();try{
    // üreg: sötét belső, a kőzet pereme kiemelve
    CAV.blob(x,c,V,1.06);x.fillStyle='rgba(0,0,0,.35)';x.fill();
    CAV.blob(x,c,V,1);const g=x.createRadialGradient(cx,cy-RY*.3,RX*.1,cx,cy,Math.max(RX,RY));
    const pal={art:['#2a1d14','#0d0907'],fun:['#0f2522','#050b0a'],lake:['#0c1a24','#05090c'],cry:['#1f1430','#08050d'],ali:['#141a20','#06080a'],hell:['#4a1206','#140402']}[c.t];
    g.addColorStop(0,pal[0]);g.addColorStop(1,pal[1]);x.fillStyle=g;x.fill();x.strokeStyle='rgba(255,230,190,.16)';x.lineWidth=Math.max(1,K*.18);x.stroke();
-   x.save();CAV.blob(x,c,V,1);x.clip();
-   const fn=CAV['d_'+c.t];if(fn)fn(x,c,V,cx,cy,RX,RY,K,T0,q);
-   x.restore();x.restore()}},
+   x.save();try{CAV.blob(x,c,V,1);x.clip();
+   const fn=CAV['d_'+c.t];if(fn)fn(x,c,V,cx,cy,RX,RY,K,T0,q)}finally{x.restore()}}finally{x.restore()}}},
  // cseppkövek (közös)
  stal(x,c,cx,cy,RX,RY,K,col,n){x.fillStyle=col;for(let i=0;i<n;i++){const u=h1(c.x+i*7.7),px=cx+(u-.5)*1.7*RX,l=(.15+.35*h1(c.d+i*3.3))*RY,wd=(.25+.3*h1(i+c.x))*K;
    x.beginPath();x.moveTo(px-wd,cy-RY*1.05);x.lineTo(px+wd,cy-RY*1.05);x.lineTo(px,cy-RY*1.05+l);x.closePath();x.fill();
@@ -129,5 +134,5 @@ const CAV={T,cache:new Map(),
   V.lamp&&V.lamp(cx,ly,RX*1.3,.8)}
 };
 W.CAV=CAV;
-if(W.on){on('step',()=>{try{CAV.check()}catch(e){if(W.DBG)DBG.err='caves: '+(e.message||e)}});on('world.back',V=>{try{CAV.draw(V)}catch(e){if(W.DBG)DBG.err='caves: '+(e.message||e)}})}
+if(W.on){on('step',gd=>{try{CAV.check();CAV.heat(Math.min(gd||0,1))}catch(e){if(W.DBG)DBG.err='caves: '+(e.message||e)}});on('world.back',V=>{try{CAV.draw(V)}catch(e){if(W.DBG)DBG.err='caves: '+(e.message||e)}})}
 })(typeof window!=='undefined'?window:globalThis);

@@ -1,0 +1,48 @@
+/* DrillUp Core Quest – kamera és minitérkép.
+   • Alapfókusz: a jármű KÖZEPE van a kép közepén (nem a fúrófej csúcsa) – a kamera simán követi az irányt és a dőlést.
+   • Távolabbi nézet: a minitérképre koppintva (vagy CAM.toggle()) a világ nagyobb területe látszik (0,55×), a kijelzők normál méretűek maradnak.
+   • Minitérkép: a bázis, a felszín, a bejárt járatok, a felfedezett barlangok és a gép helye; ~4×/s frissül (olcsó).
+   Beállítás: S.set.far (1 = távoli nézet), a 👁 menüből elrejthető ('map'). */
+(function(W){
+'use strict';
+W.MODS=W.MODS||[];W.MODS.push('cam');
+const cl=(v,a,b)=>v<a?a:v>b?b:v;
+const CAM={z:1,ox:0,oy:0,t:0,
+ far(){try{return S.set&&S.set.far===1}catch(e){return false}},
+ // a rajzoló ezt kérdezi: a világ kicsinyítése (1 = normál)
+ zoom(){return CAM.z},
+ toggle(){try{S.set.far=CAM.far()?0:1;if(W.FEEL)FEEL.hap(10);toast(CAM.far()?'🔭 Távoli nézet':'🎯 Közeli nézet')}catch(e){}CAM.ui(true)},
+ // képkockánként: a zoom simítása és a jármű közepének a kép közepére tolása (az előző képkocka szöge szerint)
+ step(dt){const zt=CAM.far()&&!(W.CIN&&CIN.on)?.55:1;CAM.z+=(zt-CAM.z)*Math.min(1,dt*4);if(Math.abs(zt-CAM.z)<.002)CAM.z=zt;
+  let a=0,sc=1;try{a=typeof ang!=='undefined'?ang:0;sc=typeof yaw!=='undefined'?Math.cos(yaw):1}catch(e){}
+  const K=10,L=6.5*K,tx=L*sc*Math.cos(a),ty=L*sc*Math.sin(a),k=Math.min(1,dt*3.5);CAM.ox+=(tx-CAM.ox)*k;CAM.oy+=(ty-CAM.oy)*k},
+ // ---- minitérkép ----
+ el:null,
+ ui(force){if(typeof document==='undefined'||!document.getElementById)return;const st=document.getElementById('stage');if(!st)return;let c=document.getElementById('mmap');
+  if(!c){c=document.createElement('canvas');c.id='mmap';c.width=192;c.height=128;c.setAttribute('aria-label','Minitérkép – koppintásra távoli/közeli nézet');st.appendChild(c);
+   c.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();CAM.toggle()})}
+  CAM.el=c;const show=(typeof S!=='undefined')&&!(W.CIN&&CIN.on)&&!(W.PN&&!PN.vis('map'))&&!document.getElementById('mm');c.style.display=show?'':'none';c.classList.toggle('far',CAM.far());return show},
+ draw(){const c=CAM.el;if(!c||c.style.display==='none')return;const x=c.getContext('2d'),w=c.width,h=c.height;if(!x)return;
+  const d=Math.max(0,S.depth||0),span=Math.max(240,Math.min(9000,d*2.2+160)),s=w/span,mx=S.x,md=d,X=m=>w/2+(m-mx)*s,Y=m=>h*.42+(m-md)*s;
+  x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,w,h);
+  // ég + föld
+  const ys=Y(0);x.fillStyle='#16202c';x.fillRect(0,0,w,cl(ys,0,h));const g=x.createLinearGradient(0,cl(ys,0,h),0,h);g.addColorStop(0,'#4a3420');g.addColorStop(1,'#1c120a');x.fillStyle=g;x.fillRect(0,cl(ys,0,h),w,h);
+  if(ys>-2&&ys<h+2){x.fillStyle='#4f9a3c';x.fillRect(0,ys-1.5,w,2.5)}
+  // bázis
+  const bx=X(0);if(bx>-10&&bx<w+10&&ys>-10&&ys<h+10){x.fillStyle='#ffc65a';x.beginPath();x.moveTo(bx-6,ys-1);x.lineTo(bx,ys-8);x.lineTo(bx+6,ys-1);x.closePath();x.fill();x.fillRect(bx-4,ys-2,8,3)}
+  // vulkánok (±1000 m)
+  for(const vx of[-1000,1000]){const px=X(vx);if(px>-10&&px<w+10&&ys>-10&&ys<h+10){x.fillStyle='#ff6a2a';x.beginPath();x.moveTo(px-7,ys);x.lineTo(px,ys-9);x.lineTo(px+7,ys);x.closePath();x.fill()}}
+  // járatok
+  x.strokeStyle='rgba(255,190,90,.85)';x.lineWidth=Math.max(1.5,4.4*s);x.lineCap='round';x.beginPath();let n=0;
+  for(const t of (S.tn||[])){const x1=X(t[0]),y1=Y(t[1]),x2=X(t[2]),y2=Y(t[3]);if(Math.max(x1,x2)<-4||Math.min(x1,x2)>w+4||Math.max(y1,y2)<-4||Math.min(y1,y2)>h+4)continue;x.moveTo(x1,y1);x.lineTo(x2,y2);if(++n>600)break}x.stroke();
+  // felfedezett barlangok
+  try{if(W.CAV){const F=CAV.found(),C={art:'#d9a36a',fun:'#50ffd2',lake:'#5ab0ff',cry:'#c08bff',ali:'#9fe8ff',hell:'#ff4a1a'};for(const cv of CAV.near(mx-span/2,mx+span/2,md-h/s*.5,md+h/s*.6)){if(!F[cv.id])continue;x.fillStyle=C[cv.t]||'#fff';x.beginPath();x.ellipse(X(cv.x),Y(cv.d),Math.max(2,cv.rx*s),Math.max(1.5,cv.ry*s),0,0,7);x.fill()}}}catch(e){}
+  // a gép
+  const px=X(mx),py=Y(md),bl=Math.floor(Date.now()/400)%2;x.fillStyle=bl?'#fff3c0':'#ffc65a';x.beginPath();x.arc(px,py,4,0,7);x.fill();x.strokeStyle='#1a1208';x.lineWidth=1.5;x.stroke();
+  // lépték
+  const m=span>3000?1000:span>800?200:50,lw=m*s;x.fillStyle='rgba(255,255,255,.85)';x.fillRect(6,h-7,lw,2);x.font='bold 15px system-ui,sans-serif';x.fillText((m>=1000?m/1000+' km':m+' m'),8+lw,h-3)}
+};
+W.CAM=CAM;
+if(W.on){let mt=0,ut=0;on('frame',dt=>{try{CAM.step(Math.min(dt||.016,.1));ut+=dt;if(ut>.5){ut=0;CAM.ui()}mt+=dt;if(mt>.25){mt=0;CAM.draw()}}catch(e){if(W.DBG)DBG.err='cam: '+(e.message||e)}})}
+if(W.setTimeout)setTimeout(()=>{try{if(W.PN&&PN.NAMES&&!PN.NAMES.map)PN.NAMES.map=['🗺','Minitérkép']}catch(e){}},0);
+})(typeof window!=='undefined'?window:globalThis);

@@ -65,6 +65,12 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.60
+- Camera: the vehicle's centre (not the drill tip) is now in the middle of the screen, following its direction smoothly. Far view: tap the new minimap to see a much larger part of the world (0.55×) while the HUD stays full size; tap again to go back.
+- Minimap (top centre): surface, base, volcanoes, drilled tunnels, discovered caves and the machine; can be hidden from the 👁 menu.
+- Caves are now gameplay: inside a cave the machine passes through instead of drilling (faster, less fuel, no yield), and the Gate of Hell's heat damages weak armour.
+- Fixes: toasts were invisible since v5.55 (the old toast function overrode the new one) – they show again; queued toasts can no longer be lost and a repeated message can't keep one up forever; cave sites use the save's real seed (they could shift on a fresh save), cave drawing restores canvas state even on errors and the cave types are distributed as intended; the bit close-up hides immediately when closed or when drilling stops; touch laptops are no longer forced to the lowest quality.
+
 ## v5.59
 - Less lag on phones: touch devices now start on the lightest quality and only step up after a long smooth stretch; Auto reacts faster (1.5 s instead of 2.5 s) and reaches the smaller internal resolution quickly; on low/medium quality the bit close-up is rendered into an offscreen canvas ~10×/s and blitted in between (it was ~300 draw calls every frame). Measured on a 4× slowed CPU in Auto mode: drilling 63 → 43 ms per frame, base 54 → 44 ms, surface 60 → 52 ms.
 

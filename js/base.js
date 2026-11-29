@@ -40,8 +40,8 @@ W.Save=Save;
 // ---------- teljesítmény-szabályozó ----------
 const Gov={mode:'a',q:2,lr:0,ema:16.7,lowT:0,highT:0,cool:0,
  init(m){Gov.setMode(m==null?'a':m)},
- setMode(m){const n=+m;Gov.mode=(m==='a'||m==null)?'a':m==='t'?'t':isFinite(n)?Math.min(2,Math.max(0,n|0)):'a';Gov.lowT=Gov.highT=0;Gov.lr=Gov.mode==='t'?1:0;Gov.q=Gov.mode==='a'?Gov.guess():Gov.mode==='t'?0:Math.min(2,Math.max(0,Gov.mode))},
- guess(){const n=W.navigator||{};if((n.maxTouchPoints||0)>0)return 0;return ((n.deviceMemory||4)<=2||(n.hardwareConcurrency||4)<=4)?1:2},/* telefonon/táblán a legkönnyebb fokozatról indul, és csak tartósan sima futásnál lép fel *//* telefonon/táblán közepes minőségről indul, és csak tartósan sima futásnál lép fel */
+ setMode(m){Gov.dn=0;Gov.up=0;Gov.cool=0;const n=+m;Gov.mode=(m==='a'||m==null)?'a':m==='t'?'t':isFinite(n)?Math.min(2,Math.max(0,n|0)):'a';Gov.lowT=Gov.highT=0;Gov.lr=Gov.mode==='t'?1:0;Gov.q=Gov.mode==='a'?Gov.guess():Gov.mode==='t'?0:Math.min(2,Math.max(0,Gov.mode))},
+ guess(){const n=W.navigator||{};let coarse=false;try{coarse=!!(W.matchMedia&&W.matchMedia('(pointer:coarse)').matches)}catch(e){}if((n.maxTouchPoints||0)>0&&coarse)return 0;return ((n.deviceMemory||4)<=2||(n.hardwareConcurrency||4)<=4)?1:2},/* telefonon/táblán a legkönnyebb fokozatról indul, és csak tartósan sima futásnál lép fel *//* telefonon/táblán közepes minőségről indul, és csak tartósan sima futásnál lép fel */
  frame(ms){if(Gov.mode!=='a')return;Gov.ema+=(ms-Gov.ema)*.05;if(Gov.cool>0)Gov.cool-=ms;
   if(Gov.ema>22){Gov.lowT+=ms;Gov.highT=0}else if(Gov.ema<19){Gov.highT+=ms;Gov.lowT=0}else{Gov.lowT=Gov.highT=0}
   // a legalacsonyabb fokozat alatt még kisebb belső felbontás (lr), mielőtt bármi más; tartósan sima futásnál előbb ez áll vissza
