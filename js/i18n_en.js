@@ -1101,5 +1101,8 @@ window.I18N_DICT={
 "tudományos": "scientific",
 "anomália / mítosz": "anomaly / myth",
 "Mélységi zóna": "Depth zone",
-"Barlang": "Cave"
+"Barlang": "Cave",
+"Koppints a szellőztetéshez": "Tap to vent",
+"Veszélyjelzők": "Hazard indicators",
+"Hidraulikaszivárgás": "Hydraulic leak"
 };

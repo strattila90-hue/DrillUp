@@ -138,4 +138,17 @@ t('az új modulok minden magyar szövege szerepel az angol szótárban (js/i18n_
 t('az index.html minden helyi szkriptje és stíluslapja szerepel az sw.js gyorsítótár-listáján (A), és minden listázott fájl létezik',()=>{const h=fs.readFileSync(ROOT+'/index.html','utf8'),sw=fs.readFileSync(ROOT+'/sw.js','utf8');
  const A=JSON.parse(sw.match(/A=(\[[^\]]*\])/)[1].replace(/'/g,'"'));const loc=[...h.matchAll(/<script src="([^"]+)"/g),...h.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(m=>m[1]).filter(f=>!/^https?:/.test(f));
  eq(loc.filter(f=>!A.includes(f)),[]);eq(A.filter(f=>f!=='./'&&!fs.existsSync(ROOT+'/'+f)),[]);for(const f of['js/geomech.js','js/drivehaz.js','js/deepanom.js'])ok(A.includes(f)&&loc.includes(f),f);ok(/const V='drillup-v\d+'/.test(sw));ok(+sw.match(/drillup-v(\d+)/)[1]>155,'a V verzió emelve')});
+
+group('HZ1) Veszélyjelző HUD: küszöbök, HYD-jelző, frissítési ütem');
+t('a 4 lámpa csak a küszöbök átlépésekor jelenik meg (0,5 / 30% / 300 ppm / > 0 L/min), kritikus szinttel',()=>{const H=boot().sb.HZH,L=v=>H.lamps(v).map(l=>l.lv);
+ eq(L({}),[0,0,0,0]);eq(L({rockBurstRisk:.49,convergencePct:30,gasPPM:299,waterInflowLpm:0}),[0,0,0,0]);eq(L({rockBurstRisk:.5,convergencePct:30.5,gasPPM:300,waterInflowLpm:.2}),[1,1,1,3]);eq(L({rockBurstRisk:.75,convergencePct:75,gasPPM:700,waterInflowLpm:900}),[2,2,2,3]);
+ eq(H.lamps({rockBurstRisk:.8,gasPPM:712.4,waterInflowLpm:.2}).map(l=>l.txt),['80%','0%','712','1'])});
+t('HYD: 35–75 °C halvány, 75–95 °C sárga, 95 °C fölött piros + szivárgás-pötty',()=>{const H=boot().sb.HZH;eq([35,60,75].map(t=>H.hyd(t,0).lv),[0,0,0]);eq([75.5,95].map(t=>H.hyd(t,0).lv),[1,1]);const c=H.hyd(96,0);eq([c.lv,c.leak],[2,true]);eq(H.hyd(50,.2).leak,true);eq(H.hyd(50,0).leak,false);ok(H.hyd(500,0).w<=100&&H.hyd(-50,0).w>=0)});
+t('ütemezés ~10 Hz, és a DOM csak változáskor íródik; a főmenü alatt nem fut',()=>{const g=boot(),H=g.sb.HZH,S=g.T.S;let n=0;for(let i=0;i<60;i++)if(H.due(1/60))n++;ok(n>=9&&n<=10,'frissítés/mp: '+n);
+ H.last='';const w0=H.writes;H.upd();H.upd();H.upd();eq(H.writes-w0,1,'változatlan állapot → 1 írás');S.gm.gp=500;H.upd();eq(H.writes-w0,2);
+ const m=boot({menu:true}),HM=m.sb.HZH;const w=HM.writes;for(let i=0;i<60;i++)HM.frame(1/60);eq(HM.writes,w)});
+t('élő játék: mélyen, veszélyek mellett a HUD-frissítés hiba nélkül fut; LLSVP alatt a kijelzés torzul',()=>{const g=deepG(12e3),S=g.T.S,H=g.sb.HZH;S.gm={rb:.8,cv:80,gp:800,wi:50,ht:99,lk:.3};const L=H.lamps(H.vals());ok(L.every(l=>l.lv>0));g.T.go('D');eq(g.frames(120),[]);
+ g.sb.ANOM.shadowT=5;ok(H.sig(L,H.hyd(99,.3),true)!==H.sig(L,H.hyd(99,.3),false))});
+t('stílus: nincs backdrop-filter / elmosás / gradiens; „kevesebb mozgás” tisztelve; a sáv kisebb, mint a jobb oldali műszeroszlop melletti hely',()=>{const c=fs.readFileSync(ROOT+'/js/hazhud.js','utf8'),css=c.slice(c.indexOf('st.textContent'));ok(!/backdrop-filter\s*:|blur\(|gradient\(/.test(css));ok(/prefers-reduced-motion:reduce/.test(css));ok(/tabular-nums/.test(css));
+ const u=fs.readFileSync(ROOT+'/ui.css','utf8'),m=u.match(/\.gauges\.hudR\{position:absolute;right:(\d+)px;[^}]*width:(\d+)px/);ok(m);const occ=+m[1]+ +m[2];for(const x of css.matchAll(/max-width:calc\(100% - (\d+)px\)/g))ok(+x[1]>=occ+4,'sáv-tartalék '+x[1]+' ≥ '+(occ+4))});
 };
