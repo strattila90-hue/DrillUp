@@ -10,7 +10,7 @@ const price=t=>Math.max(15000,Math.round((HD[t][2]||0)*.5));
 const repairPrice=(t,w)=>Math.round(price(t)*.6*w/100);
 const BIT={
  cap(){return HD[S.u.f][1]*(1-.35*Math.pow(S.hw/100,1.5))},
- spd(){return 1-.45*Math.pow(S.hw/100,1.5)},
+ spd(){return W.GM?GM.wearSpd(S.hw):1-.45*Math.pow(S.hw/100,1.5)}, // 50%-ig nincs lassulás, 50–80% enyhe, 80% fölött erős (geomech.js)
  broken(){return S.hw>=100},
  life(t){return LIFE[t]},
  // kopás: kemény kőzetben (r közel 1) ~9x gyorsabb, mint r=0,3-nál (ott az élettartam = LIFE); puha kőzetben ~0,45x

@@ -592,4 +592,5 @@ t('ipari komplexum: a telepen kivétel nélkül rajzolódik nappal és éjjel, a
 t('személyzet: felvétel pénzbe kerül, egyszer; a gépész olcsóbb javítást, a mester olcsóbb üzemanyagot ad; mentésben megmarad',()=>{const g=boot(),T=g.T,S=T.S,C=g.sb.CREW;S.depth=0;S.x=150;S.cash=5e6;const d0=g.sb.SRF.disc('ws'),f0=g.sb.SRF.disc('fu');eq(C.hire('m'),true);eq(C.hire('m'),false);eq(S.cash,4.5e6);near(g.sb.SRF.disc('ws'),d0*.8,1e-9);C.hire('f');near(g.sb.SRF.disc('fu'),f0*.9,1e-9);T.save();const g2=boot({store:g.store});ok(g2.sb.CREW.has('m')&&g2.sb.CREW.has('f')&&!g2.sb.CREW.has('g'))});
 t('személyzet: a bázison kívül nem lehet felvenni; a geológus növeli a magminta értékét',()=>{const g=boot(),S=g.T.S,C=g.sb.CREW;S.depth=0;S.x=400;S.cash=5e6;eq(C.hire('g'),false);S.x=150;C.hire('g');eq(C.core(),1.25)});
 
+require('./deep')({group,t,eq,near,ok,boot});
 console.log(`\nÖsszesen: ${pass} sikeres, ${fail} sikertelen`);process.exit(fail?1:0);
