@@ -11,7 +11,7 @@ const O2={A0:-9.3,A1:-6.7,B:-.95,R:.3,   // a palack helye: tengely menti végpo
  t:25+Math.random()*30,vent:0,p:1,
  // következő csere 40–90 mp múlva; a lefúvás ~0,7 mp
  upd(dt){if(typeof S==='undefined')return;const under=S.depth>2;
-  if(O2.vent>0){O2.vent=Math.max(0,O2.vent-dt);O2.p+=(.72-O2.p)*Math.min(1,dt*6)}else O2.p+=(1-O2.p)*Math.min(1,dt*.8);
+  if(O2.vent>0){O2.vent=Math.max(0,O2.vent-dt);O2.p+=(.72-O2.p)*Math.min(1,dt*6)}else O2.p+=((W.DRV?DRV.o2f():1)-O2.p)*Math.min(1,dt*.8);/* a mutató a kabinlevegőt (DRV oxygenPct) követi */
   if(!under)return;O2.t-=dt;if(O2.t<=0){O2.t=40+Math.random()*50;O2.blow()}},
  blow(){O2.vent=.7;try{if(W.hiss)hiss(.5)}catch(e){}},
  draw(V){if(!V||!V.lw||typeof S==='undefined')return;const x=V.x,lw=V.lw,K=V.K||8,px=m=>Math.max(.8,m*K);
