@@ -65,6 +65,11 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.61
+- ZUHANÓFÉK űrkutatási és repülőgépes elvek szerint, bányagépre szabva: 1. fokozat – rácsszárnyak nyílnak (a szűk aknában növelik a légellenállást), 2. fokozat – négy futómű-típusú kitámasztó (olajpneumatikus teleszkóp, ollós nyomatékkar, hidraulikus munkahenger) szénkerámia fékbetéttel és volfrámkarbid fogakkal. Blokkolásgátló pulzálás nagy sebességnél; landoláskor a kinyitott teleszkópok elnyelik az ütközés egy részét.
+- Légtartály a személyzetnek: kompozit oxigénpalack a hajótesten (O₂-sáv, szelepfej, nyomásmérő). Föld alatt a levegő időnként cserélődik – ilyenkor a lefúvószelep sziszegve kienged egy kis felhőt.
+- Föld alatti rengéskor a műszerfal és a műszerek mutatói finoman remegnek.
+
 ## v5.60
 - Újrarajzolt kezelőpult ipari (steampunk) stílusban: szegecselt sárgaréz talpú joystick fekete gömbfejjel, réz keretes szegmenses fordulat-csúszka krómfogantyúval, sárgaréz/acél peremű műszerek háttérlemez nélkül.
 - A Felszín gomb helyett kattanós, mechanikus tolókar (fel = indulás a felszínre, le = állj), végállásban reteszel.

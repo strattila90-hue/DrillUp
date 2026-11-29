@@ -65,6 +65,11 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.61
+- EMERGENCY BRAKE built on spaceflight and aircraft principles, adapted to a mining machine: stage 1 – grid fins deploy (adding drag in the narrow shaft), stage 2 – four landing-gear-style struts (oleo-pneumatic telescope, torque-link scissor, hydraulic actuator) with carbon-ceramic pads and tungsten-carbide teeth. Anti-skid pulsing at high speed; on touchdown the extended struts absorb part of the impact.
+- Crew air tank: a composite oxygen bottle strapped to the hull (O₂ band, valve head, pressure gauge). Underground the cabin air is exchanged now and then – the relief valve hisses out a small cloud.
+- During underground quakes the instrument panel and gauge needles tremble slightly.
+
 ## v5.60
 - Redrawn control panel in an industrial (steampunk) style: riveted brass joystick base with a black ball knob, brass-framed segmented speed slider with a chrome handle, brass/steel gauges without backing plates.
 - The Surface button is now a clicky mechanical slide lever (up = head to the surface, down = stop) that latches in place.

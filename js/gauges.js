@@ -91,7 +91,7 @@ function draw(cv,d,ts){const w=cv.clientWidth,h=cv.clientHeight;if(w<10||h<10)re
  const x=cv.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.drawImage(cv._f,0,0);x.setTransform(dp,0,0,dp,0,0);
  // rugózott mutató + remegés járó motornál
  const tgt=cl(d.v(),0,1.08),v0=GAU.val[d.k]??tgt,vv=GAU.vel[d.k]||0,acc=(tgt-v0)*60-vv*11,nv=vv+acc/60,nval=v0+nv/60;GAU.vel[d.k]=nv;GAU.val[d.k]=nval;
- const shake=W.ENG&&S.en&&ENG.rpm>.1?Math.sin(ts/23+d.k.length)*.006*ENG.rpm:0,v=cl(nval+shake,0,1.08);
+ const shake=(W.ENG&&S.en&&ENG.rpm>.1?Math.sin(ts/23+d.k.length)*.006*ENG.rpm:0)+TR.k*.014*Math.sin(ts/17+d.k.length*1.7),v=cl(nval+shake,0,1.08);
  const red=d.warnLow?v<d.warnLow:v>=(d.red||2),blink=Math.floor(ts/350)%2===0;
  if(d.t==='round'){const{cx,cy,r}=geo(w,h);needle(x,cx,cy,A0+(A1-A0)*v,r*.84,'#141210',Math.max(1.2,r*.07));
   lamp(x,cx,cy+r*.66,Math.max(2,r*.11),red&&blink,'rgb(255,60,40)')}
@@ -100,6 +100,18 @@ function draw(cv,d,ts){const w=cv.clientWidth,h=cv.clientHeight;if(w<10||h<10)re
  else{const{cx,tw,t0,t1,ly}=tubeGeo(w,h),lv=t1-(t1-t0)*cl(v,0,1),g=x.createLinearGradient(cx-tw*.45,0,cx+tw*.45,0),c0=d.c?d.c[0]:'#7a3d06',c1=d.c?d.c[1]:'#ffb43a';g.addColorStop(0,c0);g.addColorStop(.5,c1);g.addColorStop(1,c0);
   x.fillStyle=g;x.fillRect(cx-tw*.4,lv,tw*.8,t1-lv);x.fillStyle='rgba(255,240,200,.7)';x.fillRect(cx-tw*.4,lv,tw*.8,1.2);x.fillStyle='rgba(255,255,255,.35)';x.fillRect(cx-tw*.25,t0+2,1.5,t1-t0-4);
   const lr=Math.max(2,Math.min(3.2,w*.13));if(d.lamp)lamp(x,cx,ly,lr,d.lamp()>0&&(blink||ts%700<500),'rgb(90,190,255)');else lamp(x,cx,ly,lr,red&&blink,'rgb(255,60,40)')}}
+// föld alatti rengés: a műszerfal (műszerek + kezelőpult) csak picit remeg – legfeljebb ~1 px, néhány tized fok; a mutatók is rezegnek
+const TR={k:0,els:null,et:0,
+ hook(){if(W.SZ&&!SZ._tr&&typeof SZ.hit==='function'){SZ._tr=1;const h=SZ.hit;SZ.hit=function(e){const r=h.apply(this,arguments);try{if(e&&S.depth>=50&&e.I>=2.4)TR.k=Math.max(TR.k,Math.min(1,(e.I-2.4)/3+.35))}catch(_){}return r}}},
+ step(dt,ts){TR.hook();let t=0;try{if(S.depth>2&&W.VOL&&VOL.sh>.05)t=Math.min(1,VOL.sh)}catch(e){}TR.k=Math.max(t,TR.k-dt/1.8);
+  if(typeof document==='undefined'||!document.querySelectorAll)return;
+  if(!TR.els||ts-TR.et>1000){TR.et=ts;TR.els=[...document.querySelectorAll('.dock.hudB .hbSide,.gauges.hudR')]}
+  let red=false;try{red=W.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+  const k=red?0:TR.k;for(const el of TR.els){if(k<.01){if(el._tr){el._tr=0;el.style.translate='';el.style.rotate=''}continue}
+   el._tr=1;const ph=ts/1000*TAU,dx=(Math.sin(ph*13.1)+.5*Math.sin(ph*29.7))*.8*k,dy=(Math.sin(ph*17.3+1)+.5*Math.sin(ph*23.9))*.6*k;
+   el.style.translate=dx.toFixed(2)+'px '+dy.toFixed(2)+'px';el.style.rotate=(Math.sin(ph*11.7)*.3*k).toFixed(3)+'deg'}}};
+GAU.TR=TR;
+if(W.on)on('frame',dt=>{try{TR.step(dt,performance.now())}catch(e){}});
 let last=0,lastFit=0;
 // a jobb oldali műszeroszlop: ami nem fér ki a játékkép aljáig (a vezérlőpult fölé), azt elrejti – kis kijelzőn nem lóg a pult alá
 function fitR(){const g=document.querySelector('.gauges.hudR');if(!g)return;const pw=g.parentElement&&g.parentElement.getBoundingClientRect();if(!pw)return;
