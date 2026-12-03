@@ -65,6 +65,9 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.68
+- Akadálymentesség: a fordulatszám-csúszka felolvasható nevet kapott („Fordulat”), így a képernyőolvasó is megmondja, mit állít.
+
 ## v5.67
 - Filmes bevezető: letterbox, filmszemcse, vignetta, valódi kameramunka vágásokkal – becsapódó ráközelítés a Föld metszetéről a fúrás helyére, nagytotál a bázisról, a legénység követése, alsó gépállás az ajtónál, gyújtás-közeli villanással a kipufogónál, drámai felállás alsó nézetből, becsapódó ráközelítés a fúrófejre – és címkártyák; a kabinban egy kőtömb csapódik a szélvédőnek (megreped, piros riasztófény), majd a fúrófej egy izzó kristályüregbe tör át.
 - Kisfilmek váratlan eseményeknél (5–8 s, letterbox, koppintásra kihagyható, közben a szimuláció szünetel, a Beállításokban kikapcsolható): ismeretlen barlangok (kristály, tó, gomba, ősi rom, idegen lelet – a fal megreped, a fej áttör, a lámpafény feltárja az üreget), mélységi anomáliák, a Pokol kapuja, kőzetkitörés (lassítva), gázgyulladás (tűzgolyó) és vízbetörés (vízsugarak, emelkedő víz). Ugyanaz a fajta legfeljebb 90 s-onként.
