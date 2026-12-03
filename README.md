@@ -65,6 +65,9 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.68
+- Accessibility: the RPM slider now has an accessible name (“RPM”), so screen readers announce what it controls.
+
 ## v5.67
 - Cinematic intro: letterbox, film grain and vignette, real camera work with cuts – a crash-zoom from the Earth's cross-section to the drill site, an establishing shot of the base, a tracking shot of the crew, a low angle at the hatch, an ignition close-up on the exhaust with a flash, a dramatic low-angle erecting shot and a crash zoom into the bite – plus title cards; in the cab a boulder slams into the windscreen (it cracks, red alarm light) and the bit breaks into a glowing crystal cavity.
 - Cutscenes for unexpected events (5–8 s, letterboxed, tap to skip, the simulation is paused meanwhile, toggle in Settings): unknown caves (crystal, lake, fungi, ancient ruin, alien artefact – the wall cracks, the bit breaks through, the lamp beam reveals the cavity), deep anomalies, the Gate of Hell, rockburst (slow motion), gas ignition (fireball) and water inrush (jets, rising water). The same kind plays at most every 90 s.
