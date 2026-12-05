@@ -67,6 +67,73 @@ const BG={sphere,
   x.fillStyle='rgba(0,0,0,.25)';for(let i=0;i<6;i++)x.fillRect(-9.1+i*.4,-1.5,.05,.09);
   // kormos, poros alsó rész – a mélységgel egyre piszkosabb
   if(q>=1){const g=x.createLinearGradient(0,.3,0,1.5);g.addColorStop(0,'rgba(60,42,26,0)');g.addColorStop(1,`rgba(60,42,26,${.18+.32*dirt})`);x.fillStyle=g;x.fillRect(-12.2,.3,6.6,1.2)}},
+ // a páncéltest rárajzolt részletei a hajótest-illusztrációra: lépcsős páncéllemezek (a szinttel vastagodó, szegecseltebb, bordázottabb), élvilágítás, hegesztések, nyílás, létra, tömlő, kopás/rozsda/piszok/sérülés.
+ // Fény balról-fentről. q0: csak sima kitöltés + szegecsek; q1: színátmenet + élek; q2: kopás, rozsda, sérülés, felirat. Minden determinisztikus (hash), nem villog.
+ hullFx(x,o){const q=W.Gov?Gov.q:2,hl=clamp(o.hl|0,0,5),c1=mx(o.c1,"#b8c0c8",.4),c2=mx(o.c2,"#5a626c",.4),ts=o.ts||0,dirt=clamp(S.depth/2500,0,1),dm=clamp((100-S.hp)/100,0,1),wear=clamp(dm*.8+dirt*.5,0,1),H=i=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)};
+  const GC=BG._gc||(BG._gc=new WeakMap());let C=GC.get(x);if(!C){C={};GC.set(x,C)}
+  const kk='|'+hl+c1+c2+(+dirt.toFixed(2)),lg=(k,y0,y1,stops)=>{const kn=k+kk;let g=C[kn];if(!g){g=x.createLinearGradient(0,y0,0,y1);stops.forEach(s=>g.addColorStop(s[0],s[1]));C[kn]=g}return g};
+  const mid=mx(c1,c2,.45),dk=mx(c2,'#0a0b0d',.55),lt=mx(c1,'#ffffff',.55);
+  // a lemezek: [x,y,w,h]; a felső lemez a szinttel vastagodik
+  const P=[[-12.1,-1.66,2.52,.26+hl*.012],[-9.2,-1.5,3.22,.1+hl*.01],[-9.2,-.07,3.25,.6],[-13.05,-1.4,.66,1.76]];
+  const path=()=>{x.beginPath();for(const p of P)x.rect(p[0],p[1],p[2],p[3])};
+  x.save();x.lineJoin='round';
+  path();x.fillStyle=q>=1?lg('pl',-1.7,.6,[[0,mx(c1,'#ffffff',.18)],[.3,c1],[.75,mid],[1,mx(c2,'#000000',.1)]]):mid;x.fill();
+  if(q>=1){
+   if(hl>=1){x.beginPath();for(let i=2;i<4;i++){const p=P[i],d=.06;x.rect(p[0]+d,p[1]+d,p[2]-2*d,p[3]-2*d)}x.fillStyle='rgba(255,255,255,'+(.05+hl*.012)+')';x.fill()}
+   // fázis: világos felső-bal él, sötét alsó-jobb él
+   x.lineCap='butt';x.lineWidth=.028;x.strokeStyle=lt;x.globalAlpha=.8;x.beginPath();for(const p of P){x.moveTo(p[0]+.01,p[1]+p[3]-.02);x.lineTo(p[0]+.01,p[1]+.01);x.lineTo(p[0]+p[2]-.02,p[1]+.01)}x.stroke();
+   x.strokeStyle=dk;x.globalAlpha=.9;x.beginPath();for(const p of P){x.moveTo(p[0]+p[2]-.01,p[1]+.02);x.lineTo(p[0]+p[2]-.01,p[1]+p[3]-.01);x.lineTo(p[0]+.02,p[1]+p[3]-.01)}x.stroke();x.globalAlpha=1}
+  path();x.strokeStyle='rgba(8,10,14,.8)';x.lineWidth=.03;x.stroke();
+  // merevítő bordák (a szinttel több): függőleges, kiemelkedő pántok a nagy lemezen
+  const ribs=[-7.75,-6.62,-6.15,-9.1].slice(0,Math.max(0,hl-1));
+  if(ribs.length){x.fillStyle=dk;for(const rx of ribs)x.fillRect(rx,-.07,.075,.6);if(q>=1){x.fillStyle=lt;x.globalAlpha=.7;for(const rx of ribs)x.fillRect(rx,-.07,.02,.6);x.globalAlpha=1}}
+  // felső lemez: keresztpántok
+  if(hl>=2){const n=hl+1,w=2.52/n;x.fillStyle=dk;for(let i=1;i<n;i++)x.fillRect(-12.1+i*w-.03,-1.66,.06,.26+hl*.012);if(q>=1){x.fillStyle=lt;x.globalAlpha=.6;for(let i=1;i<n;i++)x.fillRect(-12.1+i*w-.03,-1.66,.015,.26);x.globalAlpha=1}}
+  // sarokmerevítők (3. szinttől)
+  if(hl>=3){x.fillStyle=dk;const g=(a,b,sx,sy)=>{x.beginPath();x.moveTo(a,b);x.lineTo(a+sx*.17,b);x.lineTo(a,b+sy*.17);x.fill()};g(-9.2,-.07,1,1);g(-5.95,-.07,-1,1);g(-9.2,.53,1,-1);g(-5.95,.53,-1,-1)}
+  // ellenőrző nyílás zsanérral, fogantyúval, csavarokkal
+  {const hx=-8.92,hy=.0,hw=.98,hh=.46;x.fillStyle='rgba(6,8,10,.55)';x.fillRect(hx-.04,hy-.04,hw+.08,hh+.08);x.fillStyle=q>=1?lg('hd',hy,hy+hh,[[0,mx(c1,'#ffffff',.1)],[1,mx(c2,'#000000',.05)]]):mid;x.fillRect(hx,hy,hw,hh);
+   x.strokeStyle='rgba(8,10,14,.85)';x.lineWidth=.03;x.strokeRect(hx,hy,hw,hh);if(q>=1){x.strokeStyle=lt;x.lineWidth=.02;x.beginPath();x.moveTo(hx+.02,hy+hh-.02);x.lineTo(hx+.02,hy+.02);x.lineTo(hx+hw-.02,hy+.02);x.stroke()}
+   x.fillStyle='#2a2d33';for(let i=0;i<3;i++)x.fillRect(hx-.05,hy+.05+i*.15,.07,.09);
+   x.fillStyle='#14161a';x.fillRect(hx+hw-.28,hy+hh*.5-.03,.2,.06);x.fillStyle='#d4d9de';x.fillRect(hx+hw-.27,hy+hh*.5-.025,.18,.025);
+   x.fillStyle='#c9ced4';x.beginPath();for(const[bx,by]of[[hx+.1,hy+.08],[hx+hw-.1,hy+.08],[hx+.1,hy+hh-.08],[hx+hw-.1,hy+hh-.08]]){x.moveTo(bx+.03,by);x.arc(bx,by,.03,0,7)}x.fill()}
+  // gyári tábla + vésett felirat; hidraulika-tömlő
+  {x.fillStyle='#17191d';x.fillRect(-7.5,.04,.72,.2);x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=.012;x.strokeRect(-7.5,.04,.72,.2);
+   if(q>=2){x.fillStyle='rgba(255,255,255,.7)';x.font='bold .075px Georgia';x.fillText('MEDVE MK'+(hl+1),-7.46,.12);x.font='.06px Georgia';x.fillStyle='rgba(255,255,255,.45)';x.fillText('SN 07-'+(1200+hl*37),-7.46,.2)}else{x.fillStyle='rgba(255,255,255,.4)';x.fillRect(-7.46,.09,.45,.02);x.fillRect(-7.46,.15,.3,.02)}
+   x.lineCap='round';x.beginPath();x.moveTo(-7.9,.42);x.bezierCurveTo(-7.5,.5,-7.0,.34,-6.1,.44);x.strokeStyle='#0d0e10';x.lineWidth=.08;x.stroke();x.strokeStyle='#3a3f46';x.lineWidth=.05;x.stroke();
+   if(q>=1){x.strokeStyle='rgba(255,255,255,.28)';x.lineWidth=.014;x.translate(0,-.014);x.stroke();x.translate(0,.014);x.strokeStyle='#e0a030';x.lineWidth=.07;x.setLineDash([.03,.5]);x.stroke();x.setLineDash([])}
+   x.lineCap='butt'}
+  // hazard-sáv a nagy lemez alsó szélén
+  if(q>=1){x.save();x.beginPath();x.rect(-9.2,.5,3.25,.03);x.clip();x.fillStyle='#e8b020';x.fillRect(-9.2,.5,3.25,.03);x.fillStyle='#1a1a1c';for(let px=-9.3;px<-5.9;px+=.2){x.beginPath();x.moveTo(px,.53);x.lineTo(px+.07,.53);x.lineTo(px+.1,.5);x.lineTo(px+.03,.5);x.fill()}x.restore()}
+  // létra a bal oldali lemezen: két sín + fokok
+  {const lx0=-12.92,lx1=-12.52;x.strokeStyle='#14161a';x.lineWidth=.075;x.beginPath();x.moveTo(lx0,-1.25);x.lineTo(lx0,.25);x.moveTo(lx1,-1.25);x.lineTo(lx1,.25);x.stroke();x.strokeStyle='#b9bec5';x.lineWidth=.04;x.beginPath();x.moveTo(lx0,-1.25);x.lineTo(lx0,.25);x.moveTo(lx1,-1.25);x.lineTo(lx1,.25);for(let y=-1.1;y<.25;y+=.2){x.moveTo(lx0,y);x.lineTo(lx1,y)}x.stroke();
+   if(q>=1){x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=.02;x.beginPath();for(let y=-1.1;y<.25;y+=.2){x.moveTo(lx0,y+.035);x.lineTo(lx1,y+.035)}x.stroke()}}
+  // szegecsek: süllyesztett (sötét gyűrű + fényes pont), sűrűbb a magasabb szinten
+  {const sp=.44-hl*.04,pts=[];for(const p of P){if(p[2]<.5)continue;const ins=.07;for(let a=p[0]+ins;a<p[0]+p[2]-ins+.001;a+=sp){pts.push(a,p[1]+ins);if(p[3]>.2)pts.push(a,p[1]+p[3]-ins)}}
+   x.fillStyle='rgba(8,10,14,.75)';x.beginPath();for(let i=0;i<pts.length;i+=2){x.moveTo(pts[i]+.034,pts[i+1]);x.arc(pts[i],pts[i+1],.034,0,7)}x.fill();
+   x.fillStyle=lt;x.beginPath();for(let i=0;i<pts.length;i+=2){x.moveTo(pts[i]+.016,pts[i+1]-.006);x.arc(pts[i]-.004,pts[i+1]-.006,.02,0,7)}x.fill();
+   // rozsdacsíkok a szegecsek alatt (a mélységgel és kopással erősödik)
+   if(q>=2){const ra=.1+.4*wear;x.fillStyle='rgb(122,62,28)';for(let i=0;i<pts.length;i+=2){const hh=H(i*.37+hl);if(hh>.3+.4*wear)continue;const len=.12+hh*.35;x.globalAlpha=ra*(.6+hh);x.fillRect(pts[i]-.012,pts[i+1]+.03,.024,len);x.globalAlpha=ra*.4*(.6+hh);x.fillRect(pts[i]-.01,pts[i+1]+.03+len,.02,len*.5)}x.globalAlpha=1}}
+  // hegesztési varratok: kis kerek hullámok
+  if(q>=1){x.strokeStyle='rgba(20,18,16,.38)';x.lineWidth=.03;x.setLineDash([.045,.03]);x.beginPath();x.moveTo(-12.1,-1.395);x.lineTo(-9.58,-1.395);x.moveTo(-9.2,-.08);x.lineTo(-5.95,-.08);x.stroke();x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=.012;x.beginPath();x.moveTo(-12.1,-1.41);x.lineTo(-9.58,-1.41);x.stroke();x.setLineDash([])}
+  // exotikus anyag: a magas szinteken (4: titán-kerámia, 5: ametiszt-ötvözet) áttetsző átlós csillanás + erezet
+  if(hl>=4&&q>=1){const ex=hl===5?'190,140,255':'160,215,255';x.save();path();x.clip();const gx=-13+((ts/5200)%1.6)*6.2;
+   const g=x.createLinearGradient(gx-1,-1.7,gx+1,.6);g.addColorStop(0,'rgba('+ex+',0)');g.addColorStop(.5,'rgba('+ex+',.3)');g.addColorStop(1,'rgba('+ex+',0)');x.fillStyle=g;x.fillRect(-13.1,-1.7,7.2,2.4);x.restore();
+   x.strokeStyle='rgba('+ex+',.55)';x.lineWidth=.018;x.beginPath();for(const p of P){if(p[2]<.5)continue;x.rect(p[0]+.12,p[1]+.12,p[2]-.24,p[3]-.24)}x.stroke()}
+  // fényes gerinc-csík a hengeres test tetején
+  x.fillStyle='rgba(255,255,255,.17)';x.fillRect(-13.0,-1.575,7.3,.035);x.fillStyle='rgba(255,255,255,.08)';x.fillRect(-13.0,-1.54,7.3,.05);
+  // kopás: lepattogzott élek (alapozó és fém)
+  if(q>=2){const n=3+Math.round(wear*14);for(let i=0;i<n;i++){const p=P[(i*3+1)%P.length],t=H(i*5.3+1),side=i&3,cx=side<2?p[0]+t*p[2]:(side===2?p[0]:p[0]+p[2]-.04),cy=side<2?(side?p[1]+p[3]-.03:p[1]):p[1]+t*p[3];x.fillStyle='#6a3a2a';x.fillRect(cx,cy,.05+H(i)*.04,.03);x.fillStyle='#c4c9cf';x.fillRect(cx+.01,cy+.005,.025+H(i+2)*.02,.015)}}
+  // kormos a kipufogónál és poros-sáros alsó rész
+  if(q>=1){x.fillStyle='rgba(10,8,6,.07)';for(let i=0;i<3;i++){x.beginPath();x.ellipse(-11.2,-1.55,.9-i*.22,.2-i*.04,0,0,7);x.fill()}
+   x.fillStyle=lg('dt',.3,1.75,[[0,'rgba(60,42,26,0)'],[1,'rgba(60,42,26,'+(.14+.36*dirt).toFixed(2)+')']]);x.fillRect(-13.1,.3,7.5,1.42)}
+  if(q>=2&&dirt>.15){x.fillStyle='rgba(70,50,30,'+(.25+.3*dirt).toFixed(2)+')';x.beginPath();for(let i=0;i<30;i++){const px=-13+H(i*1.9)*7.3,py=.95+H(i*3.1+4)*.7,r=.015+H(i+9)*.03;x.moveTo(px+r,py);x.arc(px,py,r,0,7)}x.fill()}
+  // sérülés: horpadások, karcok, perzselés (S.hp alapján, determinisztikus)
+  if(dm>.1&&q>=1){const n=Math.min(7,Math.ceil(dm*8));for(let i=0;i<n;i++){const p=P[i%2?2:(i%3?0:3)],cx=p[0]+.2+H(i*2.7)*Math.max(.05,p[2]-.4),cy=p[1]+.1+H(i*4.1+2)*Math.max(.02,p[3]-.2),r=.07+H(i)*.08;
+    x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.ellipse(cx,cy,r,r*.7,.4,0,7);x.fill();x.strokeStyle='rgba(255,255,255,.32)';x.lineWidth=.02;x.beginPath();x.ellipse(cx,cy,r,r*.7,.4,.3,2.3);x.stroke();x.strokeStyle='rgba(0,0,0,.35)';x.beginPath();x.ellipse(cx,cy,r,r*.7,.4,3.4,5.4);x.stroke();
+    x.strokeStyle='rgba(235,240,245,.4)';x.lineWidth=.012;x.beginPath();x.moveTo(cx-r*1.3,cy+r*.3);x.lineTo(cx+r*1.1,cy-r*.45);x.stroke()}
+   if(dm>.5){x.fillStyle='rgba(8,6,4,.1)';const p=P[2];for(let i=0;i<3;i++){x.beginPath();x.ellipse(p[0]+p[2]-.5,p[1]+.2,.5-i*.13,.22-i*.05,.3,0,7);x.fill()}}}
+  x.restore()},
  // a gép hátulja: szerszámkészlet (csörlő, hidraulikus kalapács-kar, fúrószár-állvány, tartalék vágótárcsák, gázpalackok, szerszámláda, ásó/csákány, poroltó)
  rear(x,o){const ts=o.ts||0,act=o.act,q=W.Gov?Gov.q:2,sw=Math.sin(ts/900)*.04+(act?Math.sin(ts/130)*.03:0),m=(a,b,c,d)=>{x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()},rc=(a,b,w,h,f,r)=>{x.fillStyle=f;x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r||.04);else x.rect(a,b,w,h);x.fill()};
   const rt=o.rt||0;x.save();x.lineCap='round';x.beginPath();x.rect(-20,-8,7.8+(rt>0?0:8),16);x.clip();x.translate(rt*1.25,0);
