@@ -65,6 +65,9 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.70
+- **Keyboard control on desktop:** W / ↑ = up, S / ↓ = drill down, A / ← and D / → = drill sideways, drive on the surface. A short press latches (keeps going, press again to stop); holding moves only while held. Space / X = stop, H = home. The joystick graphic follows.
+
 ## v5.69
 - Large screens (laptop, desktop): the world, the machine and the canvas HUD scale with the window (~1.5× at 1920×1080, 2× at 4K); the control panel, gauges and buttons are larger too, and drawing uses the full resolution.
 - New big HOME button on the play field (icon + label), clear for first-time players; pulses as a warning on low fuel or damaged armor, and reads “HEADING HOME – tap to stop” while returning.

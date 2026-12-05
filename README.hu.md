@@ -65,6 +65,9 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.70
+- **Billentyűzetes irányítás számítógépen:** W / ↑ = fel, S / ↓ = fúrás, A / ← és D / → = oldalra fúrás, a felszínen haladás. Röviden lenyomva reteszel (megy tovább, újra lenyomva megáll), nyomva tartva csak addig megy, amíg nyomod. Szóköz / X = állj, H = haza. Az irányváltókar képe együtt mozog.
+
 ## v5.69
 - Nagy kijelző (laptop, asztali gép): a világ, a gép és a vászonra rajzolt kijelzők az ablakmérettel arányosan nőnek (1920×1080-on ~1,5×, 4K-n 2×), a kezelőpult, a műszerek és a gombok is nagyobbak; a rajz a teljes felbontást kihasználja.
 - Új, nagy HAZA gomb a játéktéren (ikon + felirat), kezdőknek is egyértelmű; kevés üzemanyagnál vagy sérült páncélnál lüktetve figyelmeztet, menet közben „ÚTON HAZA – koppints: megállás”.

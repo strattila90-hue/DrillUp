@@ -145,4 +145,5 @@ W.I18N_LONG=W.I18N_LONG.concat([[/🌙 Éjszaka a napelemek nem termelnek – v�
 "HAZA":"HOME","HAZA!":"HOME!","ÚTON HAZA":"HEADING HOME","vissza a bázisra":"back to base","koppints: megállás":"tap to stop",
 "kevés üzemanyag / sérült páncél":"low fuel / damaged armor","ideje visszafordulni":"time to turn back",
 "⛰ A gerincen a Hamuúr áll, magasba tartott, izzó gyűrűvel. Mióta vár itt? És mire?":"⛰ The Ash Lord stands on the ridge, a glowing ring held high. How long has he waited here? And for what?",
-"ÚJ MÉLYSÉGI REKORD":"NEW DEPTH RECORD"});})(typeof window!=='undefined'?window:globalThis);
+"ÚJ MÉLYSÉGI REKORD":"NEW DEPTH RECORD",
+"⌨ Billentyűzet: W A S D (vagy nyilak) – fúrás és haladás · Szóköz: állj · H: haza":"⌨ Keyboard: W A S D (or arrows) – drill and drive · Space: stop · H: home"});})(typeof window!=='undefined'?window:globalThis);
