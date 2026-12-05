@@ -40,12 +40,13 @@ const P={
  core:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="6"/><circle class="f" cx="12" cy="12" r="2.6"/>',
  close:'<path d="M6 6l12 12M18 6 6 18"/>',
  github:'<path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1-4.5-4.2 6.1-.8z"/>',
- check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>'};
+ check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+ helm:'<path d="M4.5 15.5V12a7.5 7.5 0 0 1 15 0v3.5"/><path d="M3.5 15.5h17v2.5a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18z"/><path class="f" d="M7.5 11.5a4.5 3 0 0 1 9 0v1.5h-9z"/>'};
 const ICN=(n,c)=>'<svg class="icn'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+(P[n]||P.core)+'</svg>';
 ICN.P=P;W.ICN=ICN;
 
 // ---- lebegő vászon-gombok: ikon + automatikus sorba rendezés (balról, 46 px-enként, csak a láthatók)
-const RAIL=[['cinBtn','film'],['pnBtn','eye'],['rgBtn','rig'],['lgBtn','bulb'],['lecBtn','cap']];
+const RAIL=[['cinBtn','film'],['ckBtn','helm'],['pnBtn','eye'],['rgBtn','rig'],['lgBtn','bulb'],['lecBtn','cap']];
 let lastT=0;
 function rail(){if(typeof document==='undefined'||!document.getElementById||!W.getComputedStyle)return;let i=0;
  for(const[id,ic]of RAIL){const b=document.getElementById(id);if(!b)continue;
