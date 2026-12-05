@@ -34,7 +34,7 @@ const LV={on:false,kind:'',sx:0,lim:0,acc:0,next:10,banT:0,pts:[],bub:[],snd:0,l
   // lelet: haladás közben átlagosan fél percenként (idő-, nem távolság-alapú, így a gyorsabb gép sem „pénzgyár”)
   if(mv>0&&mv<20&&S.st!=='idle'){LV.acc+=dt;if(LV.acc>=LV.next){LV.acc=0;LV.next=18+R()*22;LV.find()}}
   // hő: 1200 °C alatti páncélt rongál (a Pokolban a caves.js külön is)
-  try{const hl=H[S.u.h][1];if(hl<1200&&S.sbx!==1){const k=cl((1200-hl)/800,.15,1);S.hp=Math.max(1,S.hp-dt*1.6*k);LV.hw-=dt;if(LV.hw<=0){LV.hw=10;if(typeof toast==='function'){const tr=(W.I18N&&I18N.tr)||(q=>q);toast(tr('🔥 A láva olvasztja a páncélt!')+' ('+Math.round(S.hp)+'%) – '+tr('1200 °C-os páncél kell.'))}}}}catch(e){}
+  try{const hl=Math.max(H[S.u.h][1],W.TRK?TRK.heat():0);if(hl<1200&&S.sbx!==1){const k=cl((1200-hl)/800,.15,1);S.hp=Math.max(1,S.hp-dt*1.6*k);LV.hw-=dt;if(LV.hw<=0){LV.hw=10;if(typeof toast==='function'){const tr=(W.I18N&&I18N.tr)||(q=>q);toast(tr('🔥 A láva olvasztja a páncélt!')+' ('+Math.round(S.hp)+'%) – '+tr('1200 °C-os páncél kell.'))}}}}catch(e){}
   if(S.st!=='idle')LV.sound(dt)},
  find(){const pool=LV.kind==='pipe'&&S.depth>3000?FINDS:FINDS.slice(0,7),f=pool[Math.floor(R()*pool.length)],rw=Math.round(15000*f[2]*(1+S.depth/1500)/1000)*1000;
   const tr=(W.I18N&&I18N.tr)||(q=>q);try{S.cash+=rw;if(typeof ding==='function')ding();if(typeof msg==='function')msg('🌋 '+tr('Lávalelet')+': '+tr(f[0])+' – '+tr(f[1])+'. +'+ft(rw),1);if(typeof toast==='function')toast('🌋 '+tr(f[0])+'! +'+ft(rw))}catch(e){}

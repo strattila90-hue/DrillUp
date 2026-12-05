@@ -57,6 +57,7 @@ const HG={
   x.strokeStyle='rgba(150,140,170,.35)';x.lineWidth=.06;x.beginPath();x.moveTo(-2.6,-2.2);x.lineTo(-2.1,-3.6);x.lineTo(-.6,-3.9);x.moveTo(-1.4,-3.8);x.lineTo(-.9,-1.6);x.lineTo(-1.6,.2);x.moveTo(1.4,-3.8);x.lineTo(1.1,-2);x.stroke();
   x.strokeStyle=`rgba(255,110,30,${.35+.3*pulse})`;x.lineWidth=.07;x.beginPath();x.moveTo(.2,-3.85);x.lineTo(.5,-2.6);x.lineTo(.1,-1.5);x.lineTo(.6,-.2);x.stroke();
   x.translate(0,-3.85);
+  if(W.AF&&AF.away()){x.restore();return}x.globalAlpha=W.AF?AF.fade():1;
   // köpeny (lobog a szélben)
   const wv=Math.sin(t*1.3),wv2=Math.sin(t*2.1+1);x.fillStyle='#0b090b';x.beginPath();x.moveTo(-.75,-5.6);x.bezierCurveTo(-1.9,-4.4,-2.6+wv*.3,-2.2,-3.3+wv*.5,-.2);
   for(let i=0;i<6;i++){const u=i/5;x.lineTo(-3.3+wv*.5+u*3.4+(i%2?.25:-.1),(i%2?-.55:0)+Math.sin(t*3+i)*.12)}x.lineTo(.2,-.1);x.lineTo(.6,-5.4);x.closePath();x.fill();
@@ -98,17 +99,18 @@ const HG={
  next(){const n=HG.ASH.length;let i=0;try{i=(+localStorage.getItem('drillup.ash')||0)%n;localStorage.setItem('drillup.ash',String(i+1))}catch(e){i=(HG._i=(HG._i||0)+1)%n}
   return HG.ASH[(i*37+11)%n]},/* 37 és 70 relatív prímek → az összes mondat sorra kerül, de nem a felírás sorrendjében */
  tick(dt){if(typeof S==='undefined')return;if((W.INTRO&&INTRO.on)||(W.CUT&&CUT.on)||(typeof document!=='undefined'&&document.getElementById&&document.getElementById('mm')))return;const d=Math.abs(S.x-LX),on=S.depth<2;
+  if(W.AF){const b=HG.say;if(b){b.a+=dt;if(b.a>b.life)HG.say=null}return}/* v5.72: a megszólalást a próbatétel (ashfight.js) indítja */
   if(on&&d<95&&!HG.near){HG.near=true;const t=HG.next();HG.say={t,a:0,life:Math.max(7,3+t.length*.075)};try{const tr=(W.I18N&&I18N.tr)||(s=>s);if(typeof msg==='function')msg('🗣 '+tr('Hamuúr')+': „'+tr(t)+'”')}catch(e){}}
   else if(HG.near&&(!on||d>170))HG.near=false;
   const b=HG.say;if(b){b.a+=dt;if(b.a>b.life)HG.say=null}},
- anc(V){if(!HG.say||!W.HILL||!V.SX){HG.ap=null;return}const K=V.K,px=V.SX(LX),gy=V.Ys-(HILL.E(LX)-(HILL.e0||0))*K;try{HG.ap=V.x.getTransform().transformPoint({x:px,y:gy-11.6*K})}catch(e){HG.ap=null}},
+ anc(V){if(!HG.say||!W.HILL||!V.SX){HG.ap=null;return}const K=V.K,X0=HG.sx!=null?HG.sx:LX,px=V.SX(X0),gy=V.Ys-(HILL.E(X0)-(HILL.e0||0))*K;try{HG.ap=V.x.getTransform().transformPoint({x:px,y:gy-(HG.sh!=null?HG.sh:11.6)*K})}catch(e){HG.ap=null}},
  bubble(V){const b=HG.say;if(!b||typeof S==='undefined'||S.depth>=2)return;let ax=V.w*.7,ay=V.h*.25;try{if(HG.ap){const q=V.x.getTransform().inverse().transformPoint(HG.ap);ax=q.x;ay=q.y}}catch(e){}
   const x=V.x,w=V.w,tr=(W.I18N&&I18N.tr)||(s=>s),txt=tr(b.t),f=Math.min(1,b.a/.4,(b.life-b.a)/.6);if(f<=0)return;
   x.save();x.globalAlpha=f;x.font='italic 14px Georgia';const mw=Math.min(340,w*.7),words=txt.split(' '),ln=[];let cur='';for(const wd of words){const tt=cur?cur+' '+wd:wd;if(x.measureText(tt).width>mw-24&&cur){ln.push(cur);cur=wd}else cur=tt}if(cur)ln.push(cur);
-  const lh=18;ax=Math.max(190,Math.min(V.w-210,ax));ay=Math.max(ln.length*lh+60,Math.min((V.hv||V.h)*.55,ay));const bw=Math.min(mw,Math.max(...ln.map(l=>x.measureText(l).width))+26),bh=ln.length*lh+34;let bx=ax-bw/2,by=ay-bh-14-(1-f)*8;bx=Math.max(170,Math.min(w-bw-190,bx));if(by<112)by=112;
+  const lh=18;ax=Math.max(190,Math.min(V.w-210,ax));ay=Math.max(ln.length*lh+60,Math.min((V.hv||V.h)*.55,ay));const bw=Math.min(mw,Math.max(...ln.map(l=>x.measureText(l).width))+26),bh=ln.length*lh+34;let bx=ax-bw/2,by=ay-bh-14-(1-f)*8;bx=Math.max(170,Math.min(w-bw-190,bx));if(by<112)by=112;let side=0;if(HG.sx!=null&&ay-bh-16<112){side=1;by=Math.max(112,Math.min((V.hv||V.h)-bh-16,ay-bh*.15));bx=ax+70;if(bx+bw>w-150){bx=ax-70-bw;side=-1}}/* a térdelő Hamuúr feje mellett */
   const g=x.createLinearGradient(0,by,0,by+bh);g.addColorStop(0,'rgba(34,14,10,.92)');g.addColorStop(1,'rgba(14,6,6,.94)');x.fillStyle=g;x.strokeStyle='rgba(255,140,50,.75)';x.lineWidth=1.5;
   x.beginPath();x.roundRect?x.roundRect(bx,by,bw,bh,10):x.rect(bx,by,bw,bh);x.fill();x.stroke();
-  const tx=Math.max(bx+14,Math.min(bx+bw-14,ax));x.beginPath();x.moveTo(tx-8,by+bh-.5);x.lineTo(tx,by+bh+12);x.lineTo(tx+8,by+bh-.5);x.closePath();x.fill();x.beginPath();x.moveTo(tx-8,by+bh);x.lineTo(tx,by+bh+12);x.lineTo(tx+8,by+bh);x.stroke();
+  if(side){const ex=side>0?bx:bx+bw,ty=Math.max(by+14,Math.min(by+bh-14,ay));x.beginPath();x.moveTo(ex,ty-8);x.lineTo(ex-side*16,ty);x.lineTo(ex,ty+8);x.closePath();x.fill();x.beginPath();x.moveTo(ex,ty-8);x.lineTo(ex-side*16,ty);x.lineTo(ex,ty+8);x.stroke()}else{const tx=Math.max(bx+14,Math.min(bx+bw-14,ax));x.beginPath();x.moveTo(tx-8,by+bh-.5);x.lineTo(tx,by+bh+12);x.lineTo(tx+8,by+bh-.5);x.closePath();x.fill();x.beginPath();x.moveTo(tx-8,by+bh);x.lineTo(tx,by+bh+12);x.lineTo(tx+8,by+bh);x.stroke();}
   x.textAlign='left';x.font='bold 11px Georgia';x.fillStyle='#ff9a4a';x.fillText(tr('HAMUÚR'),bx+13,by+17);x.font='italic 14px Georgia';x.fillStyle='#ffe6c8';
   /* a szöveg már le van fordítva: a vászon-fordító ne nyúljon hozzá újra */
   for(let i=0;i<ln.length;i++)x.fillText(ln[i],bx+13,by+36+i*lh);x.restore()}

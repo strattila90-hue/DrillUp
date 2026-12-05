@@ -65,6 +65,13 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.72
+- **Új főmenü – a fúrógép fülkéje:** türkiz fényű vezetőfülke három élő kijelzővel: talajradar (görgő rétegek, kristályos barlang, ércfészkek, pásztázó sugár), fúrófej-kamera (forgó tüskés fúrófej, szikrák, dőlésszög-legyező, előrehaladás-számláló, kopás), RPM/TEMP műszerek gázbetörés-kockázattal, hidraulika + hátsó kamera a két lánctalppal. Alul kezelőpult billegő botkormánnyal és két izzó körvonalú kezelő (sárga és kék kobakban). Csillogó cím, lüktető INDULÁS gomb, belépő animációk. Laptopon a fülke balra, a menü jobbra kerül.
+- **Fülke-nézet (🧑‍🚀 gomb vagy C billentyű):** a két kezelő bent ül a fülkében, az űrsikló pilótafülkéjének mintájára – hat elülső ablak (kint a valós helyzet: égbolt, kőzetfal, szikrák, láva), mennyezeti kapcsolópanel, figyelmeztető lámpasor MASTER ALARM-mal, három zöld CRT-kijelző élő adatokkal, műhorizont, középkonzol botkormánnyal. A kezelőpult közben is működik.
+- **A Hamuúr próbatétele:** ha a gép a közelébe ér, a gép elé ugrik, kirántja lángerezetű kardját és lesújt – a csapás hatástalan (a pajzs elnyeli), a visszacsapó erő megsebzi (vörös villanások), féltérdre rogy, elmondja a mondatát, majd hamuvá porlad. Első alkalommal ajándékot ad: a Tűzhegy lángjában kovácsolt lánctalpat.
+- **Lánctalp-fejlesztés (Műhely → Lánctalp fül):** összetétel (acél, mangánacél, gumibetétes kompozit, titán-kerámia, kovácsolt) – tapadás, kopás, sebesség, hőtűrés; kinézet (gyári, sivatagi, olíva, króm, versenypiros, izzó hamu). A kovácsolt lánctalp öt szinten tovább kovácsolható.
+- **Két lánctalp:** a gép futóműve két egységből áll (hátsó és első forgóváz).
+
 ## v5.71
 - **Fúrófejek a Műhelyben:** újrarajzolt, élethű fúrófej-képek (görgős kúpos, PDC, hibrid, impregnált, szuperkemény) – álló helyzet, csatlakozó menet felül, vágószerkezet alul.
 - **Hamuúr:** a hegynél most minden alkalommal más mondatot mond (70 féle, a nagy fantasy-filmek híres jeleneteire utaló, saját szövegek), szövegbuborékban és a naplóban.

@@ -33,9 +33,9 @@ function svg(){const tier=S.u.d,hl=S.u.h,ex=hl+2,tk=Math.max(0,Math.min(1,S.fuel
  // csuklós szakasz: nyomóhengerek + harmonika
  s+=R(-5.6,-1.5,.9,3,1)+`<path d="${L(-5.15,-1.5,-5.15,1.5)}${L(-4.9,-1.5,-4.9,1.5)}"/>`;for(const yy of[-1.15,-.45,.45,1.15])s+=R(-6.3,yy-.13,.8,.26,1);
  // lánctalp: ovális, láncszemek, hajtókerék (fogak), útgörgők, feszítőkerék
- s+=R(-10.85,1.1,9.1,.9,10.8)+`<path class="dash" d="${L(-10.4,1.1,-2.2,1.1)}${L(-10.4,2,-2.2,2)}" stroke-dasharray="2 2.4"/>`;
- for(let i=0;i<4;i++)s+=C(-10.4+1.6+i*1.95,1.72,6.2);
- s+=C(-10.4,1.55,7.6)+C(-10.4,1.55,3)+C(-2.2,1.55,7.7);let tp='';for(let k=0;k<9;k++){const a=k*Math.PI*2/9;tp+=`M${(X(-10.4)+7.6*Math.cos(a)).toFixed(1)} ${(Y(1.55)+7.6*Math.sin(a)).toFixed(1)}l${(3.4*Math.cos(a)).toFixed(1)} ${(3.4*Math.sin(a)).toFixed(1)}`}s+=`<path d="${tp}"/></g>`;
+ for(const[ua,ub]of[[-10.85,-7.1],[-5.75,-1.75]]){s+=R(ua,1.1,ub-ua,.9,10.8)+`<path class="dash" d="${L(ua+.45,1.1,ub-.45,1.1)}${L(ua+.45,2,ub-.45,2)}" stroke-dasharray="2 2.4"/>`;
+  for(let i=0;i<2;i++)s+=C(ua+1.5+i*(ub-ua-3),1.72,6.2);s+=C(ub-.45,1.55,7.7)}
+ s+=C(-10.4,1.55,7.6)+C(-10.4,1.55,3);let tp='';for(let k=0;k<9;k++){const a=k*Math.PI*2/9;tp+=`M${(X(-10.4)+7.6*Math.cos(a)).toFixed(1)} ${(Y(1.55)+7.6*Math.sin(a)).toFixed(1)}l${(3.4*Math.cos(a)).toFixed(1)} ${(3.4*Math.sin(a)).toFixed(1)}`}s+=`<path d="${tp}"/></g>`;
  // hátsó szerszámkészlet: vonóhorog, csörlő, kalapács-kar, szár-állvány, tartalék tárcsák, gázpalackok, láda
  s+=`<g class="ln">${R(-12.62,-.95,.4,1.95,2)}<path d="M${X(-12.78)} ${Y(-.1)}a4 4 0 0 0 0 ${(.3*24).toFixed(1)}"/>${R(-13.18,-.84,.62,.44,2)}<path d="${L(-13.05,-.84,-13.05,-.4)}${L(-12.9,-.84,-12.9,-.4)}${L(-12.75,-.84,-12.75,-.4)}"/>`+
   `<path d="${L(-11.9,-1.5,-12.45,-2.12)}${L(-12.45,-2.12,-13.25,-1.68)}"/>${R(-13.35,-1.72,.2,.34,1)}<path d="${L(-13.3,-1.38,-13.2,-1.1)}"/>`+
@@ -69,10 +69,11 @@ const dl=(a,b,u)=>{const d=b-a,p=a>0?Math.round(d/a*100):null;return `<b>${nf(a)
 const vals=(p,e)=>String(p.st(e)).split(' · ');
 function cmpTable(p,cur,nx){const a=vals(p,cur),b=nx?vals(p,nx):null,lab=p.lab||[];let h='<table class="bpt"><tr><th></th><th>Most</th>'+(b?'<th>Következő</th>':'')+'</tr>';
  a.forEach((v,k)=>{h+=`<tr><td>${lab[k]||''}</td><td>${v}</td>${b?`<td class="nx">${b[k]||''}</td>`:''}</tr>`});return h+'</table>'}
-const cat=f=>/BIT\./.test(String(f))?'f':'k';
+const cat=f=>/BIT\./.test(String(f))?'f':/WEAR\./.test(String(f))&&W.TRK?'l':'k';
 BP.html=function(){const b=base(),p=BP.parts.find(q=>q.k===BP.sel)||BP.parts[0],t=p.t(),i=S.u[p.k]||0,mx=t.length-1,nx=t[i+1],price=nx?nx.at(-1):0,tot=Math.round(BP.parts.reduce((a,q)=>a+(S.u[q.k]||0)/(q.t().length-1),0)/BP.parts.length*100),cd=p.cond?p.cond():null,n=BP.parts.indexOf(p)+1;
- const tabs=`<div class="wsT" role="tablist">${[['g','Gépészet'],['k','Karbantartás'],['f','Fúrófejek']].map(([k,l])=>`<button role="tab" class="${BP.sub===k?'on':''}" onclick="BP.tab('${k}')">${l}</button>`).join('')}</div>`;
+ const tabs=`<div class="wsT" role="tablist">${[['g','Gépészet'],['k','Karbantartás'],['f','Fúrófejek']].concat(W.TRK?[['l','Lánctalp']]:[]).map(([k,l])=>`<button role="tab" class="${BP.sub===k?'on':''}" onclick="BP.tab('${k}')">${l}</button>`).join('')}</div>`;
  if(BP.sub==='k')return tabs+(b?'':'')+svc()+BP.extras.filter(f=>cat(f)==='k').map(f=>f()).join('');
+ if(BP.sub==='l'&&W.TRK)return tabs+TRK.html();
  if(BP.sub==='f')return tabs+BP.extras.filter(f=>cat(f)==='f').map(f=>f()).join('');
  const chips=BP.parts.map((q,k)=>`<button class="bpc${q.k===p.k?' sel':''}" style="--c:${q.c}" onclick="BP.pick('${q.k}')"><b>${k+1}</b><span>${q.s}</span><small>${(S.u[q.k]||0)+1}/${q.t().length}</small></button>`).join('');
  const btn=nx?`<button class="b bpbuy" ${b&&S.cash>=price?'':'disabled'} onclick="BP.buy()">Fejlesztés – ${ft(price)}</button>${!b?'<div class="mu bad">Fejleszteni csak a bázison lehet.</div>':S.cash<price?'<div class="mu bad">Nincs elég pénzed.</div>':''}`:'<div class="mu ok" style="margin-top:8px"><b>Maximális szint ✔</b></div>';

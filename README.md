@@ -65,6 +65,13 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.72
+- **New main menu – the drill's cab:** a teal-lit cockpit with three live screens: ground radar (scrolling strata, crystal cave, ore pockets, sweeping beam), drill-head camera (spinning spiked bit, sparks, inclination fan, advance counter, wear), RPM/TEMP gauges with gas-inrush risk, hydraulics + rear camera showing both tracks. Below: a console with a moving joystick and two glowing-outline operators (yellow and blue hard hats). Shimmering title, pulsing START button, entrance animations. On laptops the cab sits left and the menu right.
+- **Cockpit view (🧑‍🚀 button or C key):** the two operators sit inside the cab, modelled on the Space Shuttle flight deck – six forward windows (showing the real situation: sky, rock face, sparks, lava), overhead switch panel, caution lights with MASTER ALARM, three green CRTs with live data, attitude indicators, center console with stick. The control panel keeps working.
+- **The Ash Lord's trial:** when the machine comes near, he leaps in front of it, draws his flame-veined sword and strikes – the blow has no effect (the shield absorbs it), the recoil wounds him (red flashes), he sinks to one knee, says his line and crumbles to ash. The first time he gives a gift: tracks forged in the Fire Mountain's flame.
+- **Track upgrades (Workshop → Tracks tab):** composition (steel, manganese steel, rubber-padded composite, titanium-ceramic, forged) – traction, wear, speed, heat tolerance; look (factory, desert, olive, chrome, racing red, glowing ash). The forged tracks can be reforged over five levels.
+- **Two tracks:** the running gear now has two units (rear and front bogie).
+
 ## v5.71
 - **Workshop drill bits:** redrawn, realistic bit images (tricone, PDC, hybrid, impregnated, superhard) – upright, pin on top, cutting structure below.
 - **Ash Lord:** says a different line on every visit (70 original lines alluding to famous fantasy-film scenes), in a speech bubble and in the log.
