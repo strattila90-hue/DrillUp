@@ -65,6 +65,18 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.69
+- Nagy kijelző (laptop, asztali gép): a világ, a gép és a vászonra rajzolt kijelzők az ablakmérettel arányosan nőnek (1920×1080-on ~1,5×, 4K-n 2×), a kezelőpult, a műszerek és a gombok is nagyobbak; a rajz a teljes felbontást kihasználja.
+- Új, nagy HAZA gomb a játéktéren (ikon + felirat), kezdőknek is egyértelmű; kevés üzemanyagnál vagy sérült páncélnál lüktetve figyelmeztet, menet közben „ÚTON HAZA – koppints: megállás”.
+- Vulkáni emelkedő: a lávamező, a repedések, a kövek, a lávafolyás és a fumarolák a terep vonalát követik (eddig vízszintes sávként „lebegtek”); a domboldalon humuszsáv, talajszintek, árnyalt sziklák, szélben ringó fű, napfény és árnyék a lejtő szerint, a vulkán felé hamu, izzó bazalttömbök és gőzölgő hasadékok.
+- A Hamuúr: páncélos sötét alak obszidián-sziklán a Tűzhegy előtti gerincen, magasba emelt, izzó gyűrűvel, lobogó köpennyel, parázzsal.
+- Páncélizzás hőtehetetlenséggel: láva mellett ~1 s alatt felizzik, eltávolodva ~25 s alatt hűl ki (sárgásfehér → narancs → sötétvörös).
+- Filmes mód: a kamera a vezetőfülkére közelít (nem a fúrófejre); javítva, hogy filmes módban a gép a kép tetejére csúszott.
+- Mélység: a mélységgel szűkülő látómező, ritkán felderengő szempárok a sötétben, szonár-ping és „?” jelző a közeli, még fel nem fedezett üregek felé, nagy felirat új mélységi rekordnál.
+- Műszerek: szebb számlap (belső árnyék, domború üveg, ellensúlyos, piros csúcsú mutató), föld alatt foszforeszkáló skálapontok; a mutató rugója a valódi időlépéssel számol, változatlan óra nem rajzolódik újra, nagy kijelzőn élesek.
+- Depó: magasabb, arányosabb jelenet, ipari telep a háttérben (fűrészfogas csarnokok, hűtőtorony, tartályok, csőhíd, kémények füsttel, reflektortornyok éjjeli fénnyel).
+- Részletesebb föld alatti kőzet-textúra (szemcse, rétegzés, árnyalt kavicsok, kristályszilánkok, erek) – egyszer rajzolódik, futás közben ingyenes; a géptest formaárnyékolást kapott.
+
 ## v5.68
 - Akadálymentesség: a fordulatszám-csúszka felolvasható nevet kapott („Fordulat”), így a képernyőolvasó is megmondja, mit állít.
 

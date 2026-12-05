@@ -121,6 +121,6 @@ if(W.on){
 }
 // érintés a vásznon: világítás kapcsolás / szint-kártya
 if(typeof document!=='undefined'){let dn=null;document.addEventListener('pointerdown',e=>{dn=e.target&&e.target.id==='cv'?{x:e.clientX,y:e.clientY,t:Date.now()}:null},true);
- document.addEventListener('pointerup',e=>{if(!dn||!e.target||e.target.id!=='cv')return;const d=dn;dn=null;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>9||Date.now()-d.t>600)return;const r=e.target.getBoundingClientRect();SRF.tap(e.clientX-r.left,e.clientY-r.top)},true);
+ document.addEventListener('pointerup',e=>{if(!dn||!e.target||e.target.id!=='cv')return;const d=dn;dn=null;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>9||Date.now()-d.t>600)return;const r=e.target.getBoundingClientRect();SRF.tap((window.DESK?DESK.pt(e.clientX-r.left):e.clientX-r.left),(window.DESK?DESK.pt(e.clientY-r.top):e.clientY-r.top))},true);
  document.addEventListener('pointerdown',e=>{const c=document.getElementById('srfCard');if(c&&c.style.display==='block'&&!c.contains(e.target)&&!(e.target&&e.target.id==='cv'))SRF.close()},true)}
 })(typeof window!=='undefined'?window:globalThis);

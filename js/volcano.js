@@ -95,26 +95,26 @@ const VOL={SITES,FACTS,VR,PIT,HOT,TLAVA,EDGE,t:0,vp:[],msgT:0,okShown:0,near:nul
    if(!shield&&e>.55&&Math.sin(t*23+s.x)>.86){const bx=kx+wind*.4*200*sc,by=ky-120*sc;x.strokeStyle='rgba(255,250,210,.95)';x.lineWidth=1.6;x.beginPath();x.moveTo(bx,by);for(let i=1;i<7;i++)x.lineTo(bx+(rn(t*9+i)-.5)*26,by+i*13);x.stroke();x.fillStyle='rgba(255,255,230,.08)';x.fillRect(0,0,w,Ys)}
    x.restore()}},
  // ---- előtér: lávamező, lávató, repedések, fumarolák; föld alatt: magmavezeték és kamra
- ground(V){const x=V.x,w=V.w,h=V.h,Ys=V.Ys,t=VOL.t,day=V.day;
+ ground(V){const x=V.x,w=V.w,h=V.h,Ys=V.Ys,t=VOL.t,day=V.day,E0=W.HILL?(HILL.e0||0):0,Yg=m=>W.HILL?Ys-(HILL.E(m)-E0)*K:Ys/* a helyi terepfelszín (emelkedőn nem vízszintes sáv) */;
   for(const s of SITES){const X0=V.SX(s.x),e=VOL.e(s,t);
    if(Ys>-200&&Ys<h+40&&X0+VR*K>0&&X0-VR*K<w){
     // bazalt-talaj sáv (a fű helyett)
-    for(let px=Math.max(0,Math.floor((X0-VR*K)/16)*16);px<Math.min(w,X0+VR*K);px+=16){const m=Math.abs(px+8-X0)/K,a=cl((VR-m)/70,0,1);if(a<=0)continue;x.fillStyle=`rgba(30,22,20,${a})`;x.fillRect(px,Ys-3,16,34);x.fillStyle=`rgba(10,8,8,${a*.5})`;x.fillRect(px,Ys+8,16,10)}
+    for(let px=Math.max(0,Math.floor((X0-VR*K)/16)*16);px<Math.min(w,X0+VR*K);px+=16){const m=Math.abs(px+8-X0)/K,a=cl((VR-m)/70,0,1);if(a<=0)continue;const ya=Yg(s.x+(px-X0)/K),yb=Yg(s.x+(px+16-X0)/K),q4=(o1,o2)=>{x.beginPath();x.moveTo(px-.5,ya+o1);x.lineTo(px+16.5,yb+o1);x.lineTo(px+16.5,yb+o2);x.lineTo(px-.5,ya+o2);x.closePath();x.fill()};x.fillStyle=`rgba(30,22,20,${a})`;q4(-3,31);x.fillStyle=`rgba(10,8,8,${a*.5})`;q4(8,18)}
     // izzó repedések
-    x.save();x.globalCompositeOperation='lighter';for(let i=0;i<46;i++){const m=(rn(i*3.1+s.x)-.5)*2*VR;if(Math.abs(m)<PIT+3)continue;const px=V.SX(s.x+m),a=cl((VR-Math.abs(m))/60,0,1);if(px<-20||px>w+20)continue;const fl=.55+.45*Math.sin(t*2.1+i*1.9);x.strokeStyle=`rgba(255,${70+90*fl|0},20,${a*(.35+.45*fl)})`;x.lineWidth=1.6;x.beginPath();let cx2=px,cy2=Ys-2;x.moveTo(cx2,cy2);for(let j=0;j<4;j++){cx2+=(rn(i*7+j)-.5)*14;cy2+=6+rn(i+j*9)*5;x.lineTo(cx2,cy2)}x.stroke()}x.restore();
+    x.save();x.globalCompositeOperation='lighter';for(let i=0;i<46;i++){const m=(rn(i*3.1+s.x)-.5)*2*VR;if(Math.abs(m)<PIT+3)continue;const px=V.SX(s.x+m),a=cl((VR-Math.abs(m))/60,0,1);if(px<-20||px>w+20)continue;const fl=.55+.45*Math.sin(t*2.1+i*1.9);x.strokeStyle=`rgba(255,${70+90*fl|0},20,${a*(.35+.45*fl)})`;x.lineWidth=1.6;x.beginPath();let cx2=px,cy2=Yg(s.x+m)-2;x.moveTo(cx2,cy2);for(let j=0;j<4;j++){cx2+=(rn(i*7+j)-.5)*14;cy2+=6+rn(i+j*9)*5;x.lineTo(cx2,cy2)}x.stroke()}x.restore();
     // kövek, szikla
-    for(let i=0;i<40;i++){const m=(rn(i*5.7+s.x)-.5)*2*(VR-10);if(Math.abs(m)<PIT+4)continue;const px=V.SX(s.x+m);if(px<-20||px>w+20)continue;const r=(.35+rn(i*2.3)*.9)*K;x.fillStyle=i%3?'#2a2220':'#3a302c';x.beginPath();x.ellipse(px,Ys-2,r,r*.55,0,Math.PI,0);x.fill()}
+    for(let i=0;i<40;i++){const m=(rn(i*5.7+s.x)-.5)*2*(VR-10);if(Math.abs(m)<PIT+4)continue;const px=V.SX(s.x+m);if(px<-20||px>w+20)continue;const r=(.35+rn(i*2.3)*.9)*K;x.fillStyle=i%3?'#2a2220':'#3a302c';x.beginPath();x.ellipse(px,Yg(s.x+m)-2,r,r*.55,0,Math.PI,0);x.fill()}
     // lávafolyás a talajon mindkét irányba (lassan előrenyomul, kitörésnél tovább)
     const Lf=75+35*Math.sin(t*.07+s.x)+60*e;
-    for(const sg of[-1,1]){const pts=[];const n=40;for(let i=0;i<=n;i++){const f=i/n,m=PIT*.8+f*Lf,hh=(1.7*(1-f*f*.9)+.22*Math.sin(m*.8-t*2.2+sg)+.15*Math.sin(m*1.9+t))*K*(f>.93?(1-f)/.07:1);pts.push([V.SX(s.x+sg*m),Ys-3-Math.max(0,hh)])}
+    for(const sg of[-1,1]){const pts=[];const n=40;for(let i=0;i<=n;i++){const f=i/n,m=PIT*.8+f*Lf,hh=(1.7*(1-f*f*.9)+.22*Math.sin(m*.8-t*2.2+sg)+.15*Math.sin(m*1.9+t))*K*(f>.93?(1-f)/.07:1);pts.push([V.SX(s.x+sg*m),Yg(s.x+sg*m)-3-Math.max(0,hh),Yg(s.x+sg*m)-3])}
      const xa=pts[0][0],xb=pts[n][0];if(Math.max(xa,xb)<0||Math.min(xa,xb)>w)continue;
-     x.beginPath();x.moveTo(pts[0][0],Ys-3);pts.forEach(p=>x.lineTo(p[0],p[1]));x.lineTo(pts[n][0],Ys-3);x.closePath();
-     const g=x.createLinearGradient(0,Ys-3-1.9*K,0,Ys-3);g.addColorStop(0,'#2a1208');g.addColorStop(.25,'#b8380c');g.addColorStop(.7,'#ff7a1a');g.addColorStop(1,'#ffb43a');x.fillStyle=g;x.fill();
+     x.beginPath();x.moveTo(pts[0][0],pts[0][2]);pts.forEach(p=>x.lineTo(p[0],p[1]));for(let i=n;i>=0;i--)x.lineTo(pts[i][0],pts[i][2]);x.closePath();
+     const yl=Math.max(pts[0][2],pts[n][2]),yh=Math.min(pts[0][2],pts[n][2]),g=x.createLinearGradient(0,yh-1.9*K,0,yl);g.addColorStop(0,'#2a1208');g.addColorStop(.25,'#b8380c');g.addColorStop(.7,'#ff7a1a');g.addColorStop(1,'#ffb43a');x.fillStyle=g;x.fill();
      // kéreg és áramló fényes sávok
-     x.save();x.clip();x.globalCompositeOperation='lighter';for(let i=0;i<22;i++){const f=((i/22+t*.04*(.4+e))%1),px=V.SX(s.x+sg*(PIT+f*Lf)),wd=(4+rn(i)*14);x.fillStyle=`rgba(255,${150+rn(i+2)*90|0},40,${.2+.16*Math.sin(t*3+i)})`;x.beginPath();x.ellipse(px,Ys-3-(.25+rn(i+7)*1.2)*K,wd*1.4,K*(.12+.16*rn(i)),0,0,7);x.fill()}x.restore();
-     x.fillStyle='rgba(20,8,4,.75)';for(let i=0;i<18;i++){const f=rn(i*4.1+sg)*.95,px=V.SX(s.x+sg*(PIT+f*Lf)+Math.sin(t*.1+i)*.8),py=Ys-3-(.5+rn(i)*1.4)*K*(1-f*.8);x.beginPath();x.ellipse(px,py,(1+rn(i+1)*2.2)*K*.5,(.25+rn(i+3)*.3)*K*.5,0,0,7);x.fill()}
+     x.save();x.clip();x.globalCompositeOperation='lighter';for(let i=0;i<22;i++){const f=((i/22+t*.04*(.4+e))%1),px=V.SX(s.x+sg*(PIT+f*Lf)),wd=(4+rn(i)*14);x.fillStyle=`rgba(255,${150+rn(i+2)*90|0},40,${.2+.16*Math.sin(t*3+i)})`;x.beginPath();x.ellipse(px,Yg(s.x+sg*(PIT+f*Lf))-3-(.25+rn(i+7)*1.2)*K,wd*1.4,K*(.12+.16*rn(i)),0,0,7);x.fill()}x.restore();
+     x.fillStyle='rgba(20,8,4,.75)';for(let i=0;i<18;i++){const f=rn(i*4.1+sg)*.95,px=V.SX(s.x+sg*(PIT+f*Lf)+Math.sin(t*.1+i)*.8),py=Yg(s.x+sg*(PIT+f*Lf))-3-(.5+rn(i)*1.4)*K*(1-f*.8);x.beginPath();x.ellipse(px,py,(1+rn(i+1)*2.2)*K*.5,(.25+rn(i+3)*.3)*K*.5,0,0,7);x.fill()}
      // a lávacsúcs forró fénye
-     x.save();x.globalCompositeOperation='lighter';const gx=pts[n][0],gg=x.createRadialGradient(gx,Ys-8,0,gx,Ys-8,5*K);gg.addColorStop(0,'rgba(255,110,20,.4)');gg.addColorStop(1,'rgba(255,60,0,0)');x.fillStyle=gg;x.fillRect(gx-5*K,Ys-8-5*K,10*K,10*K);x.restore()}
+     x.save();x.globalCompositeOperation='lighter';const gx=pts[n][0],gy=pts[n][2]-5,gg=x.createRadialGradient(gx,gy,0,gx,gy,5*K);gg.addColorStop(0,'rgba(255,110,20,.4)');gg.addColorStop(1,'rgba(255,60,0,0)');x.fillStyle=gg;x.fillRect(gx-5*K,gy-5*K,10*K,10*K);x.restore()}
     // lávató a kürtő fölött (a talajszint alatt nyitott gödör)
     {const a=X0-PIT*K,b=X0+PIT*K,dep=7*K,ca=X0-COND*K,cb=X0+COND*K;if(b>0&&a<w){x.save();
       // tölcsér alakú kürtő: sötét bazaltfal
@@ -130,8 +130,8 @@ const VOL={SITES,FACTS,VR,PIT,HOT,TLAVA,EDGE,t:0,vp:[],msgT:0,okShown:0,near:nul
       x.fillStyle='#2e231e';x.beginPath();x.ellipse(a-3,Ys-2,9,6,0,Math.PI,0);x.ellipse(b+3,Ys-2,9,6,0,Math.PI,0);x.fill();x.fillStyle='#3a2d26';x.beginPath();x.ellipse(a-14,Ys-2,6,3.5,0,Math.PI,0);x.ellipse(b+14,Ys-2,6,3.5,0,Math.PI,0);x.fill();
       x.globalCompositeOperation='lighter';const hg=x.createRadialGradient(X0,Ys,0,X0,Ys,16*K);hg.addColorStop(0,`rgba(255,120,30,${.5+.2*e})`);hg.addColorStop(1,'rgba(255,60,0,0)');x.fillStyle=hg;x.fillRect(X0-16*K,Ys-16*K,32*K,32*K);x.restore()}}
     // fumarolák (kénkiválással)
-    for(let i=0;i<7;i++){const m=(rn(i*11.3+s.x)>.5?1:-1)*(28+rn(i*2.9)*(VR-50)),px=V.SX(s.x+m);if(px<-30||px>w+30)continue;x.fillStyle='#d8c860';x.beginPath();x.ellipse(px,Ys-2,7,2.6,0,Math.PI,0);x.fill();x.fillStyle='#8a7a28';x.beginPath();x.ellipse(px+3,Ys-2,3,1.4,0,Math.PI,0);x.fill();
-      for(let j=0;j<5;j++){const u=((t*.35+j/5+i*.13)%1),py=Ys-4-u*70,qx=px+Math.sin(u*5+i)*6+u*18*s.wind,r=3+u*13;x.globalAlpha=(1-u)*.34;x.fillStyle=day>.4?'#d9d6cf':'#8a8a92';x.beginPath();x.arc(qx,py,r,0,7);x.fill()}x.globalAlpha=1}
+    for(let i=0;i<7;i++){const m=(rn(i*11.3+s.x)>.5?1:-1)*(28+rn(i*2.9)*(VR-50)),px=V.SX(s.x+m);if(px<-30||px>w+30)continue;const yf=Yg(s.x+m);x.fillStyle='#d8c860';x.beginPath();x.ellipse(px,yf-2,7,2.6,0,Math.PI,0);x.fill();x.fillStyle='#8a7a28';x.beginPath();x.ellipse(px+3,yf-2,3,1.4,0,Math.PI,0);x.fill();
+      for(let j=0;j<5;j++){const u=((t*.35+j/5+i*.13)%1),py=yf-4-u*70,qx=px+Math.sin(u*5+i)*6+u*18*s.wind,r=3+u*13;x.globalAlpha=(1-u)*.34;x.fillStyle=day>.4?'#d9d6cf':'#8a8a92';x.beginPath();x.arc(qx,py,r,0,7);x.fill()}x.globalAlpha=1}
    }
    // ---- föld alatt: magmavezeték + magmakamra
    const yTop=Math.max(0,Ys),vis=V.SY(CH_D-CH_RY*1.2)>0||true;

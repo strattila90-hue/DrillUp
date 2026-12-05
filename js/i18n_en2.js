@@ -140,3 +140,9 @@ W.I18N_LONG=W.I18N_LONG.concat([
 W.I18N_LONG=W.I18N_LONG.concat([[/▶ JOBBRA/g,'▶ RIGHT'],[/◀ BALRA/g,'◀ LEFT'],[/▲ FEL(?![A-Za-zÀ-ž])/g,'▲ UP'],[/▼ LE(?![A-Za-zÀ-ž])/g,'▼ DOWN'],[/ · HAZA/g,' · TO SURFACE'],[/ · ⚡ GYORSVISSZATÉRÉS/g,' · ⚡ FAST RETURN']]);
 W.I18N_LONG=W.I18N_LONG.concat([[/🌙 Éjszaka a napelemek nem termelnek – várj reggelig \(kb\. (\d+:\d+)\)\./,'🌙 The solar panels produce nothing at night – wait until morning (about $1).'],[/☀ Napelemes tartalék-hajtás: üzemanyag nélkül is mozoghatsz a felszínen \(lassan, csak nappal\)\./,'☀ Solar backup drive: you can move on the surface even without fuel (slowly, daytime only).']]);
 })(typeof window!=='undefined'?window:globalThis);
+/* v5.69: nagy kijelző, HAZA gomb, Hamuúr, mélységi hangulat */
+(function(W){'use strict';W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
+"HAZA":"HOME","HAZA!":"HOME!","ÚTON HAZA":"HEADING HOME","vissza a bázisra":"back to base","koppints: megállás":"tap to stop",
+"kevés üzemanyag / sérült páncél":"low fuel / damaged armor","ideje visszafordulni":"time to turn back",
+"⛰ A gerincen a Hamuúr áll, magasba tartott, izzó gyűrűvel. Mióta vár itt? És mire?":"⛰ The Ash Lord stands on the ridge, a glowing ring held high. How long has he waited here? And for what?",
+"ÚJ MÉLYSÉGI REKORD":"NEW DEPTH RECORD"});})(typeof window!=='undefined'?window:globalThis);

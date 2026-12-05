@@ -65,6 +65,18 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.69
+- Large screens (laptop, desktop): the world, the machine and the canvas HUD scale with the window (~1.5× at 1920×1080, 2× at 4K); the control panel, gauges and buttons are larger too, and drawing uses the full resolution.
+- New big HOME button on the play field (icon + label), clear for first-time players; pulses as a warning on low fuel or damaged armor, and reads “HEADING HOME – tap to stop” while returning.
+- Volcanic slopes: the lava field, cracks, rocks, lava flows and fumaroles now follow the terrain (they used to float as a flat band); hillsides get a topsoil band, soil horizons, shaded boulders, grass swaying in the wind, slope-based light and shadow, and towards the volcano ash, glowing basalt blocks and steaming vents.
+- The Ash Lord: an armored dark figure on an obsidian crag on the ridge before Fire Mountain, holding a glowing ring high, cloak flowing, embers rising.
+- Armor glow with thermal inertia: next to lava it heats up in ~1 s and cools down over ~25 s (yellow-white → orange → dark red).
+- Cinematic mode: the camera now closes in on the driver's cabin (not the drill head); fixed the machine sliding to the top of the screen in cinematic mode.
+- Depth: the field of view narrows with depth, a pair of eyes occasionally glimmers in the dark, a sonar ping and a “?” marker point towards nearby undiscovered caverns, and a big banner celebrates new depth records.
+- Gauges: nicer dials (inner shadow, domed glass, counterweighted red-tipped needles), luminous markers underground; the needle spring uses the real time step, unchanged gauges are not redrawn, and they stay sharp on large screens.
+- Depot: taller, better-proportioned scene with an industrial site in the background (sawtooth halls, cooling tower, tanks, pipe bridge, smoking chimneys, floodlight towers lit at night).
+- More detailed underground rock texture (grain, bedding, shaded pebbles, crystal flakes, veins) – drawn once, free at runtime; the machine body gets form shading.
+
 ## v5.68
 - Accessibility: the RPM slider now has an accessible name (“RPM”), so screen readers announce what it controls.
 
