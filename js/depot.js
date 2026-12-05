@@ -128,7 +128,7 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
   for(const n in S.dp){const kg=S.dp[n];if(kg<=0)continue;const bb=bp(n);if(bb==null)continue;const q=DEP.q(n),u=price(n,bb)*q;tot+=kg*u;rows+=`<tr><td>${W.DUI?'<i class="dtc" style="background:hsl('+[...n].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,0)+',55%,52%)"></i>':''}${n}</td><td>${fk(kg)}</td><td>${Math.round(q*100)}%</td><td>${ft(u)}/kg</td><td>${ft(kg*u)}</td></tr>`}
   for(const n in S.dpf){const f=FD.find(x=>x[0]==n),c=S.dpf[n];if(!f)continue;tot+=c*f[5];rows+=`<tr><td>${n} ×${c}</td><td>${fk(c*f[4])}</td><td>–</td><td>${ft(f[5])}/db</td><td>${ft(c*f[5])}</td></tr>`}
   const w=S.tw,left=away?Math.max(0,Math.ceil((w.t1-now())/1e3)):0;
-  let h=`<h3>Depó</h3>${W.DUI?DUI.tanks():DEP.flow(b,sk,cs,away,left)}<canvas id="dpc" style="width:100%;height:236px;display:block;border-radius:12px;background:#10161e;touch-action:manipulation"></canvas>${W.DX?DX.strip():''}`;
+  let h=`<h3>Depó</h3>${W.DUI?DUI.tanks():DEP.flow(b,sk,cs,away,left)}<canvas id="dpc" style="width:100%;height:clamp(236px,24vw,340px);display:block;border-radius:12px;background:#10161e;touch-action:manipulation"></canvas>${W.DX?DX.strip():''}`;
   h+=`<div class="stp">① Kirakodás a gépből</div>`+DEP.holdCard();
   h+=`<div class="stp">② Depó készlet</div><div class="card">🏗 <b>Raktártelep</b><div class="mu" id="dpj">${DEP.job?'Kirakodás folyamatban…':'Kirakodás: '+nf(val('b'))+' kg/s'}</div><div class="mu">Készlet: ${fk(sk)} / ${fk(cs)}</div>
   ${rows?`<table>${rows}</table>`:'<div class="mu">A depó üres. Ürítsd ki a gépet!</div>'}<div class="mu">A tárolt anyag minősége napi ${DECAY*100}%-ot romlik (legfeljebb ${Math.round((1-QMIN)*100)}%-ig). Az árak naponta ±15%-ot ingadoznak; a leleteket múzeum veszi meg.</div></div>`;
@@ -141,7 +141,7 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
  // ---------- rajz: a depó nézet vászna ----------
  paint(dt){
   const cv=$('#dpc');if(!cv||!cv.getContext)return;const w=cv.clientWidth|0,h=cv.clientHeight|0;if(w<20||h<20)return;
-  const d=W.Gov&&W.Gov.dpr?W.Gov.dpr(W.devicePixelRatio||1):Math.min(W.devicePixelRatio||1,1.5);if(cv.width!==(w*d|0)){cv.width=w*d|0;cv.height=h*d|0}
+  let d=W.Gov&&W.Gov.dpr?W.Gov.dpr(W.devicePixelRatio||1):Math.min(W.devicePixelRatio||1,1.5);try{const rr=cv.getBoundingClientRect();if(rr.width>w+1)d*=Math.min(2,rr.width/w)}catch(e){}if(cv.width!==(w*d|0)){cv.width=w*d|0;cv.height=h*d|0}
   const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);
   const t=DEP.tt=(DEP.tt||0)+(dt||.016),lowq=W.Gov&&W.Gov.q===0,job=!!DEP.job;
   // ég: lassú napszak-váltás, nap/hold, felhők, madarak

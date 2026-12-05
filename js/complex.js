@@ -313,5 +313,5 @@ CX.card=card;CX.lib={R,F,hazard,rivets,bolt,sprite,blit,OL,mixC,lg,hg,srnd,gshad
 if(W.on){on('world.sky',V=>{try{para(V)}catch(e){if(W.DBG)DBG.err='complex-sky: '+(e.message||e)}});on('world.back',V=>{try{CX.world(V)}catch(e){if(W.DBG)DBG.err='complex: '+(e.message||e)}})}
 if(typeof document!=='undefined'&&document.addEventListener){let dn=null;document.addEventListener('pointerdown',e=>{dn=e.target&&e.target.id==='cv'?{x:e.clientX,y:e.clientY,t:Date.now()}:null},true);
  document.addEventListener('pointerup',e=>{if(!dn||!e.target||e.target.id!=='cv')return;const d=dn;dn=null;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>9||Date.now()-d.t>600)return;if(W.ZM&&(ZM.t>1||ZM.z>1.02))return;
-  const r=e.target.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;for(const H of CX.hit)if(px>=H.x&&px<=H.x+H.w&&py>=H.y&&py<=H.y+H.h){card(H.id);break}},true)}
+  const r=e.target.getBoundingClientRect(),px=(window.DESK?DESK.pt(e.clientX-r.left):e.clientX-r.left),py=(window.DESK?DESK.pt(e.clientY-r.top):e.clientY-r.top);for(const H of CX.hit)if(px>=H.x&&px<=H.x+H.w&&py>=H.y&&py<=H.y+H.h){card(H.id);break}},true)}
 })(typeof window!=='undefined'?window:globalThis);

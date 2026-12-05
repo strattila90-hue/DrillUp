@@ -65,6 +65,39 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.72
+- **Új főmenü – a fúrógép fülkéje:** türkiz fényű vezetőfülke három élő kijelzővel: talajradar (görgő rétegek, kristályos barlang, ércfészkek, pásztázó sugár), fúrófej-kamera (forgó tüskés fúrófej, szikrák, dőlésszög-legyező, előrehaladás-számláló, kopás), RPM/TEMP műszerek gázbetörés-kockázattal, hidraulika + hátsó kamera a két lánctalppal. Alul kezelőpult billegő botkormánnyal és két izzó körvonalú kezelő (sárga és kék kobakban). Csillogó cím, lüktető INDULÁS gomb, belépő animációk. Laptopon a fülke balra, a menü jobbra kerül.
+- **Fülke-nézet (🧑‍🚀 gomb vagy C billentyű):** a két kezelő bent ül a fülkében, az űrsikló pilótafülkéjének mintájára – hat elülső ablak (kint a valós helyzet: égbolt, kőzetfal, szikrák, láva), mennyezeti kapcsolópanel, figyelmeztető lámpasor MASTER ALARM-mal, három zöld CRT-kijelző élő adatokkal, műhorizont, középkonzol botkormánnyal. A kezelőpult közben is működik.
+- **A Hamuúr próbatétele:** ha a gép a közelébe ér, a gép elé ugrik, kirántja lángerezetű kardját és lesújt – a csapás hatástalan (a pajzs elnyeli), a visszacsapó erő megsebzi (vörös villanások), féltérdre rogy, elmondja a mondatát, majd hamuvá porlad. Első alkalommal ajándékot ad: a Tűzhegy lángjában kovácsolt lánctalpat.
+- **Lánctalp-fejlesztés (Műhely → Lánctalp fül):** összetétel (acél, mangánacél, gumibetétes kompozit, titán-kerámia, kovácsolt) – tapadás, kopás, sebesség, hőtűrés; kinézet (gyári, sivatagi, olíva, króm, versenypiros, izzó hamu). A kovácsolt lánctalp öt szinten tovább kovácsolható.
+- **Két lánctalp:** a gép futóműve két egységből áll (hátsó és első forgóváz).
+
+## v5.71
+- **Fúrófejek a Műhelyben:** újrarajzolt, élethű fúrófej-képek (görgős kúpos, PDC, hibrid, impregnált, szuperkemény) – álló helyzet, csatlakozó menet felül, vágószerkezet alul.
+- **Hamuúr:** a hegynél most minden alkalommal más mondatot mond (70 féle, a nagy fantasy-filmek híres jeleneteire utaló, saját szövegek), szövegbuborékban és a naplóban.
+- **Lávató:** a lávatóban, a lávacsatornában és a pokol-barlangban is lehet fúrni (megfelelő páncél kell), külön látvánnyal és ritka vulkáni leletekkel.
+- **Barlang:** a barlangban felfelé haladva a gép a barlangban marad (a mennyezetnél megáll), nem rántja fel a csörlő a felszínre; a felszínre a ⌂ HAZA gomb visz.
+- **Vízbetörés-animáció ritkábban;** helyette időnként lassított felvétel a fúrásról (rétegváltáskor).
+- **Laptop / nagy kijelző:** a többi fül (Műhely, Raktár, Depó, Tudás, Menü) gombjai és tartalma is nagyobb, a műszeroszlop és a kazánpanel együtt nő a képernyővel, éles depó-rajz.
+
+## v5.70
+- **Billentyűzetes irányítás számítógépen:** W / ↑ = fel, S / ↓ = fúrás, A / ← és D / → = oldalra fúrás, a felszínen haladás. Röviden lenyomva reteszel (megy tovább, újra lenyomva megáll), nyomva tartva csak addig megy, amíg nyomod. Szóköz / X = állj, H = haza. Az irányváltókar képe együtt mozog.
+
+## v5.69
+- Nagy kijelző (laptop, asztali gép): a világ, a gép és a vászonra rajzolt kijelzők az ablakmérettel arányosan nőnek (1920×1080-on ~1,5×, 4K-n 2×), a kezelőpult, a műszerek és a gombok is nagyobbak; a rajz a teljes felbontást kihasználja.
+- Új, nagy HAZA gomb a játéktéren (ikon + felirat), kezdőknek is egyértelmű; kevés üzemanyagnál vagy sérült páncélnál lüktetve figyelmeztet, menet közben „ÚTON HAZA – koppints: megállás”.
+- Vulkáni emelkedő: a lávamező, a repedések, a kövek, a lávafolyás és a fumarolák a terep vonalát követik (eddig vízszintes sávként „lebegtek”); a domboldalon humuszsáv, talajszintek, árnyalt sziklák, szélben ringó fű, napfény és árnyék a lejtő szerint, a vulkán felé hamu, izzó bazalttömbök és gőzölgő hasadékok.
+- A Hamuúr: páncélos sötét alak obszidián-sziklán a Tűzhegy előtti gerincen, magasba emelt, izzó gyűrűvel, lobogó köpennyel, parázzsal.
+- Páncélizzás hőtehetetlenséggel: láva mellett ~1 s alatt felizzik, eltávolodva ~25 s alatt hűl ki (sárgásfehér → narancs → sötétvörös).
+- Filmes mód: a kamera a vezetőfülkére közelít (nem a fúrófejre); javítva, hogy filmes módban a gép a kép tetejére csúszott.
+- Mélység: a mélységgel szűkülő látómező, ritkán felderengő szempárok a sötétben, szonár-ping és „?” jelző a közeli, még fel nem fedezett üregek felé, nagy felirat új mélységi rekordnál.
+- Műszerek: szebb számlap (belső árnyék, domború üveg, ellensúlyos, piros csúcsú mutató), föld alatt foszforeszkáló skálapontok; a mutató rugója a valódi időlépéssel számol, változatlan óra nem rajzolódik újra, nagy kijelzőn élesek.
+- Depó: magasabb, arányosabb jelenet, ipari telep a háttérben (fűrészfogas csarnokok, hűtőtorony, tartályok, csőhíd, kémények füsttel, reflektortornyok éjjeli fénnyel).
+- Részletesebb föld alatti kőzet-textúra (szemcse, rétegzés, árnyalt kavicsok, kristályszilánkok, erek) – egyszer rajzolódik, futás közben ingyenes; a géptest formaárnyékolást kapott.
+
+## v5.68
+- Akadálymentesség: a fordulatszám-csúszka felolvasható nevet kapott („Fordulat”), így a képernyőolvasó is megmondja, mit állít.
+
 ## v5.67
 - Filmes bevezető: letterbox, filmszemcse, vignetta, valódi kameramunka vágásokkal – becsapódó ráközelítés a Föld metszetéről a fúrás helyére, nagytotál a bázisról, a legénység követése, alsó gépállás az ajtónál, gyújtás-közeli villanással a kipufogónál, drámai felállás alsó nézetből, becsapódó ráközelítés a fúrófejre – és címkártyák; a kabinban egy kőtömb csapódik a szélvédőnek (megreped, piros riasztófény), majd a fúrófej egy izzó kristályüregbe tör át.
 - Kisfilmek váratlan eseményeknél (5–8 s, letterbox, koppintásra kihagyható, közben a szimuláció szünetel, a Beállításokban kikapcsolható): ismeretlen barlangok (kristály, tó, gomba, ősi rom, idegen lelet – a fal megreped, a fej áttör, a lámpafény feltárja az üreget), mélységi anomáliák, a Pokol kapuja, kőzetkitörés (lassítva), gázgyulladás (tűzgolyó) és vízbetörés (vízsugarak, emelkedő víz). Ugyanaz a fajta legfeljebb 90 s-onként.

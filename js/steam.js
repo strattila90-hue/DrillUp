@@ -108,9 +108,9 @@ const STM={held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst
   for(const id of['stmF','stmV','stmR']){const b=document.getElementById(id);if(b)b.style.display='none'}
   w.style.display=on?'':'none';if(!on){STM.held=0;STM.rh=0;return true}/* rejtett ablaknál a nyomva tartott szelep/javítás nem ragadhat be */
   // hely: a páncél-kijelző alatt (a játéktér bal oldalán)
-  try{const cv=document.getElementById('cv'),hr=W.PN?PN.rc('hull'):null;const top=Math.round((cv?cv.offsetTop:0)+(hr?hr.y+hr.h+8:104));if(w._t!==top){w._t=top;w.style.top=top+'px'}
+  try{const cv=document.getElementById('cv'),hr=W.PN?PN.rc('hull'):null;const ds=W.DESK?DESK.s||1:1,top=Math.round(((cv?cv.offsetTop:0)+(hr?(hr.y+hr.h)*ds+8:104))/ds);/* nagy kijelzőn a panel a vásznas kijelzőkkel együtt nő (zoom: --dss) */if(w._t!==top){w._t=top;w.style.top=top+'px'}
    // kis kijelzőn tömör nézet (tárcsa nélkül), hogy ne lógjon a kamera / kijelző gombokra
-   const rbs=['cinBtn','pnBtn'].map(i=>document.getElementById(i)).filter(b=>b&&b.offsetParent!==null);if(rbs.length){const rt=Math.min(...rbs.map(b=>b.offsetTop)),lim=rt-6;if(rt>0){const cmp=top+128>lim;w.classList.toggle('cmp',cmp);st.classList.toggle('kzR',top+w.offsetHeight>lim)}}/* a gombok függőleges helye a vízszintes eltolástól független, így nem kell tárolni */}catch(e){}
+   const rbs=['cinBtn','pnBtn'].map(i=>document.getElementById(i)).filter(b=>b&&b.offsetParent!==null);if(rbs.length){const rt=Math.min(...rbs.map(b=>b.offsetTop)),lim=rt-6;if(rt>0){const cmp=(top+128)*ds>lim;w.classList.toggle('cmp',cmp);st.classList.toggle('kzR',(top+w.offsetHeight)*ds>lim);try{const us=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--uis'))||1;st.style.setProperty('--kzs',Math.round(170*ds/(document.documentElement.classList.contains('dsk')?us:1))+'px')}catch(_){}}}/* a gombok függőleges helye a vízszintes eltolástól független, így nem kell tárolni */}catch(e){}
   const pb=(o.p*BAR).toFixed(1).replace('.',',')+' bar',pc=o.p>1.2?'#ff5a45':o.p>1?'#f0b83a':o.p<.4?'#6cc4ff':'#7cf09a';const P=document.getElementById('kzP');if(P.textContent!==pb)P.textContent=pb;P.style.color=pc;
   document.getElementById('kzF').style.width=Math.round(o.f*100)+'%';
   const FL=document.getElementById('kzFL'),fl=B[2]===2?'ADAGOLÓ':o.au?'AUTO':'KÉZI';if(FL._s!==fl){FL._s=fl;FL.textContent=fl}

@@ -65,6 +65,39 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.72
+- **New main menu – the drill's cab:** a teal-lit cockpit with three live screens: ground radar (scrolling strata, crystal cave, ore pockets, sweeping beam), drill-head camera (spinning spiked bit, sparks, inclination fan, advance counter, wear), RPM/TEMP gauges with gas-inrush risk, hydraulics + rear camera showing both tracks. Below: a console with a moving joystick and two glowing-outline operators (yellow and blue hard hats). Shimmering title, pulsing START button, entrance animations. On laptops the cab sits left and the menu right.
+- **Cockpit view (🧑‍🚀 button or C key):** the two operators sit inside the cab, modelled on the Space Shuttle flight deck – six forward windows (showing the real situation: sky, rock face, sparks, lava), overhead switch panel, caution lights with MASTER ALARM, three green CRTs with live data, attitude indicators, center console with stick. The control panel keeps working.
+- **The Ash Lord's trial:** when the machine comes near, he leaps in front of it, draws his flame-veined sword and strikes – the blow has no effect (the shield absorbs it), the recoil wounds him (red flashes), he sinks to one knee, says his line and crumbles to ash. The first time he gives a gift: tracks forged in the Fire Mountain's flame.
+- **Track upgrades (Workshop → Tracks tab):** composition (steel, manganese steel, rubber-padded composite, titanium-ceramic, forged) – traction, wear, speed, heat tolerance; look (factory, desert, olive, chrome, racing red, glowing ash). The forged tracks can be reforged over five levels.
+- **Two tracks:** the running gear now has two units (rear and front bogie).
+
+## v5.71
+- **Workshop drill bits:** redrawn, realistic bit images (tricone, PDC, hybrid, impregnated, superhard) – upright, pin on top, cutting structure below.
+- **Ash Lord:** says a different line on every visit (70 original lines alluding to famous fantasy-film scenes), in a speech bubble and in the log.
+- **Lava lake:** you can drill in the lava lake, the lava pipe and the hell cave (with suitable armor), with its own visuals and rare volcanic finds.
+- **Caves:** moving up inside a cave keeps the machine in the cave (it stops at the ceiling) instead of the winch pulling it to the surface; use ⌂ HOME to go up.
+- **Water-burst cutscene is rarer;** instead an occasional slow-motion drilling shot (on layer change).
+- **Laptop / large screen:** all other tabs (Workshop, Hold, Depot, Knowledge, Menu) are scaled up, the gauge column and boiler panel grow with the screen, sharp depot drawing.
+
+## v5.70
+- **Keyboard control on desktop:** W / ↑ = up, S / ↓ = drill down, A / ← and D / → = drill sideways, drive on the surface. A short press latches (keeps going, press again to stop); holding moves only while held. Space / X = stop, H = home. The joystick graphic follows.
+
+## v5.69
+- Large screens (laptop, desktop): the world, the machine and the canvas HUD scale with the window (~1.5× at 1920×1080, 2× at 4K); the control panel, gauges and buttons are larger too, and drawing uses the full resolution.
+- New big HOME button on the play field (icon + label), clear for first-time players; pulses as a warning on low fuel or damaged armor, and reads “HEADING HOME – tap to stop” while returning.
+- Volcanic slopes: the lava field, cracks, rocks, lava flows and fumaroles now follow the terrain (they used to float as a flat band); hillsides get a topsoil band, soil horizons, shaded boulders, grass swaying in the wind, slope-based light and shadow, and towards the volcano ash, glowing basalt blocks and steaming vents.
+- The Ash Lord: an armored dark figure on an obsidian crag on the ridge before Fire Mountain, holding a glowing ring high, cloak flowing, embers rising.
+- Armor glow with thermal inertia: next to lava it heats up in ~1 s and cools down over ~25 s (yellow-white → orange → dark red).
+- Cinematic mode: the camera now closes in on the driver's cabin (not the drill head); fixed the machine sliding to the top of the screen in cinematic mode.
+- Depth: the field of view narrows with depth, a pair of eyes occasionally glimmers in the dark, a sonar ping and a “?” marker point towards nearby undiscovered caverns, and a big banner celebrates new depth records.
+- Gauges: nicer dials (inner shadow, domed glass, counterweighted red-tipped needles), luminous markers underground; the needle spring uses the real time step, unchanged gauges are not redrawn, and they stay sharp on large screens.
+- Depot: taller, better-proportioned scene with an industrial site in the background (sawtooth halls, cooling tower, tanks, pipe bridge, smoking chimneys, floodlight towers lit at night).
+- More detailed underground rock texture (grain, bedding, shaded pebbles, crystal flakes, veins) – drawn once, free at runtime; the machine body gets form shading.
+
+## v5.68
+- Accessibility: the RPM slider now has an accessible name (“RPM”), so screen readers announce what it controls.
+
 ## v5.67
 - Cinematic intro: letterbox, film grain and vignette, real camera work with cuts – a crash-zoom from the Earth's cross-section to the drill site, an establishing shot of the base, a tracking shot of the crew, a low angle at the hatch, an ignition close-up on the exhaust with a flash, a dramatic low-angle erecting shot and a crash zoom into the bite – plus title cards; in the cab a boulder slams into the windscreen (it cracks, red alarm light) and the bit breaks into a glowing crystal cavity.
 - Cutscenes for unexpected events (5–8 s, letterboxed, tap to skip, the simulation is paused meanwhile, toggle in Settings): unknown caves (crystal, lake, fungi, ancient ruin, alien artefact – the wall cracks, the bit breaks through, the lamp beam reveals the cavity), deep anomalies, the Gate of Hell, rockburst (slow motion), gas ignition (fireball) and water inrush (jets, rising water). The same kind plays at most every 90 s.

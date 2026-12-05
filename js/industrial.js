@@ -48,7 +48,13 @@ const IND={off:false,
   x.save();
   IND.part(x,-12.2,-5.6,1.5,11,wr,dust,[-9.25,-1.3,3.4,1.15]);              // hátsó test
   x.save();x.translate(st,0);IND.part(x,-4.7,-1.6,1.65,23,wr,dust);x.restore(); // elülső pajzs (a löket előre tolja)
-  x.restore()}
+  // formaárnyékolás: a hengeres acéltest felül fényt kap, alul sötétedik (térfogat-érzet), vékony, éles csúcsfény a gerincen
+  IND.form(x,-12.5,-2.0,7.2,3.3,.4);x.save();x.translate(st,0);IND.form(x,-4.75,-1.7,3.2,3.4,.12);x.restore();
+  x.restore()},
+ form(x,a,b,w,h,r){const g=x.createLinearGradient(0,b,0,b+h);g.addColorStop(0,'rgba(255,250,240,.16)');g.addColorStop(.18,'rgba(255,250,240,.05)');g.addColorStop(.5,'rgba(0,0,0,0)');g.addColorStop(.82,'rgba(0,0,0,.16)');g.addColorStop(1,'rgba(0,0,0,.32)');
+  x.fillStyle=g;x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h);x.fill();
+  x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=.035;x.beginPath();x.moveTo(a+r,b+.08);x.lineTo(a+w-r,b+.08);x.stroke();
+  x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=.05;x.beginPath();x.moveTo(a+r,b+h-.03);x.lineTo(a+w-r,b+h-.03);x.stroke()}
 };
 W.IND=IND;
 })(typeof window!=='undefined'?window:globalThis);

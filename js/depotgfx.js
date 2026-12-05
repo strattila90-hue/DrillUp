@@ -175,6 +175,7 @@ function skyLayer(x,G){const{w,h,gy,ry,dk,twil,topA,botA,isDay,scx,scy,N}=G;
  // távoli aknatorony sziluett
  const hx=w*.9,hy=f1(hx)+2;x.strokeStyle=rgb(mx(fA,[20,24,34],.45));x.lineWidth=1;x.beginPath();x.moveTo(hx-5,hy);x.lineTo(hx,hy-17);x.lineTo(hx+5,hy);x.moveTo(hx-3.2,hy-6);x.lineTo(hx+3.2,hy-6);x.moveTo(hx-1.8,hy-11);x.lineTo(hx+1.8,hy-11);x.stroke();x.beginPath();x.arc(hx,hy-17,2.2,0,TAU);x.stroke();
  G.tower={x:hx,y:hy-19.5};
+ indLayer(x,G,fA);
  const mA=mx(mx([70,110,84],[18,30,34],N),botA,.18),mB=mx(mA,botA,.3);
  const f2=i=>gy-h*.12-h*.04*Math.sin(i*.019+.5)-h*.025*Math.sin(i*.047+1.1);
  ridge(x,w,gy,f2,rgb(mA),rgb(mB),gy-h*.18);
@@ -197,6 +198,30 @@ function skyLayer(x,G){const{w,h,gy,ry,dk,twil,topA,botA,isDay,scx,scy,N}=G;
  // sín előtti sáv (a kikötő balra rajzolja a sajátját)
  x.fillStyle=grad(x,ry+10,h,rgb(mx([80,116,60],[16,30,22],N)),rgb(mx([58,88,44],[10,20,16],N)));x.fillRect(0,ry+10,w,h-ry-10);
  x.strokeStyle=rgb(mx([104,146,74],[22,38,28],N));x.lineWidth=.7;x.beginPath();for(let i=w*.68;i<w;i+=2.5+rnd(i)*4){const y=ry+12+rnd(i+5)*(h-ry-14);x.moveTo(i,y);x.lineTo(i+.8,y-2-rnd(i+2)*2)}x.stroke()}
+// ipari telep a háttérben (légköri perspektívával): fűrészfogas csarnokok, hűtőtorony, tartályok, csőhíd, kémények, reflektortornyok.
+// Statikus (a gyorsítótárazott égbolt-rétegbe kerül); a füst és az éjszakai fények a paint()-ben élnek (G.chim, G.flood).
+function indLayer(x,G,fA){const{w,h,gy,N}=G,base=gy-h*.1,sil=mx(mx(fA,[24,28,36],.55),[10,12,18],N*.6),sil2=mx(sil,[0,0,0],.18),hi=mx(sil,[255,240,210],.12*(1-N));
+ const S0=Math.max(.8,Math.min(1.6,h/236));G.chim=[];G.flood=[];G.win=[];
+ const col=(c)=>{x.fillStyle=rgb(c)};
+ // csarnokok fűrészfogas tetővel
+ for(const[cx0,ww,hh,n]of[[.34,.13,.2,5],[.47,.09,.15,3],[.71,.12,.18,4]]){const X=w*cx0,W2=w*ww,H2=h*hh*S0*.85,Y=base-H2;col(sil);x.fillRect(X,Y,W2,H2+h*.12);
+  const tw=W2/n;for(let i=0;i<n;i++){x.beginPath();x.moveTo(X+i*tw,Y);x.lineTo(X+i*tw,Y-h*.035*S0);x.lineTo(X+(i+1)*tw,Y);x.closePath();x.fill();x.fillStyle=rgb(hi,.5);x.fillRect(X+i*tw,Y-h*.035*S0,1,h*.035*S0);col(sil)}
+  for(let i=0;i<n*2;i++){const wx=X+4+i*(W2-8)/(n*2),wy=Y+H2*.35;G.win.push([wx,wy,Math.max(2,(W2-8)/(n*2)-3),H2*.18])}}
+ // hűtőtorony (hiperboloid)
+ {const X=w*.6,R=w*.032*S0,H2=h*.3*S0,Y=base-H2;col(sil2);x.beginPath();x.moveTo(X-R*1.15,base+2);x.quadraticCurveTo(X-R*.55,Y+H2*.45,X-R*.78,Y);x.lineTo(X+R*.78,Y);x.quadraticCurveTo(X+R*.55,Y+H2*.45,X+R*1.15,base+2);x.closePath();x.fill();
+  x.fillStyle=rgb(hi,.35);x.beginPath();x.moveTo(X-R*1.15,base+2);x.quadraticCurveTo(X-R*.55,Y+H2*.45,X-R*.78,Y);x.lineTo(X-R*.6,Y);x.quadraticCurveTo(X-R*.35,Y+H2*.45,X-R*.85,base+2);x.closePath();x.fill();G.chim.push([X,Y,R*1.3,1])}
+ // kémények piros-fehér sávval
+ for(const[cx0,hh]of[[.43,.36],[.455,.3],[.78,.33]]){const X=w*cx0,H2=h*hh*S0,Y=base-H2,cw=Math.max(3,w*.006*S0);col(sil2);x.beginPath();x.moveTo(X-cw,base);x.lineTo(X-cw*.7,Y);x.lineTo(X+cw*.7,Y);x.lineTo(X+cw,base);x.closePath();x.fill();
+  for(let k=0;k<2;k++){x.fillStyle=rgb(mx([170,60,50],sil,.55+N*.3));x.fillRect(X-cw*.72,Y+k*H2*.09+1,cw*1.44,H2*.045)}G.chim.push([X,Y,cw*1.2,0]);G.flood.push([X,Y-1,1])}
+ // tartályok (gömb + hengeres)
+ for(const[cx0,r0]of[[.86,.022],[.9,.018]]){const X=w*cx0,R=w*r0*S0,Y=base-R*1.5;col(sil);x.fillRect(X-R*.55,Y,1.4,R*1.5);x.fillRect(X+R*.45,Y,1.4,R*1.5);x.beginPath();x.arc(X,Y,R,0,TAU);x.fill();x.fillStyle=rgb(hi,.45);x.beginPath();x.arc(X-R*.3,Y-R*.3,R*.45,0,TAU);x.fill()}
+ {const X=w*.24,W2=w*.05,H2=h*.1*S0;col(sil);rrect(x,X,base-H2,W2,H2+4,3);x.fill();x.fillStyle=rgb(hi,.4);x.fillRect(X,base-H2+H2*.3,W2,1);x.fillRect(X,base-H2+H2*.65,W2,1)}
+ // csőhíd a csarnokok között
+ {const y=base-h*.12*S0;x.strokeStyle=rgb(sil2);x.lineWidth=Math.max(1.4,2*S0);x.beginPath();x.moveTo(w*.24,y);x.lineTo(w*.92,y);x.moveTo(w*.24,y+3*S0);x.lineTo(w*.92,y+3*S0);x.stroke();x.lineWidth=1;x.beginPath();for(let i=w*.25;i<w*.92;i+=w*.03){x.moveTo(i,y);x.lineTo(i,base)}x.stroke()}
+ // reflektortornyok (rácsos)
+ for(const cx0 of[.3,.66,.95]){const X=w*cx0,H2=h*.26*S0,Y=base-H2;x.strokeStyle=rgb(sil2);x.lineWidth=1;x.beginPath();x.moveTo(X-3,base);x.lineTo(X,Y);x.lineTo(X+3,base);for(let k=1;k<6;k++){const yy=base-H2*k/6,ww=3*(1-k/6);x.moveTo(X-ww,yy);x.lineTo(X+ww,yy-H2/12)}x.stroke();col(sil2);x.fillRect(X-4,Y-2,8,3);G.flood.push([X,Y-.5,0])}
+ // éjjel: kivilágított ablaksorok
+ if(N>.35){x.fillStyle='rgba(255,206,120,'+((N-.35)*.9).toFixed(3)+')';for(const[wx,wy,ww,wh]of G.win)if(rnd(wx)>.3)x.fillRect(wx,wy,ww,wh)}}
 function hallLayer(x,G){const{w,h,gy,dk,N,u,bx,bw,bh,by,lb,rb}=G;
  const t=lb>=4?2:lb>=2?1:0,clad=[[124,112,98],[118,128,140],[54,96,104]][t],cA=mx(clad,[26,28,36],N*.9);
  // talaj-árnyék
@@ -290,7 +315,7 @@ function cloud(c,d,col,hi,sh){const x=c.getContext('2d');x.setTransform(d,0,0,d,
 // ---------- a jelenet ----------
 const DG={t:0,ph:0,pp:0,sp:0,bph:0,cph:0,fs:0,L1:null,L2:null,k1:'',k2:'',CL:null,
  paint(dt){const cv=$('#dpc');if(!cv||!cv.getContext)return;const w=cv.clientWidth|0,h=cv.clientHeight|0;if(w<20||h<20)return;
-  const d=W.Gov&&Gov.dpr?Gov.dpr(W.devicePixelRatio||1):1;if(cv.width!==(w*d|0)){cv.width=w*d|0;cv.height=h*d|0}
+  let d=W.Gov&&Gov.dpr?Gov.dpr(W.devicePixelRatio||1):1;try{const rr=cv.getBoundingClientRect();if(rr.width>w+1)d*=Math.min(2,rr.width/w)}catch(e){}/* CSS zoom (nagy kijelző): éles kép */if(cv.width!==(w*d|0)){cv.width=w*d|0;cv.height=h*d|0}
   const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);dt=Math.min(dt||.016,.1);const t=DG.t+=dt,job=!!DEP.job,lowq=W.Gov&&Gov.q===0,u=Math.max(.75,Math.min(1.3,w/390));
   // a játék órája = a valós helyi idő (ugyanaz, mint a fúrónézetben): nappal/éjjel, napkelte/napnyugta
   const now=new Date(),hr=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600,el=Math.sin((hr-6)/12*Math.PI),dk=1-Math.max(0,Math.min(1,el*3+.35)),twil=Math.max(0,1-Math.abs(el)*2.6);
@@ -306,13 +331,18 @@ const DG={t:0,ph:0,pp:0,sp:0,bph:0,cph:0,fs:0,L1:null,L2:null,k1:'',k2:'',CL:nul
   const G={w,h,d,gy,ry,dk,N,twil,topA,botA,isDay,scx,scy,u,bx,bw,bh,by,xi,sx,sw,nS,sH,sy,silW,ls,lb,lm,lv,rs,rb,x0,y0,x1,y1,n,ux,uy};
   // ---- 1. réteg: ég, hegyek, talaj, sín (kvantált napszak + napállás szerint gyorsítótárazva) ----
   const k1=[w,h,d,Math.round(dk*40),Math.round(twil*24),Math.round(scx/3),Math.round(scy/3),isDay?1:0].join(','),k2=[w,h,d,ls,lb,lm,lv,Math.min(rs,15)>=10?(rs>=15?2:1):0,rb>=10?1:0,Math.round(dk*40)].join(',');
-  if(DG.k1!==k1||!DG.L1){if(!DG.L1||DG.L1.width!==(w*d|0)||DG.L1.height!==(h*d|0))DG.L1=mkc(w*d,h*d);if(DG.L1){const g=DG.L1.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);skyLayer(g,G);DG.G1={tower:G.tower};
+  if(DG.k1!==k1||!DG.L1){if(!DG.L1||DG.L1.width!==(w*d|0)||DG.L1.height!==(h*d|0))DG.L1=mkc(w*d,h*d);if(DG.L1){const g=DG.L1.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);skyLayer(g,G);DG.G1={tower:G.tower,chim:G.chim,flood:G.flood};
     if(!DG.CL||DG.CLd!==d){DG.CL=[mkc(90*d,34*d)];DG.CLd=d}const cc=mx(mx([255,255,255],[70,78,104],dk),[255,190,160],twil*.5),cs=mx(cc,[60,70,96],.35),ch=mx(cc,[255,255,255],.6);if(DG.CL[0])cloud(DG.CL[0],d,rgb(cc,.92),rgb(ch,.85),rgb(cs,.55))}DG.k1=k1}
   if(DG.L1)x.drawImage(DG.L1,0,0,w,h);else{skyLayer(x,G);DG.G1={tower:G.tower}}
   // távoli aknatorony jelzőfénye
   if(DG.G1&&DG.G1.tower&&Math.sin(t*2.4)>.2){x.fillStyle='#ff4a3a';x.fillRect(DG.G1.tower.x-.8,DG.G1.tower.y-.8,1.6,1.6);if(dk>.3){x.globalCompositeOperation='lighter';glow(x,DG.G1.tower.x,DG.G1.tower.y,5,dk*.8,RED);x.globalCompositeOperation='source-over'}}
   // felhők (sprite, lassan sodródnak)
   for(let i=0;i<4;i++){const sc=.6+rnd(i+3)*.5,cw=90*sc,px=((t*(3+i*1.6)+i*w*.31+rnd(i)*80)%(w+cw+40))-cw-20,py=h*.04+i*h*.045;if(DG.CL&&DG.CL[0]){x.globalAlpha=.55+.45*(1-dk*.5);x.drawImage(DG.CL[0],px,py,cw,34*sc);x.globalAlpha=1}else{x.fillStyle='rgba(255,255,255,.5)';x.beginPath();x.ellipse(px+cw/2,py+10,cw*.4,6,0,0,TAU);x.fill()}}
+  // ipari háttér élőben: kéményfüst a szél irányába, villogó légiakadály-fények, éjjel reflektorfény
+  if(!DG.G1.chim&&G.chim)DG.G1.chim=G.chim;if(!DG.G1.flood&&G.flood)DG.G1.flood=G.flood;
+  if(DG.G1&&DG.G1.chim&&!lowq){for(const[cx,cy,r,big]of DG.G1.chim){for(let j=0;j<(big?5:4);j++){const q=((t*.09*(big?.7:1)+j/(big?5:4)+rnd(cx)*.3)%1),px=cx+q*q*r*14+Math.sin(t*.6+j+cx)*r*.4,py=cy-q*r*(big?7:9),rr=r*(.7+q*(big?3.2:2.4));x.fillStyle=rgb(mx(mx([235,235,232],[80,84,96],dk),[255,190,150],twil*.4),((1-q)*(big?.42:.32)).toFixed(3));x.beginPath();x.arc(px,py,rr,0,TAU);x.fill()}}}
+  if(DG.G1&&DG.G1.flood){for(const[fx,fy,red]of DG.G1.flood){if(red){if(Math.sin(t*2.1+fx)>.3){x.fillStyle='#ff4a3a';x.fillRect(fx-.9,fy-.9,1.8,1.8);if(dk>.3){x.globalCompositeOperation='lighter';glow(x,fx,fy,4,dk*.7,RED);x.globalCompositeOperation='source-over'}}}
+   else if(dk>.35){x.globalCompositeOperation='lighter';glow(x,fx,fy,9,(dk-.35)*1.2,WARM);const g=x.createLinearGradient(fx,fy,fx,gy);g.addColorStop(0,'rgba(255,220,150,'+((dk-.35)*.22).toFixed(3)+')');g.addColorStop(1,'rgba(255,220,150,0)');x.fillStyle=g;x.beginPath();x.moveTo(fx-2,fy);x.lineTo(fx+2,fy);x.lineTo(fx+h*.18,gy);x.lineTo(fx-h*.18,gy);x.closePath();x.fill();x.globalCompositeOperation='source-over'}}}
   // ---- 2. réteg: csarnok, tartóbakok, silók, felsővezeték, kikötő (szint + napszak szerint) ----
   const st2=g=>{hallLayer(g,G);beltLayer(g,G);siloLayer(g,G);wireLayer(g,G);if(W.DX&&DX.portBg)try{DX.portBg(g,{w,h,ry,dk,ls,lv,lb,N})}catch(e){DX.err='portBg: '+e.message}};
   if(DG.k2!==k2||!DG.L2){if(!DG.L2||DG.L2.width!==(w*d|0)||DG.L2.height!==(h*d|0))DG.L2=mkc(w*d,h*d);if(DG.L2){const g=DG.L2.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);st2(g)}DG.G2={hl:G.hl,hwin:G.hwin,sg:G.sg,gl:G.gl,bl:G.bl,sign:G.sign};DG.k2=k2}

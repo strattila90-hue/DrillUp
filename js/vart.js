@@ -55,38 +55,40 @@ const VART={
   const c=t===6?'190,140,255':'90,200,255',pu=.5+.5*Math.sin(ts/400);x.fillStyle=`rgba(${c},${(.18+.18*pu).toFixed(3)})`;x.beginPath();x.ellipse(-10.75,-2.2,1.2,.5,0,0,7);x.fill();
   if(o.lw&&o.GL){const[a,b]=o.lw(-10.75,-2.2);o.GL.push({x:a,y:b,r:80,c,i:.3+.15*pu});if(o.lamp)o.lamp(a,b,55,.5)}return true},
  // lánctalp: illusztrált lánctagok, hajtó- és vezetőkerék, tartógörgők, futógörgők rugós-lengéscsillapítós felfüggesztéssel
- track(x,o){if(W.DMG&&DMG.trk())return false;const{dep,trk,pv}=o,xr=-10.9,xf=-1.9,r=.45,cyT=1.55,L2=xf-xr,Pm=2*L2+2*Math.PI*r,N=48,sp=Pm/N;
-  const s=Math.min(160,Math.max(8,scl(x))),lk=spr('link',1.2,.8,s*sp);if(!lk)return false;
-  const pos=s0=>{let q=((s0%Pm)+Pm)%Pm;if(q<L2)return[xr+q,cyT-r,0,q];q-=L2;if(q<Math.PI*r){const a=-Math.PI/2+q/r;return[xf+r*Math.cos(a),cyT+r*Math.sin(a),a+Math.PI/2,-1]}q-=Math.PI*r;if(q<L2)return[xf-q,cyT+r,Math.PI,-1];q-=L2;const a=Math.PI/2+q/r;return[xr+r*Math.cos(a),cyT+r*Math.sin(a),a+Math.PI/2,-1]};
-  const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+ track(x,o){if(W.DMG&&DMG.trk())return false;const{dep,trk,pv}=o,r=.45,cyT=1.55,sp0=.434;
+  const s=Math.min(160,Math.max(8,scl(x)));let lk=spr('link',1.2,.8,s*sp0);if(!lk)return false;if(W.TRK)try{lk=TRK.tint(lk)}catch(e){}
+  const clamp=(v,a,b)=>v<a?a:v>b?b:v,units=W.TRK?TRK.units():[[-10.9,-7.15],[-5.75,-1.9]],GP=[];
   x.save();x.beginPath();x.rect(-13,-9+10.5*clamp(dep*4,0,1),16,12);x.clip();x.translate(0,-dep*1.0);
-  const mv=Math.min(1,Math.abs(pv||0)),sag=q=>q>=0?.05*Math.sin(Math.PI*q/L2):0;
-  // alváz-gerenda
-  x.fillStyle='#24221f';x.beginPath();x.rect(xr,cyT-.32,L2,.64);x.fill();x.strokeStyle=OL;x.lineWidth=.05;x.stroke();
-  x.fillStyle='#4a4741';x.fillRect(xr+.3,cyT-.24,L2-.6,.1);
-  // tartógörgők
-  [xr+2.4,xr+4.6,xr+6.8].forEach(wx=>{x.strokeStyle=OL;x.lineWidth=.07;x.beginPath();x.moveTo(wx,cyT-r+.18);x.lineTo(wx,cyT-.3);x.stroke();rot(x,'roller',wx,cyT-r+.2,.17,trk/.17)});
-  // futógörgők + lengőkar + tekercsrugó + lengéscsillapító
-  const bob=i=>.06*Math.sin(trk*1.7+i*2.1)*(1-dep)*mv,wy0=cyT+.2,xs=[0,1,2,3,4,5].map(i=>xr+1.05+i*(L2-2.1)/5);
-  for(let i=0;i<6;i++){const wx=xs[i],wy=wy0+bob(i),px=wx-.42,py=cyT-.18,top=cyT-.3;
-   // lengőkar (csukló az alvázon, hátrafelé)
-   x.lineCap='round';x.strokeStyle=OL;x.lineWidth=.14;x.beginPath();x.moveTo(px,py);x.lineTo(wx,wy);x.stroke();x.strokeStyle='#6b675e';x.lineWidth=.08;x.beginPath();x.moveTo(px,py);x.lineTo(wx,wy);x.stroke();
-   // lengéscsillapító (gátló): henger + dugattyúrúd, a kar közepére
-   const mx=(px+wx)/2+.06,my=(py+wy)/2,hx=mx+.22,hy=top-.02;x.strokeStyle=OL;x.lineWidth=.11;x.beginPath();x.moveTo(mx,my);x.lineTo(hx,hy);x.stroke();
-   x.strokeStyle='#c9a227';x.lineWidth=.07;x.beginPath();x.moveTo(hx,hy);x.lineTo(hx+(mx-hx)*.55,hy+(my-hy)*.55);x.stroke();
-   x.strokeStyle='#d8dde2';x.lineWidth=.03;x.beginPath();x.moveTo(hx+(mx-hx)*.55,hy+(my-hy)*.55);x.lineTo(mx,my);x.stroke();
-   // tekercsrugó a kerék fölött: összenyomódik, ha a kerék felfelé mozdul
-   const sy0=top,sy1=wy-.3,n=6;x.strokeStyle=OL;x.lineWidth=.07;x.beginPath();for(let k=0;k<=n;k++){const yy=sy0+(sy1-sy0)*k/n,xx=wx+(k%2?.11:-.11);k?x.lineTo(xx,yy):x.moveTo(wx,yy)}x.stroke();
-   x.strokeStyle='#b8432a';x.lineWidth=.035;x.stroke();
-   x.fillStyle='#3a3834';x.beginPath();x.arc(px,py,.07,0,7);x.fill()}
-  // lánctagok
-  for(let i=0;i<N;i++){const[px,py0,th,q]=pos(i*sp+trk);const py=py0+sag(q);x.save();x.translate(px,py);x.rotate(th);x.drawImage(lk,-.6*sp,-.4*sp,1.2*sp,.8*sp);x.restore()}
-  // futógörgők a lánc belső oldalán
-  for(let i=0;i<6;i++)rot(x,'wheel',xs[i],wy0+bob(i),.34,trk/.31);
-  // hajtókerék (hátul) és vezetőkerék (elöl) feszítőrugóval
-  rot(x,'sprocket',xr,cyT,.54,trk/.45);
-  x.strokeStyle=OL;x.lineWidth=.06;x.beginPath();for(let i=0;i<=14;i++){const qx=xf-1.05+i*.06,qy=cyT+(i%2?.07:-.07);i?x.lineTo(qx,qy):x.moveTo(qx,qy)}x.stroke();x.strokeStyle='#b8432a';x.lineWidth=.03;x.stroke();
-  rot(x,'wheel',xf,cyT,.5,trk/.46);
+  const mv=Math.min(1,Math.abs(pv||0));
+  // a két forgóváz közti csuklós híd (a test alatt)
+  {const a=units[0][1],b=units[1][0];x.fillStyle='#24221f';x.fillRect(a-.1,cyT-.5,b-a+.2,.34);x.strokeStyle=OL;x.lineWidth=.05;x.strokeRect(a-.1,cyT-.5,b-a+.2,.34);x.fillStyle='#4a4741';x.beginPath();x.arc((a+b)/2,cyT-.33,.13,0,7);x.fill()}
+  units.forEach(([xr,xf],ui)=>{const L2=xf-xr,Pm=2*L2+2*Math.PI*r,N=Math.max(12,Math.round(Pm/sp0)),sp=Pm/N;
+   const pos=s0=>{let q=((s0%Pm)+Pm)%Pm;if(q<L2)return[xr+q,cyT-r,0,q];q-=L2;if(q<Math.PI*r){const a=-Math.PI/2+q/r;return[xf+r*Math.cos(a),cyT+r*Math.sin(a),a+Math.PI/2,-1]}q-=Math.PI*r;if(q<L2)return[xf-q,cyT+r,Math.PI,-1];q-=L2;const a=Math.PI/2+q/r;return[xr+r*Math.cos(a),cyT+r*Math.sin(a),a+Math.PI/2,-1]};
+   const sag=q=>q>=0?.04*Math.sin(Math.PI*q/L2):0;
+   // alváz-gerenda
+   x.fillStyle='#24221f';x.beginPath();x.rect(xr,cyT-.32,L2,.64);x.fill();x.strokeStyle=OL;x.lineWidth=.05;x.stroke();
+   x.fillStyle='#4a4741';x.fillRect(xr+.3,cyT-.24,L2-.6,.1);
+   // tartógörgő (középen)
+   {const wx=(xr+xf)/2;x.strokeStyle=OL;x.lineWidth=.07;x.beginPath();x.moveTo(wx,cyT-r+.18);x.lineTo(wx,cyT-.3);x.stroke();rot(x,'roller',wx,cyT-r+.2,.17,trk/.17)}
+   // futógörgők + lengőkar + tekercsrugó + lengéscsillapító
+   const NW=3,bob=i=>.06*Math.sin(trk*1.7+(i+ui*3)*2.1)*(1-dep)*mv,wy0=cyT+.2,xs=[];for(let i=0;i<NW;i++)xs.push(xr+1.0+i*(L2-2.0)/(NW-1));
+   for(let i=0;i<NW;i++){const wx=xs[i],wy=wy0+bob(i),px=wx-.42,py=cyT-.18,top=cyT-.3;
+    x.lineCap='round';x.strokeStyle=OL;x.lineWidth=.14;x.beginPath();x.moveTo(px,py);x.lineTo(wx,wy);x.stroke();x.strokeStyle='#6b675e';x.lineWidth=.08;x.beginPath();x.moveTo(px,py);x.lineTo(wx,wy);x.stroke();
+    const mx=(px+wx)/2+.06,my=(py+wy)/2,hx=mx+.22,hy=top-.02;x.strokeStyle=OL;x.lineWidth=.11;x.beginPath();x.moveTo(mx,my);x.lineTo(hx,hy);x.stroke();
+    x.strokeStyle='#c9a227';x.lineWidth=.07;x.beginPath();x.moveTo(hx,hy);x.lineTo(hx+(mx-hx)*.55,hy+(my-hy)*.55);x.stroke();
+    x.strokeStyle='#d8dde2';x.lineWidth=.03;x.beginPath();x.moveTo(hx+(mx-hx)*.55,hy+(my-hy)*.55);x.lineTo(mx,my);x.stroke();
+    const sy0=top,sy1=wy-.3,n=6;x.strokeStyle=OL;x.lineWidth=.07;x.beginPath();for(let k=0;k<=n;k++){const yy=sy0+(sy1-sy0)*k/n,xx=wx+(k%2?.11:-.11);k?x.lineTo(xx,yy):x.moveTo(wx,yy)}x.stroke();
+    x.strokeStyle='#b8432a';x.lineWidth=.035;x.stroke();
+    x.fillStyle='#3a3834';x.beginPath();x.arc(px,py,.07,0,7);x.fill()}
+   // lánctagok
+   for(let i=0;i<N;i++){const[px,py0,th,q]=pos(i*sp+trk);const py=py0+sag(q);x.save();x.translate(px,py);x.rotate(th);x.drawImage(lk,-.6*sp,-.4*sp,1.2*sp,.8*sp);x.restore();if(i%2===0)GP.push([px,py])}
+   // futógörgők a lánc belső oldalán
+   for(let i=0;i<NW;i++){rot(x,'wheel',xs[i],wy0+bob(i),.34,trk/.31);if(W.TRK)TRK.hub(x,xs[i],wy0+bob(i),.34)}
+   // hajtókerék (hátul) és vezetőkerék (elöl) feszítőrugóval
+   rot(x,'sprocket',xr,cyT,.54,trk/.45);if(W.TRK)TRK.hub(x,xr,cyT,.54);
+   x.strokeStyle=OL;x.lineWidth=.06;x.beginPath();for(let i=0;i<=10;i++){const qx=xf-.85+i*.06,qy=cyT+(i%2?.07:-.07);i?x.lineTo(qx,qy):x.moveTo(qx,qy)}x.stroke();x.strokeStyle='#b8432a';x.lineWidth=.03;x.stroke();
+   rot(x,'wheel',xf,cyT,.5,trk/.46);if(W.TRK)TRK.hub(x,xf,cyT,.5)});
+  if(W.TRK)try{TRK.glow(x,GP,o.ts)}catch(e){}
   x.restore();return true},
  boiler(x,o){draw(x,ART.boiler);
   // füst a kémény tetejéből

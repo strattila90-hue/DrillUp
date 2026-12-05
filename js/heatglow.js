@@ -4,7 +4,13 @@ const TOL=[420,760,1250,2100,3100,5000],cl=(v,a,b)=>Math.min(b,Math.max(a,v));
 const HGL={
  T(ry){try{const b=typeof lerp==='function'&&typeof TT!=='undefined'?lerp(TT,ry):0;return W.VOL&&typeof S!=='undefined'?VOL.tm(S.x,ry,b):b}catch(e){return 0}},
  // 0..1.2: mennyire izzik a páncél (jobb páncél = később kezd izzani)
+ // pillanatnyi érték (a környezet hője alapján) – a rajz a hőtehetetlenséges gs()-t használja
  g(ry,hl){const T=HGL.T(ry),tol=TOL[cl(hl|0,0,5)];return cl((T/tol-.38)/.62,0,1.2)},
+ // a páncél hőtehetetlensége: láva közelében gyorsan felizzik (~1 s), eltávolodva lassan hűl ki (~25 s, sárgásfehér → narancs → sötétvörös)
+ cur:0,lt:0,
+ gs(ry,hl){const t=(W.performance&&performance.now)?performance.now():Date.now(),tg=HGL.g(ry,hl);
+  if(t!==HGL.lt){const dt=HGL.lt?Math.min(.25,Math.max(0,(t-HGL.lt)/1e3)):1;HGL.lt=t;const k=tg>HGL.cur?1-Math.exp(-dt/1.1):1-Math.exp(-dt/(HGL.cur>.6?14:24));HGL.cur+=(tg-HGL.cur)*k;if(HGL.cur<.003)HGL.cur=0}
+  return HGL.cur},
  col(g,a){g=cl(g,0,1.2);const r=255,gg=Math.round(50+150*Math.min(1,g)*Math.min(1,g)+40*Math.max(0,g-1)),b=Math.round(10+130*Math.pow(Math.min(1,g),3));return `rgba(${r},${gg},${b},${a})`},
  // a gép saját méter-koordinátáiban, a páncélra (váz + dob) additívan
  hull(x,o){const g=o.g||0;if(g<=.02)return;const t=o.ts||0,pulse=1+.07*Math.sin(t/230)+.04*Math.sin(t/97),k=Math.min(1,g)*pulse;
