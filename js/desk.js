@@ -11,10 +11,11 @@ W.MODS=W.MODS||[];W.MODS.push('desk');
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
 const DESK={s:1,u:1,
  // a játéktér mérete alapján (CSS px); kis lépésekben kerekítve, hogy átméretezéskor ne „remegjen” a kép
- ds(w,h){if(!(w>0&&h>0))return 1;const v=cl(Math.min(w/1100,h/640),1,2.2);DESK.s=Math.round(v*20)/20;return DESK.s},
+ ds(w,h){if(!(w>0&&h>0))return 1;const v=cl(Math.min(w/1000,h/560),1,2.2),r=Math.round(v*20)/20;if(r!==DESK.s||!DESK._ds){DESK._ds=1;try{document.documentElement.style.setProperty('--dss',String(r))}catch(e){}}DESK.s=r;return DESK.s},
  pt(p){return p/(DESK.s||1)},
- uis(){try{const w=W.innerWidth||0,h=W.innerHeight||0;const v=Math.round(cl(Math.min(w/1180,h/760),1,1.9)*20)/20;
-  if(v!==DESK.u||!DESK._set){DESK.u=v;DESK._set=1;document.documentElement.style.setProperty('--uis',String(v));document.documentElement.classList.toggle('dsk',v>1.04)}}catch(e){}},
+ uis(){try{const w=W.innerWidth||0,h=W.innerHeight||0;const v=Math.round(cl(Math.min(w/1000,h/620),1,2)*20)/20;/* laptopon (1366×768) már ~1,25×, 1920×1080-on ~1,55× */
+  const g=Math.round(cl(Math.min(v,h/760),1,2)*20)/20;/* a jobb oldali műszeroszlop a magassághoz igazodik, hogy mind a 4 óra kiférjen */
+  if(v!==DESK.u||g!==DESK.g||!DESK._set){DESK.u=v;DESK.g=g;DESK._set=1;document.documentElement.style.setProperty('--uis',String(v));document.documentElement.style.setProperty('--uisG',String(g));document.documentElement.classList.toggle('dsk',v>1.04)}}catch(e){}},
  // ---- HAZA gomb ----
  el:null,
  want(){try{if(typeof S==='undefined'||(W.CIN&&CIN.on)||document.getElementById('mm'))return false;if(document.body.getAttribute('data-tab')&&document.body.getAttribute('data-tab')!=='0')return false;

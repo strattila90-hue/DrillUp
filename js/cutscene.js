@@ -51,7 +51,7 @@ const FX={
 };
 
 // ---------- a kisfilmek ----------
-const TT={cave:'ISMERETLEN ÜREG',anom:'ISMERETLEN JEL',hell:'A POKOL KAPUJA',burst:'⚠ KŐZETKITÖRÉS',ign:'💥 GÁZGYULLADÁS',water:'💧 VÍZBETÖRÉS'};
+const TT={cave:'ISMERETLEN ÜREG',anom:'ISMERETLEN JEL',hell:'A POKOL KAPUJA',burst:'⚠ KŐZETKITÖRÉS',ign:'💥 GÁZGYULLADÁS',water:'💧 VÍZBETÖRÉS',slow:'● LASSÍTOTT FELVÉTEL'};
 const SC={
  // ---- barlang / anomália: a fal megreped, áttörés, majd a lámpafény feltárja az üreget ----
  cave:{d:7,f(x,w,h,t,o){const dep=o.dep||0;
@@ -130,6 +130,30 @@ const SC={
    x.fillStyle='rgba(220,240,255,.7)';for(let i=0;i<16;i++){const ph=(u*.7+h1(i+95))%1;x.beginPath();x.arc((r.hx+K*.6)*h1(i+96),cy+K*2.4-ph*lv,1.5+h1(i)*2,0,7);x.fill()}}
   x.restore();x.fillStyle='rgba(20,80,160,.12)';x.fillRect(0,0,w,h)}}
 };
+// ---- lassított felvétel fúrás közben: a fúrófej közelről, 1/8-os sebességgel – forgács, szikra, por ----
+SC.slow={d:5.6,f(x,w,h,t,o){const sl=t/8,z=(1.55+Math.min(1,t/5)*.9)*CUT.pz(w,h);
+ x.save();const K0=Math.min(w/19,h/9.5);FX.cam(x,w,h,z,w*.66+K0*1.2,h*.52,.012*Math.sin(t*.7),.25);
+ const r=FX.tunnel(x,w,h,sl*3,{dep:o.dep||0,sp:sl*14,heat:.35});const K=r.K,hx=r.hx+K*.55,hy=r.cy;
+ CUT.once('slow',()=>{sfx('scr',.35,60,25,.7,1)});
+ // kőzetfal a fej előtt, repedésekkel
+ x.fillStyle='rgba(0,0,0,.25)';x.fillRect(hx+K*.15,hy-K*2.6,w,K*5.2);x.strokeStyle='rgba(0,0,0,.55)';x.lineWidth=1.4;
+ for(let i=0;i<7;i++){const a=(i/7-.5)*2.6+Math.sin(i*3.1)*.2,L=K*(1.2+h1(i+40)*2.2)*Math.min(1,t/2.5);x.beginPath();x.moveTo(hx+K*.2,hy+(h1(i+41)-.5)*K*2.4);x.lineTo(hx+K*.2+Math.cos(a)*L,hy+(h1(i+41)-.5)*K*2.4+Math.sin(a)*L);x.stroke()}
+ // izzó érintkezési pont
+ x.save();x.globalCompositeOperation='lighter';{const g=x.createRadialGradient(hx,hy,0,hx,hy,K*1.8);g.addColorStop(0,'rgba(255,210,120,.55)');g.addColorStop(1,'rgba(255,120,30,0)');x.fillStyle=g;x.fillRect(hx-K*2,hy-K*2,K*4,K*4)}
+ // szikrák: hosszú, lassan úszó csíkok
+ for(let i=0;i<26;i++){const u=((t*.16+h1(i+60))%1),a=Math.PI+(h1(i+61)-.5)*2.4,v=K*(3+h1(i+62)*5),px=hx+Math.cos(a)*v*u,py=hy+Math.sin(a)*v*u+K*1.2*u*u,L=K*.5;
+  x.strokeStyle=`rgba(255,${190+h1(i)*60|0},90,${(1-u)*.9})`;x.lineWidth=1.6;x.beginPath();x.moveTo(px,py);x.lineTo(px-Math.cos(a)*L,py-Math.sin(a)*L);x.stroke()}
+ x.restore();
+ // forgács: hullámokban kiszakadó kőzetdarabok (lassan forognak, lassan hullanak)
+ let rc1='#6b4a2a',rc2='#a07a4e';try{const L=layer(o.dep||0);rc1=L[4]||rc1;rc2=typeof mix==='function'?mix(rc1,'#ffffff',.35):rc2}catch(e){}
+ const rc3=typeof mix==='function'?mix(rc1,'#000000',.45):'#2a1c10';for(let k=0;k<5;k++){const u=((t*.2+k/5)%1)*1.5;FX.chunks(x,24,u,hx+K*.2,hy+(h1(k+80)-.5)*K*1.6,K*2.8,K*1.1,i=>i%3===0?rc2:i%3===1?rc1:rc3,K*.13,30+k*11)}
+ // por: lassan táguló felhők
+ for(let i=0;i<9;i++){const u=((t*.12+h1(i+90))%1);x.fillStyle=`rgba(150,125,95,${(1-u)*.22})`;x.beginPath();x.arc(hx-K*(.4+u*2.4)*h1(i+91),hy+(h1(i+92)-.5)*K*2*u,K*(.4+u*1.6),0,7);x.fill()}
+ x.restore();
+ // „kamera” keret: REC, 1/8×, időkód
+ const b=Math.round(h*.115);x.save();x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=2;const m=18,cl2=22;for(const[cx,cy,sx,sy]of[[m,b+m,1,1],[w-m,b+m,-1,1],[m,h-b-m,1,-1],[w-m,h-b-m,-1,-1]]){x.beginPath();x.moveTo(cx,cy+sy*cl2);x.lineTo(cx,cy);x.lineTo(cx+sx*cl2,cy);x.stroke()}
+ x.font='bold 13px ui-monospace,Menlo,monospace';x.textAlign='right';x.fillStyle=Math.sin(t*5)>0?'#ff3b2f':'rgba(255,59,47,.25)';x.beginPath();x.arc(w-m-104,b+m+22,5,0,7);x.fill();x.fillStyle='#fff';x.fillText('REC · 1/8×',w-m-8,b+m+27);
+ x.textAlign='left';x.fillStyle='rgba(255,255,255,.75)';const fr=Math.floor(t*240);x.fillText('00:00:'+String(Math.floor(fr/240*8)%60).padStart(2,'0')+':'+String(fr%240).padStart(3,'0'),m+8,h-b-m-8);x.restore()}};
 SC.anom=SC.cave;
 
 const CUT={gen:0,err:'',on:false,k:'',o:null,t0:0,el:null,cv:null,last:{},lastAny:0,snd:{},fx:FX,SC,TT,
@@ -137,10 +161,12 @@ const CUT={gen:0,err:'',on:false,k:'',o:null,t0:0,el:null,cv:null,last:{},lastAn
  enabled(){try{return !(S.set&&S.set.cut===0)}catch(e){return true}},
  once(k,f){if(CUT.snd[k])return;CUT.snd[k]=1;try{f()}catch(e){}},
  can(k){if(!SC[k]||CUT.on||typeof document==='undefined'||!document.body||!document.createElement)return false;if(!CUT.enabled())return false;if(W.INTRO&&INTRO.on)return false;
-  try{if(document.hidden||document.getElementById('mm'))return false}catch(e){return false}const n=Date.now();if(n-(CUT.last[k]||0)<90000||n-CUT.lastAny<15000)return false;return true},
+  try{if(document.hidden||document.getElementById('mm'))return false}catch(e){return false}const n=Date.now(),cd=CUT.CD[k]||90000;if(n-(CUT.last[k]||0)<cd||n-CUT.lastAny<15000)return false;if(CUT.first[k]&&n-CUT.first[k]<cd)return false;return true},
+ // jelenetenkénti várakozási idő: a vízbetörés-film ritkán (a veszély maga ettől még megtörténik), a lassított fúrás 6 percenként legfeljebb
+ CD:{water:900000,ign:300000,burst:300000,slow:360000},first:{},
  // a szimuláció szüneteltetése: a sim() a kisfilm alatt csak az órát lépteti (S.t), így utána nem „pótol" időt
  hold(){try{const o=W.sim;if(typeof o!=='function'||o._cut)return;const nw=function(){if(CUT.on){try{S.t=Date.now()}catch(e){}return}return o.apply(this,arguments)};nw._cut=1;W.sim=nw}catch(e){}},
- play(k,o){if(!CUT.can(k))return false;CUT.hold();const n=Date.now();CUT.last[k]=n;CUT.lastAny=n;CUT.on=true;CUT.k=k;CUT.o=Object.assign({dep:(typeof S!=='undefined'?S.depth||0:0)},o||{});CUT.snd={};CUT.t0=performance.now();
+ play(k,o){if(!CUT.can(k))return false;CUT.hold();const n=Date.now();CUT.last[k]=n;if(!CUT.first[k])CUT.first[k]=n;CUT.lastAny=n;CUT.on=true;CUT.k=k;CUT.o=Object.assign({dep:(typeof S!=='undefined'?S.depth||0:0)},o||{});CUT.snd={};CUT.t0=performance.now();
   const el=document.createElement('div');el.id='cutOv';el.innerHTML='<canvas id="cutCv"></canvas><div id="cutSub"></div><button id="cutSkip" aria-label="Kihagyás">⏭</button>';document.body.appendChild(el);CUT.el=el;CUT.cv=el.querySelector('canvas');
   el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(performance.now()-CUT.t0>400)CUT.end()});
   const sub=el.querySelector('#cutSub');if(sub){sub.textContent=L(CUT.o.txt||'');setTimeout(()=>{try{sub.classList.add('in')}catch(e){}},SC[k]===SC.cave||k==='hell'?1900:900)}
@@ -163,6 +189,9 @@ W.CUT=CUT;
 if(W.on){
  on('gm.burst',()=>{try{CUT.play('burst',{txt:'Kőzetkitörés! A feszültség alatt álló kőzet berobbant a járatba – a páncél sérült.'})}catch(e){}});
  on('drv.ign',()=>{try{CUT.play('ign',{txt:'Gázgyulladás! A metán berobbant, a láng végigcsapott a járaton.'})}catch(e){}});
+ {let li=-1,dt0=0;const LINES=['Lassított felvétel: a vágóélek egyenként harapnak a kőzetbe.','Ezredmásodpercek alatt: a forgács szétrepül, a szikrák kihunynak.','Közelről: a fúrófej minden fordulattal csak milliméternyit halad.','Így még sosem láttad: a kőzet porrá őrlődik a vágóélek alatt.'];let ln=0;
+  on('frame',dt=>{try{if(typeof S==='undefined'||CUT.on)return;if(S.mode!=='drill'||S.st==='idle'||!(S.depth>8)){dt0=0;return}dt0+=+dt||0;let l=-1;try{l=LY.indexOf(layer(S.depth))}catch(e){}
+   const nl=li>=0&&l!==li;li=l;if((nl||dt0>300)&&CUT.can('slow')){dt0=0;CUT.play('slow',{txt:LINES[ln++%LINES.length],dep:S.depth})}}catch(e){}})}
  on('drv.water',()=>{try{CUT.play('water',{txt:'Vízbetörés! Egy víztartó réteg tört át a falon – szivattyúzz, vagy húzódj vissza.'})}catch(e){}});
 }
 })(typeof window!=='undefined'?window:globalThis);

@@ -57,6 +57,8 @@ const CAV={T,cache:new Map(),
    try{toast(t.ic+' '+t.n+'! +'+ft(rw))}catch(e){}
    try{if(W.CUT)CUT.play(c.t==='hell'?'hell':'cave',{t:c.t,n:t.n,ic:t.ic,txt:t.t,dep:c.d})}catch(e){}}},
  count(){return Object.keys(CAV.found()).length},
+ // a gép egy üreg belsejében vagy a peremén (pl. a mennyezetnél) van-e
+ edge(x,d){if(!(d>3))return false;for(const c of CAV.near(x-3,x+3,d-3,d+3)){const a=(x-c.x)/c.rx,b=(d-c.d)/c.ry;if(a*a+b*b<1.12)return true}return false},
  // szabad tér az üregben a haladási irányban (m): az üregben a gép nem fúr, hanem áthalad (gyorsabb, kevesebb üzemanyag, nincs hozam)
  ahead(x,d,dx,dd){if(!(d>3))return 0;const L=CAV.near(x-3,x+3,d-3,d+3).filter(c=>CAV.inside(c,x,d));if(!L.length)return 0;const c=L[0];let s=0;
   while(s<240){const n=s+.5;if(!CAV.inside(c,x+dx*n,d+dd*n))break;s=n}return s},
