@@ -413,5 +413,5 @@ if(W.on){on('world.back',V=>{try{RIG.world(V)}catch(e){DBG.err='rig: '+(e.messag
  on('world.front',V=>{RIG.vis=V.Ys>-120&&V.Ys<V.h+60&&!(W.CIN&&CIN.on);try{if(RIG.vis&&!document.getElementById('rgBtn')){const st=document.getElementById('stage');if(st&&document.createElement){const b=document.createElement('button');b.id='rgBtn';b.setAttribute('aria-label','SG-3 fúróállomás');b.textContent='🗼';b.onpointerdown=e=>{e.preventDefault();e.stopPropagation();RIG.open()};st.appendChild(b)}}}catch(e){}})}
 if(typeof document!=='undefined'&&document.addEventListener){let dn=null;document.addEventListener('pointerdown',e=>{dn=e.target&&e.target.id==='cv'?{x:e.clientX,y:e.clientY,t:Date.now()}:null},true);
  document.addEventListener('pointerup',e=>{if(!dn||!e.target||e.target.id!=='cv'||!RIG.hit)return;const d=dn;dn=null;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>9||Date.now()-d.t>600)return;if(W.ZM&&(ZM.t>1||ZM.z>1.02))return;
-  const r=e.target.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,H=RIG.hit;if(px>=H.x&&px<=H.x+H.w&&py>=H.y&&py<=H.y+H.h)RIG.open()},true)}
+  const r=e.target.getBoundingClientRect(),px=(window.DESK?DESK.pt(e.clientX-r.left):e.clientX-r.left),py=(window.DESK?DESK.pt(e.clientY-r.top):e.clientY-r.top),H=RIG.hit;if(px>=H.x&&px<=H.x+H.w&&py>=H.y&&py<=H.y+H.h)RIG.open()},true)}
 })(typeof window!=='undefined'?window:globalThis);

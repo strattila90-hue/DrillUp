@@ -9,7 +9,7 @@ const CIN={on:false,k:0,cap:null,capT:0,hint:0,vg:null,vgW:0,vgH:0,vgS:0,gr:null
  rl(){return typeof S!=='undefined'&&S.set&&S.set.rl===0?0:1},
  enter(){if(CIN.on)return;CIN.on=true;CIN.t0=Date.now();CIN.hint=1;if(document.body&&document.body.classList)document.body.classList.add('cin');try{STO.close();SRF.close()}catch(e){}
   try{if(document.documentElement&&document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}},
- exit(){if(!CIN.on)return;CIN.on=false;CIN.lec=false;CIN.cap=null;if(document.body&&document.body.classList)document.body.classList.remove('cin');if(W.ZM){ZM.t=1;ZM.ox=ZM.oy=0}
+ exit(){if(!CIN.on)return;CIN.on=false;CIN.lec=false;CIN.cap=null;if(document.body&&document.body.classList)document.body.classList.remove('cin');if(W.ZM){ZM.t=1;ZM.ox=ZM.oy=0;ZM.fc=0;ZM.dx=ZM.dy=0}
   try{if(document.fullscreenElement&&document.exitFullscreen&&!(W.FS&&FS.want()))document.exitFullscreen().catch(()=>{})}catch(e){}},
  dur(e){return e.dur||Math.min(22,9+e.s.length*.045)},
  caption(e){CIN.cap=e;CIN.capT=0;if(W.STO&&e.id)STO.cur=e},
@@ -17,8 +17,8 @@ const CIN={on:false,k:0,cap:null,capT:0,hint:0,vg:null,vgW:0,vgH:0,vgS:0,gr:null
   const b=document.createElement('button');b.id='cinBtn';b.setAttribute('aria-label','Cinematic mód');b.textContent='🎬';b.onpointerdown=e=>{e.preventDefault();e.stopPropagation();CIN.enter()};st.appendChild(b)},
  step(dt){CIN.bt+=dt;if(CIN.bt>.6){CIN.bt=0;CIN.btn()}
   CIN.k+=((CIN.on?1:0)-CIN.k)*Math.min(1,dt*2.5);
-  if(CIN.on){const t=(Date.now()-CIN.t0)/1000;if(CIN.lec&&W.ZM&&CIN.cap&&CIN.cap.f){const f=CIN.cap.f,k=Math.min(1,dt*1.6);ZM.t=f[2];ZM.ox+=((f[0])-(ZM.ox||0))*k;ZM.oy+=((f[1])-(ZM.oy||0))*k}
-   else if(W.ZM&&!(W.NAT&&NAT.reduced&&NAT.reduced())){ZM.t=1.3+.3*Math.sin(t/11)+.08*Math.sin(t/4.3);ZM.ox=Math.sin(t/7.7)*26;ZM.oy=Math.cos(t/9.3)*10}
+  if(CIN.on){const t=(Date.now()-CIN.t0)/1000;if(CIN.lec&&W.ZM&&CIN.cap&&CIN.cap.f){const f=CIN.cap.f,k=Math.min(1,dt*1.6);ZM.fc=0;ZM.t=f[2];ZM.ox+=((f[0])-(ZM.ox||0))*k;ZM.oy+=((f[1])-(ZM.oy||0))*k}
+   else if(W.ZM){const rm=W.NAT&&NAT.reduced&&NAT.reduced();ZM.fc=1;ZM.t=rm?1.8:1.75+.2*Math.sin(t/13)+.05*Math.sin(t/4.3);ZM.ox=0;ZM.oy=0;ZM.dx=rm?0:Math.sin(t/7.7)*14;ZM.dy=rm?0:Math.cos(t/9.3)*7}/* a kamera a vezetőfülkére közelít, lassú, kézikamerás lebegéssel */
    if(CIN.cap){CIN.capT+=dt;if(CIN.capT>CIN.dur(CIN.cap)){CIN.cap=null;if(W.STO&&STO.cur&&STO.cur.id)STO.cur=null}}
    if(CIN.hint>0)CIN.hint=Math.max(0,CIN.hint-dt/5)}},
  vgC(w,h,s){if(CIN.vg&&CIN.vgW===w&&CIN.vgH===h&&CIN.vgS===s)return CIN.vg;const c=CIN.vg||(CIN.vg=document.createElement('canvas'));c.width=Math.max(2,w>>1);c.height=Math.max(2,h>>1);const g=c.getContext('2d'),r=g.createRadialGradient(c.width/2,c.height/2,Math.min(c.width,c.height)*.28,c.width/2,c.height/2,Math.hypot(c.width,c.height)*.55);r.addColorStop(0,'rgba(0,0,0,0)');r.addColorStop(1,`rgba(0,0,0,${s})`);g.fillStyle=r;g.fillRect(0,0,c.width,c.height);CIN.vgW=w;CIN.vgH=h;CIN.vgS=s;return c},
