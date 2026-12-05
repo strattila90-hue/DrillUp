@@ -315,7 +315,7 @@ function cloud(c,d,col,hi,sh){const x=c.getContext('2d');x.setTransform(d,0,0,d,
 // ---------- a jelenet ----------
 const DG={t:0,ph:0,pp:0,sp:0,bph:0,cph:0,fs:0,L1:null,L2:null,k1:'',k2:'',CL:null,
  paint(dt){const cv=$('#dpc');if(!cv||!cv.getContext)return;const w=cv.clientWidth|0,h=cv.clientHeight|0;if(w<20||h<20)return;
-  const d=W.Gov&&Gov.dpr?Gov.dpr(W.devicePixelRatio||1):1;if(cv.width!==(w*d|0)){cv.width=w*d|0;cv.height=h*d|0}
+  let d=W.Gov&&Gov.dpr?Gov.dpr(W.devicePixelRatio||1):1;try{const rr=cv.getBoundingClientRect();if(rr.width>w+1)d*=Math.min(2,rr.width/w)}catch(e){}/* CSS zoom (nagy kijelző): éles kép */if(cv.width!==(w*d|0)){cv.width=w*d|0;cv.height=h*d|0}
   const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);dt=Math.min(dt||.016,.1);const t=DG.t+=dt,job=!!DEP.job,lowq=W.Gov&&Gov.q===0,u=Math.max(.75,Math.min(1.3,w/390));
   // a játék órája = a valós helyi idő (ugyanaz, mint a fúrónézetben): nappal/éjjel, napkelte/napnyugta
   const now=new Date(),hr=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600,el=Math.sin((hr-6)/12*Math.PI),dk=1-Math.max(0,Math.min(1,el*3+.35)),twil=Math.max(0,1-Math.abs(el)*2.6);

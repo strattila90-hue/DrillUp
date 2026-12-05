@@ -65,6 +65,14 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.71
+- **Fúrófejek a Műhelyben:** újrarajzolt, élethű fúrófej-képek (görgős kúpos, PDC, hibrid, impregnált, szuperkemény) – álló helyzet, csatlakozó menet felül, vágószerkezet alul.
+- **Hamuúr:** a hegynél most minden alkalommal más mondatot mond (70 féle, a nagy fantasy-filmek híres jeleneteire utaló, saját szövegek), szövegbuborékban és a naplóban.
+- **Lávató:** a lávatóban, a lávacsatornában és a pokol-barlangban is lehet fúrni (megfelelő páncél kell), külön látvánnyal és ritka vulkáni leletekkel.
+- **Barlang:** a barlangban felfelé haladva a gép a barlangban marad (a mennyezetnél megáll), nem rántja fel a csörlő a felszínre; a felszínre a ⌂ HAZA gomb visz.
+- **Vízbetörés-animáció ritkábban;** helyette időnként lassított felvétel a fúrásról (rétegváltáskor).
+- **Laptop / nagy kijelző:** a többi fül (Műhely, Raktár, Depó, Tudás, Menü) gombjai és tartalma is nagyobb, a műszeroszlop és a kazánpanel együtt nő a képernyővel, éles depó-rajz.
+
 ## v5.70
 - **Billentyűzetes irányítás számítógépen:** W / ↑ = fel, S / ↓ = fúrás, A / ← és D / → = oldalra fúrás, a felszínen haladás. Röviden lenyomva reteszel (megy tovább, újra lenyomva megáll), nyomva tartva csak addig megy, amíg nyomod. Szóköz / X = állj, H = haza. Az irányváltókar képe együtt mozog.
 

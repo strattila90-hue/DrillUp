@@ -141,7 +141,7 @@ const DEP={job:false,jobT:0,ph:0,tk:0,uiT:0,warned:false,BLD,
  // ---------- rajz: a depó nézet vászna ----------
  paint(dt){
   const cv=$('#dpc');if(!cv||!cv.getContext)return;const w=cv.clientWidth|0,h=cv.clientHeight|0;if(w<20||h<20)return;
-  const d=W.Gov&&W.Gov.dpr?W.Gov.dpr(W.devicePixelRatio||1):Math.min(W.devicePixelRatio||1,1.5);if(cv.width!==(w*d|0)){cv.width=w*d|0;cv.height=h*d|0}
+  let d=W.Gov&&W.Gov.dpr?W.Gov.dpr(W.devicePixelRatio||1):Math.min(W.devicePixelRatio||1,1.5);try{const rr=cv.getBoundingClientRect();if(rr.width>w+1)d*=Math.min(2,rr.width/w)}catch(e){}if(cv.width!==(w*d|0)){cv.width=w*d|0;cv.height=h*d|0}
   const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);
   const t=DEP.tt=(DEP.tt||0)+(dt||.016),lowq=W.Gov&&W.Gov.q===0,job=!!DEP.job;
   // ég: lassú napszak-váltás, nap/hold, felhők, madarak

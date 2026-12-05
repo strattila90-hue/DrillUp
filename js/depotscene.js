@@ -190,7 +190,7 @@ DX.over=function(x,E){
 DX.post=function(x,E){DX.under(x,E);DX.over(x,E)};
 DX.hit=function(px,py){let best=null;for(const r of DX.hits){if(px>=r.x&&px<=r.x+r.w&&py>=r.y&&py<=r.y+r.h&&(!best||r.z>best.z))best=r}return best&&best.k};
 // koppintás a vászonra
-document.addEventListener('click',e=>{const c=e.target;if(!c||c.id!=='dpc')return;const r=c.getBoundingClientRect(),k=DX.hit(e.clientX-r.left,e.clientY-r.top);if(k)DX.open(k)},false);
+document.addEventListener('click',e=>{const c=e.target;if(!c||c.id!=='dpc')return;const r=c.getBoundingClientRect(),zx=(c.clientWidth||r.width)/(r.width||1),zy=(c.clientHeight||r.height)/(r.height||1),k=DX.hit((e.clientX-r.left)*zx,(e.clientY-r.top)*zy);/* CSS zoom (nagy kijelző) mellett is a rajz koordinátája */if(k)DX.open(k)},false);
 
 // ---------- fejlesztő felület: látható csempesor + előugró ablak ----------
 function tile(k){const l=DEP.lvl(k),B=DEP.BLD[k],p=price(k),can=DEP.gain(k),ok=can&&S.cash>=p;

@@ -525,7 +525,7 @@ body.rgOn #tutBox,body.rgOn #toast,body.rgOn #srfCard{display:none!important}
 body.cin .kzw{display:none!important}
 
 .kzw.cmp .kzb canvas,.kzw.cmp .kzs{display:none}.kzw.cmp .kzb{padding:4px 8px 3px}.kzw.cmp .kzf{margin-bottom:2px}
-#stage.kzR #cinBtn{left:178px!important}#stage.kzR #pnBtn{left:224px!important}
+#stage.kzR #cinBtn,#stage.kzR #pnBtn,#stage.kzR #rgBtn,#stage.kzR #lgBtn,#stage.kzR #lecBtn{transform:translateX(var(--kzs,170px))}
 
 /* ===== v5.52: teljesítmény – a mozgó játékkép fölött nincs elmosott háttér (telefonon képkockánként újraszámolná) ===== */
 #stage *,#toast,#stoCard,#srfCard,#awCard{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -724,10 +724,12 @@ body.cin #mmap{display:none!important}
 #introSub.hi{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 2.4%)}
 
 /* ===== v5.69 nagy kijelző: a kezelőfelület az ablakmérettel együtt nő (--uis, desk.js); kezdőbarát HAZA gomb ===== */
-html.dsk .dock.hudB,html.dsk .gauges.hudR,html.dsk #cinBtn,html.dsk #pnBtn,html.dsk #rgBtn,html.dsk #lecBtn,html.dsk .stmb,html.dsk #mmap,html.dsk #homeBig,
+#stage .kzw{zoom:var(--dss,1)}
+html.dsk .gauges.hudR{zoom:var(--uisG,1);top:clamp(96px,16%,150px)}
+html.dsk .dock.hudB,html.dsk #cinBtn,html.dsk #pnBtn,html.dsk #rgBtn,html.dsk #lecBtn,html.dsk .stmb,html.dsk #mmap,html.dsk #homeBig,
 html.dsk #top,html.dsk #nv,html.dsk #toast,html.dsk #srfCard,html.dsk #stoCard,html.dsk #cxCard,html.dsk #natDlg{zoom:var(--uis,1)}
-html.dsk #v:not(.dr){font-size:calc(15px * var(--uis,1))}
-html.dsk #v:not(.dr)>*{max-width:1100px;margin-left:auto;margin-right:auto}
+/* v5.70: a többi fül (Műhely, Raktár, Depó, Tudás, Menü) teljes tartalma nagyítva – gombok, fülek, kártyák, ábrák együtt */
+html.dsk #v:not(.dr)>*{zoom:var(--uis,1);max-width:1100px;margin-left:auto;margin-right:auto}
 html.dsk #mm.v2 .in{zoom:var(--uis,1);max-width:560px}
 #homeBig{position:absolute;right:62px;bottom:calc(var(--hb,0px) + 14px);z-index:7;display:flex;align-items:center;gap:10px;min-width:150px;min-height:58px;padding:8px 16px 8px 10px;
  border-radius:14px;border:2px solid #7fd36a;background:linear-gradient(#2f4a2a,#16261a);color:#eaffdf;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
