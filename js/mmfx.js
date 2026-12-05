@@ -117,7 +117,7 @@ function hero3(c,ts){const dp=Math.min(1.5,DPR()),w=c.clientWidth,h=c.clientHeig
  x.fillStyle='#e8a040';x.fillRect(K.x+K.w*.12,K.y+K.h*.12,K.w*(.2+.06*Math.sin(t*.8)),K.h*.025);
  // botkormány: a gömb a gyűrűben billeg
  const jx=K.x+K.w*.33,jy=K.y+K.h*.45,jr=Math.min(K.w*.12,K.h*.32),ox=Math.sin(t*.7)*jr*.18,oy=Math.cos(t*.9)*jr*.12;const bg=x.createRadialGradient(jx+ox-jr*.1,jy+oy-jr*.1,0,jx+ox,jy+oy,jr*.32);bg.addColorStop(0,'#ffe9a0');bg.addColorStop(1,'#6a5014');x.fillStyle=bg;x.beginPath();x.arc(jx+ox,jy+oy,jr*.3,0,TAU);x.fill();
- crew(x,L,w,h,t);x.restore();
+ crew(x,L,w,h,t);x.restore();if(W.HFX&&HFX.cab)HFX.cab(x,w,h,t,L.S);
  // képernyők fénye a fülkében, vignetta
  const sg=x.createRadialGradient(L.S.x+L.S.w/2,L.S.y+L.S.h/2,0,L.S.x+L.S.w/2,L.S.y+L.S.h/2,L.S.w*.7);sg.addColorStop(0,`rgba(95,232,224,${(.05+.02*Math.sin(t*2)).toFixed(3)})`);sg.addColorStop(1,'rgba(95,232,224,0)');x.fillStyle=sg;x.fillRect(0,0,w,h);
  const vg=x.createRadialGradient(w*.5,h*.45,Math.min(w,h)*.3,w*.5,h*.5,Math.max(w,h)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(2,8,9,.65)');x.fillStyle=vg;x.fillRect(0,0,w,h);
