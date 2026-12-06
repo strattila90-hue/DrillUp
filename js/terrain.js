@@ -14,6 +14,8 @@ const TER={n:0,
   // kiért: a gép a terep felszínére kerül, a viszonyítási szint a terephez igazodik
   const d0=S.depth,x=S.x;S.depth=0;HILL.e0=HILL.E(x);S.e0=+HILL.e0.toFixed(3);HILL._fz=false;TER.n++;
   try{if(W.NET){NET.trail('U',d0);if(Array.isArray(S.tn)&&d0>.2)S.tn.push([+x.toFixed(2),+d0.toFixed(2),+x.toFixed(2),0])}}catch(e){}
+  // a hazaút innen a felszínen vezet a bázisig (nem vissza a bejárt járatokon)
+  try{if(W.WIN)WIN.trail()}catch(e){}
   try{msg('⛰ A járat kiért a felszínre – a gép innen a terepen halad tovább.')}catch(e){}
   return true}};
 W.TER=TER;

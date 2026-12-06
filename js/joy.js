@@ -1,13 +1,20 @@
 /* Drill Up – szegecselt sárgaréz talpú, fekete gömbfejű irányváltókar (joystick-logika) a mozgáshoz (a négy iránygomb és az ÁLLJ helyett).
    Húzd a gombot: az uralkodó irányba (▲▼◀▶) indul a gép. Elengedve visszaugrik középre és megáll –
    kivéve, ha végállásba (ütközésig) tolod: ott marad (reteszel), a gép megy tovább. A gomb megérintése: állj, középre.
-   Ha a gép magától megáll (üzemanyag, kemény kőzet, megtelt raktár…), a reteszelt gomb is visszaáll. */
+   Ha a gép magától megáll (üzemanyag, kemény kőzet, megtelt raktár…), a reteszelt gomb is visszaáll.
+   Arányos (skálázható) sebesség: amíg húzod, a kitérés szabja a sebességet – kis kitérés = lassú, pontos haladás (12%),
+   a végállás = teljes sebesség. A gombon a pillanatnyi fokozat (%) látszik. Billentyűzeten a Shift + irány = lassú menet (25%). */
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('joy');
 const DIRS={U:[0,-1],D:[0,1],L:[-1,0],R:[1,0]},COL={U:'#4fd0ff',D:'#ff9a1a',L:'#7cff6a',R:'#7cff6a'};
-const JOY={dir:null,lat:false,drag:null,
- ui(){return`<div class="joy lev" id="joy" role="application" aria-label="Irányváltókar: húzd az irányba; végállásban marad">
+const JOY={dir:null,lat:false,drag:null,thr:1,MIN:.12,
+ // fokozat (0..1) a kitérésből: a holtjáték (35%) fölött lineárisan MIN..1, a végállás közelében teljes
+ thrOf(f){return f>=.92?1:Math.max(JOY.MIN,Math.min(1,JOY.MIN+(1-JOY.MIN)*(f-.35)/(.92-.35)))},
+ // a szimuláció sebesség-szorzója: csak a kar által húzott irányban (a ⌂ hazaút és a csörlő mindig teljes)
+ k(){try{if(typeof S==='undefined'||S.st==='H'||S.st==='idle')return 1;if(JOY.drag&&JOY.drag.moved&&JOY.dir===S.st&&!JOY.lat)return JOY.thr;if(W.KB&&KB.slow&&KB.last&&KB.last.st===S.st)return KB.SLOW||.25}catch(e){}return 1},
+ lbl(t){const k=document.getElementById('joyK'),s=k&&k.querySelector('span');if(s)s.textContent=t==null?'':t}, 
+ ui(){return`<div class="joy lev" id="joy" role="application" aria-label="Irányváltókar: húzd az irányba; a kitérés a sebesség, végállásban marad">
   <svg class="jS" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="jRod" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe09a"/><stop offset=".45" stop-color="#b07f2c"/><stop offset="1" stop-color="#4a3208"/></linearGradient>
    <radialGradient id="jBoss" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="#ffe3a0"/><stop offset=".55" stop-color="#9c6e24"/><stop offset="1" stop-color="#3a2608"/></radialGradient></defs>
    <circle cx="50" cy="50" r="10" fill="url(#jBoss)" stroke="#170e07" stroke-width="1.5"/><circle cx="46" cy="46" r="2.2" fill="#fff4d0" opacity=".6"/>
@@ -19,7 +26,7 @@ const JOY={dir:null,lat:false,drag:null,
   // a kar rúdja a középső csapágytól a fogantyúig (SVG, 0..100 egység)
   try{const w=JOY.w||(JOY.w=j.getBoundingClientRect().width)||126,ux=50+dx*100/w,uy=50+dy*100/w;for(const id of['joyR','joyRo','joyRh']){const l=document.getElementById(id);if(l){l.setAttribute('x2',ux.toFixed(1));l.setAttribute('y2',uy.toFixed(1))}}}catch(_){}
   for(const d in DIRS){const a=j.querySelector('.j'+d);if(a)a.classList.toggle('on',JOY.dir===d)}},
- center(){JOY.dir=null;JOY.lat=false;JOY.put(0,0,false)},
+ center(){JOY.dir=null;JOY.lat=false;JOY.thr=1;JOY.put(0,0,false);JOY.lbl(null)},
  go(d){if(d===JOY.dir)return;JOY.dir=d;try{if(d)go(d);else stp()}catch(e){}},
  down(e){const j=JOY.el();if(!j)return;e.preventDefault();e.stopPropagation();const r=j.getBoundingClientRect();
   JOY.w=r.width;JOY.drag={cx:r.left+r.width/2,cy:r.top+r.height/2,R:r.width*.34,id:e.pointerId,t:Date.now(),moved:false,was:JOY.lat,sx:e.clientX,sy:e.clientY};try{j.setPointerCapture(e.pointerId)}catch(_){}
@@ -30,11 +37,11 @@ const JOY={dir:null,lat:false,drag:null,
   if(f<.35){JOY.put(dx,dy,false);if(!g.was)JOY.go(null);return}
   const d=Math.abs(dx)>Math.abs(dy)?(dx>0?'R':'L'):(dy>0?'D':'U');g.was=false;JOY.lat=false;
   // a gomb a választott tengelyre ugrik (egyértelmű irány)
-  const v=DIRS[d],s=Math.min(g.R,m);JOY.go(d);JOY.put(v[0]*s,v[1]*s,f>=.92);g.f=f},
+  const v=DIRS[d],s=Math.min(g.R,m);JOY.thr=JOY.thrOf(f);JOY.go(d);JOY.put(v[0]*s,v[1]*s,f>=.92);g.f=f;JOY.lbl(JOY.thr>=1?'':Math.round(JOY.thr*100)+'%')},
  up(e){const g=JOY.drag;if(!g||e.pointerId!==g.id)return;JOY.drag=null;
   // érintés mozgás nélkül: állj
   if(!g.moved&&Date.now()-g.t<350){JOY.go(null);return JOY.center()}
-  if(JOY.dir&&(g.f||0)>=.92){JOY.lat=true;const v=DIRS[JOY.dir];JOY.put(v[0]*g.R,v[1]*g.R,true);try{beep(520,.04,.05,'square')}catch(_){}}
+  if(JOY.dir&&(g.f||0)>=.92){JOY.lat=true;JOY.thr=1;JOY.lbl(null);const v=DIRS[JOY.dir];JOY.put(v[0]*g.R,v[1]*g.R,true);try{beep(520,.04,.05,'square')}catch(_){}}
   else{JOY.go(null);JOY.center()}}};
 W.JOY=JOY;
 if(typeof document!=='undefined'&&document.addEventListener){

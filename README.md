@@ -65,6 +65,15 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.74
+- **Proportional control lever:** while you drag, the deflection sets the speed – a small push = slow, precise movement (from 12%), the end stop = full speed (latches). The knob shows the current setting (%). On keyboard, Shift + direction = slow mode (25%).
+- **Climbing hills:** above the traction limit the machine no longer stalls or slides back, it slowly crawls up (a better drive makes it faster) – even the starter machine reaches the top of the steepest slope.
+- **Return-home fix:** when a tunnel breaks out onto a hillside, ⌂ HOME now drives back to base over the surface instead of leading the machine back through the old tunnels.
+- **Centred views:** the Depot centres on its scene, the Workshop centres the selected part's details, the upgrade sheet opens in the middle of the screen – no scrolling needed. Background refreshes no longer move the view.
+- **Fall brake on/off slider switch** (tap or B key): OFF = fast free fall up to a terminal speed that grows with the square root of the mass (starter ~40 m/s, heavy machines up to 160 m/s; the brake assist slows down before the floor), ON = the struts brake and lock the machine in the shaft.
+- **Hull-mounted parts move with the hull:** the O₂ bottle, brake struts, generator, hydraulics etc. now use the hull's exact transform (shake, tilt, vibration, turning) and the generator tilts with the machine; the hull's constant gradients are cached (no new objects per frame).
+- **Water inrush:** no cutscene any more – just a horizontal notification strip; the game keeps running.
+
 ## v5.73
 - The tunnel end now follows the drill-head dome (no more flat, horizontally cut face in front of the bit): rounded, cracked rim with spalling chunks – in the game and in the menu.
 - Armoured hull redesign: bevelled armour plates, rivet rows, welded seams, inspection hatch, ladder, hydraulic hose, serial plate, edge chipping, rust streaks, depth-dependent mud, dents and scorch marks when damaged; every armour tier now visibly tougher (ribs, gussets, denser rivets, metallic sheen on the top tiers). Cheap path on low quality.

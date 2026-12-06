@@ -5,9 +5,9 @@
 W.MODS=W.MODS||[];W.MODS.push('blueprint');
 const X=m=>326+24*m,Y=m=>124+24*m;
 const BP={sel:'d',sub:'g',parts:[],extras:[],
- tab(s){BP.sub=s;view()},
+ tab(s){BP.sub=s;if(W.FOC)FOC.ask('top');view()},
  register(p){BP.parts.push(p)},
- pick(k){BP.sel=k;view()},
+ pick(k){BP.sel=k;if(W.FOC)FOC.ask('.bpd');view()},
  buy(){buy(BP.sel)},
  pct(p){const t=p.t();return Math.round(S.u[p.k]/(t.length-1)*100)}};
 W.BP=BP;

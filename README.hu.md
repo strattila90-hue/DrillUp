@@ -65,6 +65,15 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.74
+- **Arányos irányítókar:** amíg húzod, a kitérés szabja a sebességet – kis kitérés = lassú, pontos haladás (12%-tól), végállás = teljes sebesség (reteszel). A gombon a pillanatnyi fokozat (%) látszik. Billentyűzeten Shift + irány = lassú menet (25%).
+- **Dombon felhaladás:** a tapadási határ fölött a gép már nem akad el és nem csúszik vissza, hanem lassan felkúszik (a meghajtás fejlesztése gyorsítja) – az alapgép is feljut a legmeredekebb emelkedőn.
+- **Hazatérés javítás:** ha a járat a domboldalon kiért a felszínre, a ⌂ HAZA most a felszínen visz a bázisra, nem vezeti vissza a gépet a régi, bejárt járatokon.
+- **Középre igazított nézetek:** a Depó a jelenetre áll középre, a Műhelyben a kiválasztott alkatrész részletei kerülnek középre, a fejlesztő ablak a képernyő közepén nyílik – nem kell görgetni. A háttérfrissítések nem ugráltatják a nézetet.
+- **Zuhanófék csúszkás be/ki kapcsolóval** (koppintás vagy B billentyű): KI = gyors szabadesés a tömeg gyökével arányos végsebességig (alapgép ~40 m/s, nehéz gépek 160 m/s-ig; a fékasszisztens a talaj előtt lassít), BE = a karok lefékezik és rögzítik a gépet az aknában.
+- **A géptest rátétei együtt mozognak a testtel:** az O₂-palack, fékkarok, generátor, hidraulika stb. a test pontos transzformációját használják (rázkódás, dőlés, rezgés, fordulás), a generátor a géppel együtt dől; a test állandó gradiensei gyorsítótárból jönnek (nem jön létre képkockánként új objektum).
+- **Vízbetörés:** kisfilm helyett csak egy vízszintes értesítő sáv jelenik meg, a játék megy tovább.
+
 ## v5.73
 - A járat vége a fúrófej kupolájának alakját követi (nincs többé lapos, vízszintesen elvágott homlokfal a fej előtt): lekerekített, repedezett perem leváló kőzetdarabokkal – a játékban és a menüben is.
 - Páncéltest újratervezése: élezett páncéllemezek, szegecssorok, hegesztési varratok, ellenőrzőnyílás, létra, hidraulikatömlő, gyártási tábla, lepattogzott élek, rozsdacsíkok, a mélységgel növő sár, sérüléskor horpadások és égésnyom; minden páncélszint láthatóan erősebb (bordák, sarokerősítések, sűrűbb szegecselés, fémes csillogás a felső szinteken). Alacsony minőségen egyszerűsített rajz.
