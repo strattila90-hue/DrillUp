@@ -65,6 +65,9 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.75
+- **Convex machine:** the whole hull gets cylindrical light and shade – a specular highlight on top, soft shadow towards the underside and both ends – so plates, displays, windows and tanks all follow the same curved surface and tilt/turn with the machine. It only touches the machine's own pixels (the background is not tinted), gradients are cached; skipped on the lowest graphics level.
+
 ## v5.74
 - **Proportional control lever:** while you drag, the deflection sets the speed – a small push = slow, precise movement (from 12%), the end stop = full speed (latches). The knob shows the current setting (%). On keyboard, Shift + direction = slow mode (25%).
 - **Climbing hills:** above the traction limit the machine no longer stalls or slides back, it slowly crawls up (a better drive makes it faster) – even the starter machine reaches the top of the steepest slope.
