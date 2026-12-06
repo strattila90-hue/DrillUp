@@ -65,6 +65,10 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.77
+- **Szabad nézelődés a világban:** egy ujjal / egérrel húzva a kamera oldalra és fel-le mozog, két ujjal csippentve vagy egérgörgővel közelít és távolít (0,4×–3×, az ujjak / az egér helye körül).
+- **Magától visszaáll:** 4,5 mp tétlenség után a kamera magától, finoman visszaáll alapállásba. Nagyított nézetben a világra koppintás kimarad, hogy ne a rossz helyre találjon.
+
 ## v5.76
 - **Erősebb domború hatás, a fúrófejen is:** a géptest csúcsfénye és alsó árnyéka erősebb, a két vége jobban lekerekedik. A fúrófej saját, gömbölyű fény-árnyékot kap: fent-hátul csillanás, alul és a perem felé mély árnyék – a forgó vágóélek is ezt a görbületet követik.
 

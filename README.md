@@ -65,6 +65,10 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.77
+- **Free look in the world:** drag with one finger or the mouse to pan sideways and up/down, pinch or scroll to zoom in and out (0.4×–3×, around the fingers / cursor).
+- **Auto-return:** after 4.5 s of inactivity the camera smoothly returns to its default view. While zoomed, taps on the world are ignored so they never hit the wrong spot.
+
 ## v5.76
 - **Stronger convex look, on the drill head too:** stronger highlight and underside shadow on the hull, rounder ends. The drill head gets its own rounded light and shade: a specular glint at the top-rear, deep shadow underneath and towards the rim – the spinning cutters follow the same curvature.
 
