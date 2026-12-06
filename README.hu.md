@@ -65,6 +65,11 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.73
+- A járat vége a fúrófej kupolájának alakját követi (nincs többé lapos, vízszintesen elvágott homlokfal a fej előtt): lekerekített, repedezett perem leváló kőzetdarabokkal – a játékban és a menüben is.
+- Páncéltest újratervezése: élezett páncéllemezek, szegecssorok, hegesztési varratok, ellenőrzőnyílás, létra, hidraulikatömlő, gyártási tábla, lepattogzott élek, rozsdacsíkok, a mélységgel növő sár, sérüléskor horpadások és égésnyom; minden páncélszint láthatóan erősebb (bordák, sarokerősítések, sűrűbb szegecselés, fémes csillogás a felső szinteken). Alacsony minőségen egyszerűsített rajz.
+- Fülkés főmenü: a középső fúrófej-kamera a játék valódi fúrófejét mutatja, ahogy a mélység rétegszínű, gördülő kőzetébe mar – a zúzott zóna a kupolát követi, repedések nőnek és lapok pattannak le, a forgács hátrafelé áramlik, por és fényszórók, izzó vágóélek – a meglévő kijelzőréteg alatt. Lebegő por a képernyők fényében és filmszemcse a fülkében; élethű rétegtani/fény-jelenet a tartalék menühöz.
+
 ## v5.72
 - **Új főmenü – a fúrógép fülkéje:** türkiz fényű vezetőfülke három élő kijelzővel: talajradar (görgő rétegek, kristályos barlang, ércfészkek, pásztázó sugár), fúrófej-kamera (forgó tüskés fúrófej, szikrák, dőlésszög-legyező, előrehaladás-számláló, kopás), RPM/TEMP műszerek gázbetörés-kockázattal, hidraulika + hátsó kamera a két lánctalppal. Alul kezelőpult billegő botkormánnyal és két izzó körvonalú kezelő (sárga és kék kobakban). Csillogó cím, lüktető INDULÁS gomb, belépő animációk. Laptopon a fülke balra, a menü jobbra kerül.
 - **Fülke-nézet (🧑‍🚀 gomb vagy C billentyű):** a két kezelő bent ül a fülkében, az űrsikló pilótafülkéjének mintájára – hat elülső ablak (kint a valós helyzet: égbolt, kőzetfal, szikrák, láva), mennyezeti kapcsolópanel, figyelmeztető lámpasor MASTER ALARM-mal, három zöld CRT-kijelző élő adatokkal, műhorizont, középkonzol botkormánnyal. A kezelőpult közben is működik.

@@ -65,6 +65,11 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.73
+- The tunnel end now follows the drill-head dome (no more flat, horizontally cut face in front of the bit): rounded, cracked rim with spalling chunks – in the game and in the menu.
+- Armoured hull redesign: bevelled armour plates, rivet rows, welded seams, inspection hatch, ladder, hydraulic hose, serial plate, edge chipping, rust streaks, depth-dependent mud, dents and scorch marks when damaged; every armour tier now visibly tougher (ribs, gussets, denser rivets, metallic sheen on the top tiers). Cheap path on low quality.
+- Cockpit main menu: the centre drill-camera screen now shows the game's real drill head grinding into scrolling rock of the current layer – the crushed zone follows the dome, cracks grow and spall, cuttings stream back, dust and headlights, glowing cutters – under the existing HUD. Floating dust in the screen light and film grain in the cockpit; a realistic strata/lighting scene for the fallback menu.
+
 ## v5.72
 - **New main menu – the drill's cab:** a teal-lit cockpit with three live screens: ground radar (scrolling strata, crystal cave, ore pockets, sweeping beam), drill-head camera (spinning spiked bit, sparks, inclination fan, advance counter, wear), RPM/TEMP gauges with gas-inrush risk, hydraulics + rear camera showing both tracks. Below: a console with a moving joystick and two glowing-outline operators (yellow and blue hard hats). Shimmering title, pulsing START button, entrance animations. On laptops the cab sits left and the menu right.
 - **Cockpit view (🧑‍🚀 button or C key):** the two operators sit inside the cab, modelled on the Space Shuttle flight deck – six forward windows (showing the real situation: sky, rock face, sparks, lava), overhead switch panel, caution lights with MASTER ALARM, three green CRTs with live data, attitude indicators, center console with stick. The control panel keeps working.
