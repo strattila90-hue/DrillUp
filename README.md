@@ -65,6 +65,18 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.79
+- **📼 What happened? – black box:** when the machine explodes (heat, pressure, impact) or is lost (out of fuel), a “📼 What happened?” button appears on the Drill view. The report explains what happened, how it led there (a chart of the last seconds: armor, depth, heat load / fuel, plus the last messages), why (e.g. “the rock was 900 °C, your armor withstands 150 °C”, “30 m/s impact, limit 10 m/s, the fall brake was OFF”), and what to do next time.
+- The report survives the restart and can be opened later on the Knowledge tab. Available in Hungarian and English.
+
+## v5.78
+- **Taps while zoomed:** tap positions are mapped through the zoom, so buildings and the machine are hit correctly when zoomed or panned. Surface labels (e.g. “Workshop”) stay in place while zoomed.
+- **Scale bar:** the “10 m” marker follows the zoom (e.g. 3.4 m at 3×, 25 m zoomed out).
+- **Double-tap** the world: the camera returns to the default view at once.
+- **Keyboard:** + / − zoom in and out, 0 resets the view.
+- **Explorer markers:** while looking around, faint “?” marks show undiscovered caves 160–450 m from the machine, with distance.
+- **Smooth on weak devices:** the maximum zoom-out depends on quality (high 0.4×, medium 0.5×, low 0.6×); if the game lowers quality, the view eases back to the limit.
+
 ## v5.77
 - **Free look in the world:** drag with one finger or the mouse to pan sideways and up/down, pinch or scroll to zoom in and out (0.4×–3×, around the fingers / cursor).
 - **Auto-return:** after 4.5 s of inactivity the camera smoothly returns to its default view. While zoomed, taps on the world are ignored so they never hit the wrong spot.

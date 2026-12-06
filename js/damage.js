@@ -82,7 +82,7 @@ const DMG={P:[],B:null,fl:0,hot:0,lastHp:100,tt:0,
    else if(p.k==='spark'){x.globalCompositeOperation='lighter';x.strokeStyle=`rgba(255,${230-u*100|0},120,${1-u})`;x.lineWidth=.045;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-p.vx*.05,p.y-p.vy*.05);x.stroke();x.globalCompositeOperation='source-over'}
    else{x.fillStyle=`rgba(255,160,50,${1-u})`;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}}x.restore()}},
  // ---- robbanás
- explode(why){if(DMG.B||DMG.st().pend)return;const D=DMG.st();D.pend={rec:S.max||0,why:why||'A páncél elvesztette a védőképességét.',t:Date.now(),w:S.depth};
+ explode(why,info){if(DMG.B||DMG.st().pend)return;/* fekete doboz: a végzetes pillanat rögzítése (📼 Mi történt?) */try{if(W.BB)BB.cap((info&&info.k)||'other',why,info)}catch(e){}const D=DMG.st();D.pend={rec:S.max||0,why:why||'A páncél elvesztette a védőképességét.',t:Date.now(),w:S.depth};
   DMG.B={t:0,x:S.x,d:S.depth,f:(typeof hf!=='undefined'&&hf<0)?-1:1,deb:[],puf:[],sp:[],jets:[[R(-9,-3),-1.5,-1.57+R(-.5,.5)],[R(-10,-4),1.4,1.57+R(-.5,.5)],[-.4,R(-.7,.7),R(-.4,.4)]],blast:0};
   S.st='idle';S.mode='';if(W.NET){NET.falling=false;NET.vz=0}try{alarm3()}catch(e){}msg('🔥 A pajzs felmondta a szolgálatot – A GÉP ROBBAN!');try{save()}catch(e){}},
  snd(){try{if(!AC||!S.set.vol)return;const t=AC.currentTime,v=S.set.vol/100,len=2.4,b=AC.createBuffer(1,AC.sampleRate*len|0,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/a.length,2.2);
@@ -105,11 +105,11 @@ const DMG={P:[],B:null,fl:0,hot:0,lastHp:100,tt:0,
  finish(){const p=(S.dm&&S.dm.pend)||{rec:S.max||0,why:'Felrobbant.',t:Date.now()};
   const tb=(Array.isArray(S.tb)?S.tb:[]).concat([{d:p.rec||0,t:p.t||Date.now(),why:p.why||'',w:p.w||0}]).slice(-8);
   DMG.B=null;DMG.P.length=0;DMG.fl=0;DMG.lastHp=100;
-  S=init();S.tb=tb;S.v=window.Save?Save.VER:S.v;
+  const bb=S.bb;S=init();S.tb=tb;if(bb)S.bb=bb;/* a fekete doboz jelentése túléli az újrakezdést */S.v=window.Save?Save.VER:S.v;
   if(W.NET){NET.falling=false;NET.vz=0;NET.shake=0}try{W.BIT&&BIT.reset();W.DEP&&DEP.reset()}catch(e){}
   try{if(window.Save&&Save.fill){}}catch(e){}
   try{save()}catch(e){}try{view()}catch(e){}
-  msg('🪦 Mindent elvesztettél. Új gép, nulla pénz-előny: kezdd elölről! Az emlékhelyet a műhely mellett találod (felszín, bal oldal).')},
+  msg('🪦 Mindent elvesztettél. Új gép, nulla pénz-előny: kezdd elölről! Az emlékhelyet a műhely mellett találod (felszín, bal oldal).');if(W.BB&&BB.get())setTimeout(()=>{try{msg('📼 A fekete doboz rögzítette, mi történt – nyomd meg a „Mi történt?” gombot.')}catch(e){}},4200)},
  // ---- rajzolás a világban
  world(V){const x=V.x,tb=S.tb;
   // sírkő a műhely mellett, a felszínen

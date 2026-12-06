@@ -3,6 +3,7 @@
    • Röviden lenyomva: a gép elindul és megy tovább (reteszel, mint a végállásba tolt kar). Ugyanazt még egyszer: állj.
    • Nyomva tartva: csak addig megy, amíg nyomod (elengedve megáll).
    • Shift + irány: lassú, pontos menet (25%-os sebesség).
+   • + / − (vagy a számbillentyűzeten): a világ nagyítása / távolítása, 0: azonnal vissza alapnézetbe (look.js).
    • B: zuhanófék be/ki.
    • Szóköz vagy X: állj · H: haza a bázisra (a Felszín-kar).
    A meglévő go()/lvH() vezérlést hívja (ugyanazok a szabályok, mint az érintéses karnál), és az irányváltókar képét is együtt mozgatja.
@@ -24,6 +25,7 @@ const KB={cur:null,hinted:false,slow:false,SLOW:.25,
   if(k){e.preventDefault();const L=KB.last;if(!KB.cur&&S.st!=='idle'&&L&&L.k===k&&S.st===L.st){KB.snd(300);go('idle');KB.last=null;KB.joy(null);return}
    KB.snd(520);KB.slow=!!e.shiftKey;go(k);if(S.st!=='idle'){KB.last={k,st:S.st};KB.cur={k,st:S.st,t:performance.now()};KB.joy(k,true)}else{KB.cur=KB.last=null;KB.joy(null)}return}
   if(e.code==='Space'||e.code==='KeyX'){e.preventDefault();KB.cur=null;if(S.st!=='idle'){KB.snd(260);go('idle')}KB.joy(null);return}
+  if(W.LOOK&&(e.code==='Equal'||e.code==='NumpadAdd'||e.code==='Minus'||e.code==='NumpadSubtract'||e.code==='Digit0'||e.code==='Numpad0')){/* nézelődés: + / − nagyít, 0 vissza */const zi=e.code==='Equal'||e.code==='NumpadAdd',zo=e.code==='Minus'||e.code==='NumpadSubtract';if(zi||zo?LOOK.key(zi?1.25:.8):LOOK.home())e.preventDefault();return}
   if(e.code==='KeyB'){e.preventDefault();try{if(W.BK&&BK.down)BK.down()}catch(_){}return}
   if(e.code==='KeyH'){e.preventDefault();KB.cur=null;KB.joy(null);try{if(typeof lvH==='function')lvH()}catch(_){}}},
  up(e){const c=KB.cur,k=MAP[e.code];if(!c||k!==c.k)return;KB.cur=null;
@@ -31,7 +33,7 @@ const KB={cur:null,hinted:false,slow:false,SLOW:.25,
   if(performance.now()-c.t>HOLD&&typeof S!=='undefined'&&S.st===c.st){KB.last=null;KB.snd(300);go('idle');KB.joy(null)}},
  // egyszeri tipp az első asztali (egeres) indításkor
  hint(){if(KB.hinted)return;KB.hinted=true;try{if(!(W.matchMedia&&matchMedia('(pointer:fine)').matches))return;if(localStorage.getItem('drillup.kbhint'))return;localStorage.setItem('drillup.kbhint','1');
-  setTimeout(()=>{try{if(typeof toast==='function')toast('⌨ Billentyűzet: W A S D (vagy nyilak) – fúrás és haladás · Shift: lassan · Szóköz: állj · H: haza')}catch(_){}},2500)}catch(_){}}
+  setTimeout(()=>{try{if(typeof toast==='function')toast('⌨ Billentyűzet: W A S D (vagy nyilak) – fúrás és haladás · Shift: lassan · Szóköz: állj · H: haza · +/−: nagyítás, 0: alapnézet')}catch(_){}},2500)}catch(_){}}
 };
 W.KB=KB;
 if(typeof document!=='undefined'&&document.addEventListener){
