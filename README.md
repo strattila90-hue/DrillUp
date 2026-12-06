@@ -65,6 +65,9 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.76
+- **Stronger convex look, on the drill head too:** stronger highlight and underside shadow on the hull, rounder ends. The drill head gets its own rounded light and shade: a specular glint at the top-rear, deep shadow underneath and towards the rim – the spinning cutters follow the same curvature.
+
 ## v5.75
 - **Convex machine:** the whole hull gets cylindrical light and shade – a specular highlight on top, soft shadow towards the underside and both ends – so plates, displays, windows and tanks all follow the same curved surface and tilt/turn with the machine. It only touches the machine's own pixels (the background is not tinted), gradients are cached; skipped on the lowest graphics level.
 
