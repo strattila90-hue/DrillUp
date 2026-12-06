@@ -65,6 +65,10 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.79
+- **📼 Mi történt? – fekete doboz:** ha a gép felrobban (hő, nyomás, becsapódás) vagy elvész (kifogyott üzemanyag), a Fúrás nézetben „📼 Mi történt?” gomb jelenik meg. A jelentés leírja, mi történt, hogyan vezetett oda (grafikon az utolsó másodpercekről: páncél, mélység, hőterhelés / üzemanyag, és az utolsó üzenetek), miért (pl. „a kőzet 900 °C, a páncélod 150 °C-ot bír”, „30 m/s becsapódás, a tűréshatár 10 m/s, a zuhanófék KI volt”), és mit tegyél legközelebb.
+- A jelentés túléli az újrakezdést, és később a Tudás fülön is megnyitható. Magyarul és angolul is.
+
 ## v5.78
 - **Koppintás nagyított nézetben is:** a koppintás helyét a játék átszámolja a nagyításon, így nagyítva és eltolva is a megfelelő épületre és a gépre talál. A felszíni feliratok (pl. „Műhely”) nagyítva is a helyükön maradnak.
 - **Lépték:** a „10 m” jelölés a nagyítással együtt változik (pl. 3× nagyításnál 3,4 m, kitávolítva 25 m).

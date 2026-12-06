@@ -65,6 +65,10 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.79
+- **📼 What happened? – black box:** when the machine explodes (heat, pressure, impact) or is lost (out of fuel), a “📼 What happened?” button appears on the Drill view. The report explains what happened, how it led there (a chart of the last seconds: armor, depth, heat load / fuel, plus the last messages), why (e.g. “the rock was 900 °C, your armor withstands 150 °C”, “30 m/s impact, limit 10 m/s, the fall brake was OFF”), and what to do next time.
+- The report survives the restart and can be opened later on the Knowledge tab. Available in Hungarian and English.
+
 ## v5.78
 - **Taps while zoomed:** tap positions are mapped through the zoom, so buildings and the machine are hit correctly when zoomed or panned. Surface labels (e.g. “Workshop”) stay in place while zoomed.
 - **Scale bar:** the “10 m” marker follows the zoom (e.g. 3.4 m at 3×, 25 m zoomed out).
