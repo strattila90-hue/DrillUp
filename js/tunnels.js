@@ -48,9 +48,12 @@ const NET={hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,bkT:0,
   if(ds===null||inV||Math.abs(S.depth-ds)<.02)return;
   const dd=Math.max(-S.depth,clamp(ds-S.depth,-4*dt,4*dt));S.depth+=dd;NET.trail(dd>0?'D':'U',Math.abs(dd))},
  hcap(){return 1.9e8*(1+S.u.h)},
+ // szabadesési sebességkorlát (m/s): a valós végsebesség a tömeg gyökével nő (v = √(m·g / (½·ρ·Cd·A))), a nehéz gép gyorsabban zuhan.
+ // Alapgép (~30 t) ≈ 40 m/s, 180 t ≈ 98 m/s, a legnehezebb gépek 160 m/s-ig; a fékasszisztens ennél lassabban érkezik le.
+ vmax(m){return clamp(40*Math.sqrt((m||3e4)/3e4),40,160)},
  cool(){return .04+(W.ENG&&ENG.ready()?.2:0)}, // a fék hűlése: működő motor (olajhűtő) mellett sokkal gyorsabb
- begin(){if(NET.falling)return;const rel=!!S.bkh;S.bkh=0;if(!NET.free(S.x,S.depth)){S.depth+=.05;NET.trail('D',.05)}NET.falling=true;NET.assist=false;NET.fd=0;S.mode='';NET.alarmT=0;
-  msg(rel?'▼ A zuhanófék karjai elengedtek – a gép újra zuhan (tartsd nyomva a ZUHANÓFÉK gombot a megálláshoz).':S.set.abk?'⚠ Szabadesés! Az automata fékasszisztens lassít a talaj közelében; a ZUHANÓFÉK gombot nyomva tartva a gép teljesen megáll az aknában.':'⚠ SZABADESÉS! Tartsd nyomva a ZUHANÓFÉK gombot – a karok lefékezik és rögzítik a gépet az aknában.');if(W.alarm3)alarm3()},
+ begin(){if(NET.falling)return;const rel=!!S.bkh;S.bkh=0;if(!NET.free(S.x,S.depth)){S.depth+=.05;NET.trail('D',.05)}NET.falling=true;NET.assist=false;NET.fd=0;S.mode='';NET.alarmT=0;if(rel&&BK.on)BK.set(false);/* ▼-ral elengedve a kapcsoló KI állásba ugrik, különben a fék azonnal újra megfogná */
+  msg(rel?'▼ A zuhanófék karjai elengedtek – a gép újra zuhan (a ZUHANÓFÉK kapcsoló BE állásában megáll).':S.set.abk?'⚠ Szabadesés! Az automata fékasszisztens lassít a talaj közelében; a ZUHANÓFÉK kapcsolót BE állásba téve a gép teljesen megáll az aknában.':'⚠ SZABADESÉS! Kapcsold BE a ZUHANÓFÉKET – a karok lefékezik és rögzítik a gépet az aknában.');if(W.alarm3)alarm3()},
  // teljes megállás: a karok rögzítik a gépet az aknában (S.bkh) – ▲/⌂: a csörlő a felúton a felszínre húzza, ▼: elengedi
  grip(){NET.falling=false;NET.assist=false;NET.vz=0;S.bkh=1;S.st='idle';S.mode='';
   msg('🛑 A zuhanófék megállította a gépet – a karok rögzítik az aknában. ▲ vagy ⌂: vissza a felszínre a felúton · ▼: elengedés.');try{if(W.clank)clank(.7)}catch(e){}try{if(navigator.vibrate)navigator.vibrate([30,40,30])}catch(e){}},
@@ -68,7 +71,7 @@ const NET={hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,bkT:0,
    if(S.set.abk){const vl=Math.min(6,VTOL[S.u.h]*.5),avail=Math.max(1,AB*eff-G),need=NET.vz>vl?(NET.vz*NET.vz-vl*vl)/(2*Math.max(.3,dist)):0;
     if(!NET.assist&&need>.3*avail)NET.assist=true;
     if(NET.assist)tgt=Math.max(tgt,clamp((NET.vz>vl?need*1.15+G-k*NET.vz*NET.vz:G-k*NET.vz*NET.vz)/(AB*eff),0,1));
-    if(NET.vz>35)tgt=Math.max(tgt,clamp((G-k*NET.vz*NET.vz+3)/(AB*eff),0,1))} // sebességkorlátozó: mély aknában sem gyorsul 35 m/s fölé
+    const vm=NET.vmax(m);if(NET.vz>vm)tgt=Math.max(tgt,clamp((G-k*NET.vz*NET.vz+3)/(AB*eff),0,1))} // sebességkorlátozó: a tonnatömeggel arányos végsebességnél nem gyorsul tovább
    NET.bk+=(tgt-NET.bk)*Math.min(1,h/.25);
    // 1. fokozat: rácsszárnyak – gyorsan nyílnak, a légellenállást növelik (v²); 2. fokozat: súrlódó kitámasztók blokkolásgátlóval (~9 Hz, átlagban változatlan fékerő)
    NET.fin+=((NET.bk>.03||NET.bkIn?1:0)-NET.fin)*Math.min(1,h/.08);NET.asp=(NET.asp+h*Math.PI*18)%(Math.PI*2);
@@ -81,12 +84,17 @@ const NET={hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,bkT:0,
   return true}};
 W.NET=NET;
 // ---------- fék ----------
-const BK={held:false,
- btn(){return `<button id="bBK" class="pb brk sm" style="--lc:#ffb020;width:100%" onpointerdown="BK.down(event)" aria-label="Zuhanófék"><b>${W.ICN?ICN('brake'):'🛑'}</b><span class="bl">ZUHANÓFÉK</span></button>`},
- down(e){if(e){e.preventDefault();e.stopPropagation()}aInit();BK.held=true;NET.bkIn=1;if(W.clk)clk(300);if(navigator.vibrate)navigator.vibrate(20)},
- up(){if(!BK.held)return;BK.held=false;NET.bkIn=0}};
+// csúszkás be/ki kapcsoló: KI = szabadesés (gyors lefelé haladás, a tömeggel arányos végsebességig; a fékasszisztens a talaj előtt lassít),
+// BE = a karok behúzva: a gép lefékez és rögzül az aknában. Koppintás vagy B billentyű vált.
+const BK={held:false,on:false,
+ btn(){return `<button id="bBK" class="pb brk sm${BK.on?' bkon':''}" role="switch" aria-checked="${BK.on}" style="--lc:#ffb020;width:100%" onpointerdown="BK.down(event)" aria-label="Zuhanófék be/ki"><b>${W.ICN?ICN('brake'):'🛑'}</b><span class="bl">ZUHANÓFÉK</span><i class="bkSw" aria-hidden="true"><i></i></i><small class="bkS">${BK.on?'BE':'KI'}</small></button>`},
+ set(v){BK.on=!!v;NET.bkIn=BK.on?1:0;try{const b=document.getElementById('bBK');if(b){b.classList.toggle('bkon',BK.on);b.setAttribute('aria-checked',String(BK.on));const t=b.querySelector('.bkS');if(t)t.textContent=BK.on?'BE':'KI'}}catch(e){}
+  // KI-kapcsoláskor az aknában rögzített gép elenged és tovább zuhan
+  try{if(!BK.on&&S.bkh&&!NET.falling&&NET.openBelow(S.x,S.depth))NET.begin()}catch(e){}},
+ down(e){if(e){e.preventDefault();e.stopPropagation()}try{aInit()}catch(_){}BK.set(!BK.on);if(W.clk)clk(BK.on?300:520);if(navigator.vibrate)navigator.vibrate(BK.on?[20,30,20]:14)},
+ up(){}};
 W.BK=BK;
-const st=document.createElement('style');st.textContent=`.pb.brk{background:linear-gradient(#6a4a12,#3a2808)}.pb.brk.on{box-shadow:0 5px 0 #14120f,0 0 14px #ffb020,inset 0 0 12px #ffb020}`;(document.head||document.body).appendChild(st);
+const st=document.createElement('style');st.textContent=`.pb.brk{background:linear-gradient(#6a4a12,#3a2808)}.pb.brk.on{box-shadow:0 5px 0 #14120f,0 0 14px #ffb020,inset 0 0 12px #ffb020}#bBK .bkSw{position:relative;flex:none;width:28px;height:14px;border-radius:7px;background:#1a1410;box-shadow:inset 0 1px 3px #000,0 0 0 1px #5a4520}#bBK .bkSw i{position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:linear-gradient(#d8d2c4,#8a8478);transition:left .15s}#bBK.bkon .bkSw{background:#5a1a10;box-shadow:inset 0 1px 3px #000,0 0 6px #ff6a3a}#bBK.bkon .bkSw i{left:16px;background:linear-gradient(#ffd07a,#e0802a)}#bBK .bkS{font:800 9px Georgia,serif;color:#cdb98e;min-width:16px}#bBK.bkon .bkS{color:#ffb020}`;(document.head||document.body).appendChild(st);
 // ---------- hangok: fékcsikorgás, szél ----------
 let AU=null;
 function aud(){if(typeof AC==='undefined'||!AC)return;if(!AU){AU={};AU.so=AC.createOscillator();AU.so.type='sawtooth';AU.sf=AC.createBiquadFilter();AU.sf.type='bandpass';AU.sf.frequency.value=1800;AU.sf.Q.value=6;AU.sg=AC.createGain();AU.sg.gain.value=0;AU.so.connect(AU.sf);AU.sf.connect(AU.sg);AU.sg.connect(AC.destination);AU.so.start()}

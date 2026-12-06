@@ -185,6 +185,14 @@ const CUT={gen:0,err:'',on:false,k:'',o:null,t0:0,el:null,cv:null,last:{},lastAn
   FX.flash(x,w,h,Math.max(t<.25?1-t/.25:0,t>sc.d-.3?(t-(sc.d-.3))/.3:0),'#000')}
 };
 W.CUT=CUT;
+// vízszintes értesítő sáv (szöveg, nem kisfilm): a képernyő teljes szélességében, minden HUD-elem fölött, ~6 mp-ig; a játék nem áll meg
+const BAN={txt:'',t0:0,D:6000,tm:0,
+ el(){try{let e=document.getElementById('wBan');if(!e&&document.createElement&&document.body){e=document.createElement('div');e.id='wBan';e.setAttribute('role','status');e.setAttribute('aria-live','polite');document.body.appendChild(e);
+   const st=document.createElement('style');st.textContent='#wBan{position:fixed;left:0;right:0;top:22vh;z-index:9500;pointer-events:none;padding:9px 14px;text-align:center;font:700 14px/1.35 Georgia,serif;color:#e8f6ff;background:rgba(6,14,24,.9);border-top:2px solid var(--c,#4fb4ff);border-bottom:2px solid var(--c,#4fb4ff);box-shadow:0 0 18px rgba(79,180,255,.35);opacity:0;transform:scaleY(.6);transition:opacity .25s,transform .25s}#wBan.on{opacity:1;transform:none}';(document.head||document.body).appendChild(st)}return e}catch(e){return null}},
+ show(t,c){BAN.txt=t;BAN.t0=Date.now();const e=BAN.el();if(!e)return;try{e.textContent=W.I18N?I18N.tr(t):t;if(e.style&&e.style.setProperty)e.style.setProperty('--c',c||'#4fb4ff');e.classList.add('on');clearTimeout(BAN.tm);BAN.tm=setTimeout(()=>{try{e.classList.remove('on')}catch(_){}BAN.txt=''},BAN.D)}catch(_){}},
+ // a képkocka-kampó csak a lejárt sávot takarítja (a rajz HTML, nem a vásznon)
+ draw(){if(BAN.txt&&Date.now()-BAN.t0>BAN.D){BAN.txt='';try{const e=document.getElementById('wBan');if(e)e.classList.remove('on')}catch(_){}}}};
+W.BAN=BAN;
 // ---- események ----
 if(W.on){
  on('gm.burst',()=>{try{CUT.play('burst',{txt:'Kőzetkitörés! A feszültség alatt álló kőzet berobbant a járatba – a páncél sérült.'})}catch(e){}});
@@ -192,6 +200,8 @@ if(W.on){
  {let li=-1,dt0=0;const LINES=['Lassított felvétel: a vágóélek egyenként harapnak a kőzetbe.','Ezredmásodpercek alatt: a forgács szétrepül, a szikrák kihunynak.','Közelről: a fúrófej minden fordulattal csak milliméternyit halad.','Így még sosem láttad: a kőzet porrá őrlődik a vágóélek alatt.'];let ln=0;
   on('frame',dt=>{try{if(typeof S==='undefined'||CUT.on)return;if(S.mode!=='drill'||S.st==='idle'||!(S.depth>8)){dt0=0;return}dt0+=+dt||0;let l=-1;try{l=LY.indexOf(layer(S.depth))}catch(e){}
    const nl=li>=0&&l!==li;li=l;if((nl||dt0>300)&&CUT.can('slow')){dt0=0;CUT.play('slow',{txt:LINES[ln++%LINES.length],dep:S.depth})}}catch(e){}})}
- on('drv.water',()=>{try{CUT.play('water',{txt:'Vízbetörés! Egy víztartó réteg tört át a falon – szivattyúzz, vagy húzódj vissza.'})}catch(e){}});
+ // vízbetörés: NEM kisfilm, csak egy vízszintes értesítő sáv a játéktér tetején (a játék megy tovább)
+ if(W.on)on('hud',V=>{try{BAN.draw(V)}catch(e){}});
+ on('drv.water',()=>{try{BAN.show('💧 VÍZBETÖRÉS! Egy víztartó réteg tört át a falon – szivattyúzz, vagy húzódj vissza.','#4fb4ff')}catch(e){}});
 }
 })(typeof window!=='undefined'?window:globalThis);

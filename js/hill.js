@@ -2,7 +2,7 @@
 (function(W){
 const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),sm=u=>{u=cl(u,0,1);return u*u*(3-2*u)};
 const G=9.81;
-const HILL={e0:0,rot:0,sl:0,
+const HILL={e0:0,rot:0,sl:0,cr:0,CRAWL:.16,
  // terep magassága (m) a vízszintes x helyen
  E(x){const a=Math.abs(x);let e=0;
   if(x>0){const t=sm((x-400)/520);e=180*t;const env=sm((x-420)/220)*(1-sm((x-860)/80));e+=env*(1.4*Math.sin(x*.043)+.4*Math.sin(x*.17)+.9*Math.sin(x*.012+1))}
@@ -36,8 +36,11 @@ const HILL={e0:0,rot:0,sl:0,
  drive(c,x,dx,v0){const g=HILL.gAvg(x,1)*Math.sign(dx||1),rr=.1,mu=HILL.mu();let res=Math.max(.03,rr+g);const m=c.m||1e5,P=(c.d?c.d[1]:1)*1e6,eta=.28;
   const vflat=Math.min(v0||5,P*eta/(m*G*rr)),vNew=Math.min(vflat,P*eta/(m*G*res));let rv=vflat>0?vNew/vflat:1;
   // tapadás: a határ közelében kúszik, fölötte megcsúszik
-  let sl=0;if(g>0){const lim=mu*.72;if(g>lim){rv*=cl((mu-g)/(mu-lim),0,1)}if(g>mu)sl=cl((g-mu)*9,.2,3)}
-  rv=cl(rv,0,1.6);const rf=g<0?Math.max(.3,res/rr):res/rr;HILL.sl=g;HILL.mu_=mu;return{v:rv,f:rf,g,s:sl,mu}},
+  // kapaszkodás: a tapadási határ fölött (μ+0,15-ig) a gép nem áll meg és nem csúszik vissza, hanem lassan, kis fokozatban felkúszik
+  // (a meghajtás fejlesztése gyorsítja); csak ennél meredekebb lejtőn csúszik vissza
+  let sl=0,cr=0;if(g>0){const lim=mu*.72,top=mu+.15;if(g>lim){rv*=cl((mu-g)/(mu-lim),0,1)}if(g<=top&&rv<HILL.CRAWL){rv=HILL.CRAWL;cr=1}if(g>top)sl=cl((g-top)*9,.2,3)}
+  if(cr&&typeof toast==='function'&&Date.now()-(HILL._crT||0)>60000){HILL._crT=Date.now();try{toast('⛰ Kapaszkodás: meredek ('+Math.round(g*100)+'%), a gép lassan felkúszik – a meghajtás fejlesztése gyorsítja.')}catch(e){}}
+  rv=cl(rv,0,1.6);HILL.cr=cr;const rf=g<0?Math.max(.3,res/rr):res/rr;HILL.sl=g;HILL.mu_=mu;return{v:rv,f:rf,g,s:sl,mu,cr}},
  // szükséges motorteljesítmény 1 m/s-os emelkedéshez
  needMW(x,dx){const g=HILL.gAvg(x,1)*Math.sign(dx||1);if(g<=0)return 0;return massKg()*G*(.1+g)/.28/1e6},
  hud(V){if(typeof S==='undefined'||S.depth>2)return;const g=HILL.g(S.x),e=HILL.E(S.x);if(Math.abs(g)<.03&&e<3)return;const x=V.x;x.save();const t=`⛰ ${Math.round(e)} m · lejtő ${Math.round(Math.abs(g)*100)}% (${Math.round(Math.atan(Math.abs(g))*57.3)}°) · tapadás ${Math.round(HILL.mu()*100)}%`;x.font='11px Georgia';const w=x.measureText(t).width+14;x.fillStyle='rgba(0,0,0,.55)';x.fillRect(6,32,w,20);x.fillStyle=Math.abs(g)>.3?'#ffb060':'#fff';x.fillText(t,13,46);x.restore()}
