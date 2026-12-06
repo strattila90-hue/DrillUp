@@ -65,6 +65,9 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.76
+- **Erősebb domború hatás, a fúrófejen is:** a géptest csúcsfénye és alsó árnyéka erősebb, a két vége jobban lekerekedik. A fúrófej saját, gömbölyű fény-árnyékot kap: fent-hátul csillanás, alul és a perem felé mély árnyék – a forgó vágóélek is ezt a görbületet követik.
+
 ## v5.75
 - **Domború gép:** a teljes géptestre hengeres fény-árnyék kerül – fent csúcsfény, a test alja és két vége felé lágy árnyék –, így a lemezek, kijelzők, ablakok és tartályok mind ugyanazt a görbült felületet követik, a géppel együtt dőlnek és fordulnak. Csak a gép képpontjait érinti (a háttér nem színeződik), a gradiensek gyorsítótárból jönnek; a leggyengébb grafikai fokozaton kimarad.
 
