@@ -65,6 +65,9 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.75
+- **Domború gép:** a teljes géptestre hengeres fény-árnyék kerül – fent csúcsfény, a test alja és két vége felé lágy árnyék –, így a lemezek, kijelzők, ablakok és tartályok mind ugyanazt a görbült felületet követik, a géppel együtt dőlnek és fordulnak. Csak a gép képpontjait érinti (a háttér nem színeződik), a gradiensek gyorsítótárból jönnek; a leggyengébb grafikai fokozaton kimarad.
+
 ## v5.74
 - **Arányos irányítókar:** amíg húzod, a kitérés szabja a sebességet – kis kitérés = lassú, pontos haladás (12%-tól), végállás = teljes sebesség (reteszel). A gombon a pillanatnyi fokozat (%) látszik. Billentyűzeten Shift + irány = lassú menet (25%).
 - **Dombon felhaladás:** a tapadási határ fölött a gép már nem akad el és nem csúszik vissza, hanem lassan felkúszik (a meghajtás fejlesztése gyorsítja) – az alapgép is feljut a legmeredekebb emelkedőn.
