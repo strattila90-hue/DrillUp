@@ -65,6 +65,14 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.78
+- **Koppintás nagyított nézetben is:** a koppintás helyét a játék átszámolja a nagyításon, így nagyítva és eltolva is a megfelelő épületre és a gépre talál. A felszíni feliratok (pl. „Műhely”) nagyítva is a helyükön maradnak.
+- **Lépték:** a „10 m” jelölés a nagyítással együtt változik (pl. 3× nagyításnál 3,4 m, kitávolítva 25 m).
+- **Dupla koppintás** a világon: a kamera azonnal visszaáll alapállásba.
+- **Billentyűzet:** + / − nagyít és távolít, 0: vissza alapnézetbe.
+- **Felfedező-jelölés:** nézelődés közben halvány „?” jel mutatja a gép 160–450 m-es körzetében a még fel nem fedezett üregeket, távolsággal.
+- **Gyenge gépen se akadjon:** a legnagyobb távolítás a minőségtől függ (teljes: 0,4×, közepes: 0,5×, alap: 0,6×); ha a játék lassúság miatt visszavesz, a nézet is visszajön a határig.
+
 ## v5.77
 - **Szabad nézelődés a világban:** egy ujjal / egérrel húzva a kamera oldalra és fel-le mozog, két ujjal csippentve vagy egérgörgővel közelít és távolít (0,4×–3×, az ujjak / az egér helye körül).
 - **Magától visszaáll:** 4,5 mp tétlenség után a kamera magától, finoman visszaáll alapállásba. Nagyított nézetben a világra koppintás kimarad, hogy ne a rossz helyre találjon.

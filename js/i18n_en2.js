@@ -236,7 +236,7 @@ W.I18N_LONG=W.I18N_LONG.concat([[/🌙 Éjszaka a napelemek nem termelnek – v�
 "Egy tündekirálynő ezer évig várt egy halandóra, és mégis őt választotta. Van, amiért megéri várni. Például a hűlő páncélra.":"An elf princess waited a thousand years for a mortal, and chose him anyway. Some things are worth the wait. Cooling armor, for one.",
 "Felszerelve":"Installed","Birtokolt · nincs készleten":"Owned · none in stock","Birtokolt ·":"Owned ·","átl. kopás":"avg. wear","nincs készleten":"none in stock",
 
-"⌨ Billentyűzet: W A S D (vagy nyilak) – fúrás és haladás · Shift: lassan · Szóköz: állj · H: haza":"⌨ Keyboard: W A S D (or arrows) – drill and drive · Shift: slow · Space: stop · H: home",
+"⌨ Billentyűzet: W A S D (vagy nyilak) – fúrás és haladás · Shift: lassan · Szóköz: állj · H: haza · +/−: nagyítás, 0: alapnézet":"⌨ Keyboard: W A S D (or arrows) – drill and drive · Shift: slow · Space: stop · H: home · +/−: zoom, 0: default view",
 "Szabadesés közben nem irányítható – kapcsold BE a ZUHANÓFÉKET!":"Cannot steer during free fall – switch the FALL BRAKE ON!",
 "Zuhanófék be/ki":"Fall brake on/off",
 "💧 VÍZBETÖRÉS! Egy víztartó réteg tört át a falon – szivattyúzz, vagy húzódj vissza.":"💧 WATER INRUSH! An aquifer broke through the wall – pump it out or pull back.",
