@@ -152,6 +152,6 @@ function card(id){if(typeof document==='undefined'||!document.getElementById)ret
 const CX2={card,ST,EN};W.CX2=CX2;
 if(W.on)on('world.back',V=>{hook();try{world(V)}catch(e){if(W.DBG)DBG.err='complex2: '+(e.message||e)}});
 if(typeof document!=='undefined'&&document.addEventListener){let dn=null;document.addEventListener('pointerdown',e=>{dn=e.target&&e.target.id==='cv'?{x:e.clientX,y:e.clientY,t:Date.now()}:null},true);
- document.addEventListener('pointerup',e=>{if(!dn||!e.target||e.target.id!=='cv')return;const d=dn;dn=null;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>9||Date.now()-d.t>600)return;if(W.ZM&&(ZM.t>1||ZM.z>1.02))return;
+ document.addEventListener('pointerup',e=>{if(!dn||!e.target||e.target.id!=='cv')return;const d=dn;dn=null;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>9||Date.now()-d.t>600)return;if(W.ZM&&(ZM.t>1||ZM.z>1.02))return;if(W.LOOK&&LOOK.zoomed())return;
   const r=e.target.getBoundingClientRect(),px=(window.DESK?DESK.pt(e.clientX-r.left):e.clientX-r.left),py=(window.DESK?DESK.pt(e.clientY-r.top):e.clientY-r.top);for(const H of hits)if(px>=H.x&&px<=H.x+H.w&&py>=H.y&&py<=H.y+H.h){card(H.id);break}},true)}
 })(typeof window!=='undefined'?window:globalThis);

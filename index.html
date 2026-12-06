@@ -55,7 +55,7 @@ h3{margin:14px 0 4px}select,input[type=range]{width:100%;font:inherit;padding:6p
 <script src="js/i18n.js"></script>
 <script src="js/base.js"></script><script src="js/icons.js"></script><script src="js/gauges.js"></script>
 <script src="js/power.js"></script>
-<script src="js/blueprint.js"></script><script src="js/focus.js"></script>
+<script src="js/blueprint.js"></script><script src="js/focus.js"></script><script src="js/look.js"></script>
 <script src="js/bits.js"></script>
 <script src="js/depot.js"></script>
 <script src="js/bitgfx.js"></script>
@@ -87,7 +87,7 @@ h3{margin:14px 0 4px}select,input[type=range]{width:100%;font:inherit;padding:6p
 <script src="js/tunnels.js"></script>
 <script src="js/lamps.js"></script><script src="js/rig.js"></script><script src="js/pad.js"></script><script src="js/joy.js"></script><script src="js/keys.js"></script><script src="js/complex.js"></script><script src="js/complex2.js"></script><script src="js/vart.js"></script><script src="js/grind.js"></script><script src="js/tbm.js"></script><script src="js/statgen.js"></script><script src="js/winch.js"></script><script src="js/sandbox.js"></script><script src="js/feel.js"></script><script src="js/caves.js"></script><script src="js/lavalake.js"></script><script src="js/tracks.js"></script><script src="js/ashfight.js"></script><script src="js/cockpit.js"></script><script src="js/mmfx.js"></script><script src="js/herofx.js"></script><script src="js/dread.js"></script><script src="js/geomech.js"></script><script src="js/drivehaz.js"></script><script src="js/deepanom.js"></script><script src="js/hazhud.js"></script><script src="js/hazsfx.js"></script><script src="js/cam.js"></script><script src="js/desk.js"></script><script src="js/cutscene.js"></script><script src="js/intro.js"></script>
 <script>
-const $=s=>document.querySelector(s),G=9.81,A=Math.PI*.36,R=6371e3,VER='5.76';
+const $=s=>document.querySelector(s),G=9.81,A=Math.PI*.36,R=6371e3,VER='5.77';
 const NFC={},nf=(n,d=0)=>{const l=(typeof I18N!=='undefined'&&I18N.lang==='en')?'en-US':'hu-HU',k=l+d;let f=NFC[k];if(!f){try{f=NFC[k]=new Intl.NumberFormat(l,{maximumFractionDigits:d})}catch(e){return n.toLocaleString(l,{maximumFractionDigits:d})}}return f.format(n)};/* gyorsítótárazott formázó: a toLocaleString minden hívásnál új formázót épít (képkockánként sokszor) */
 const fd=n=>nf(n,n<100?2:1)+' m'+(n>=1000?` (${nf(n/1000,3)} km)`:'');
 const fk=k=>k<1?nf(k*1000,1)+' g':k>=1e4?nf(k/1000,2)+' t':nf(k,1)+' kg';
@@ -523,7 +523,7 @@ const TEXL=[];function texP(x,li){const dp2=Math.min(2,typeof DPR==='function'?D
  if(li>=9){for(let n=0;n<40;n++){const s=n*9.7+li;W9(rnd(s)*320,rnd(s+1)*320,4,(X,Y)=>{g.fillStyle='rgba(255,210,90,.3)';g.beginPath();g.arc(X,Y,1+rnd(s+2)*2,0,7);g.fill()})}}
  t=TEXL[li]={c,dp:dp2,p:x.createPattern(c,'repeat')};return t}catch(e){return null}}
 function drawF(ts){if(!isFinite(S.x)||!isFinite(S.depth)){S.x=0;S.depth=0}const cv=$('#cv');if(!cv)return;const dp=DPR(),W0=cv.clientWidth,H0=cv.clientHeight||300;if(W0<10)return;
- /* távoli nézet: a világ nagyobb területe (virtuális méret), a kijelzők később normál méretben */const ds=window.DESK?DESK.ds(W0,H0):1,zo=(window.CAM?CAM.zoom():1)*ds;/* nagy kijelzőn (ds>1) a világ arányosan nagyobb */let w=W0/zo,h=H0/zo;
+ /* távoli nézet: a világ nagyobb területe (virtuális méret), a kijelzők később normál méretben */const ds=window.DESK?DESK.ds(W0,H0):1,zo=(window.CAM?CAM.zoom():1)*ds*(window.LOOK?LOOK.z:1);if(window.LOOK){LOOK.zo=zo;LOOK.W0=W0;LOOK.H0=H0}/* szabad nézelődés (look.js): ujjal / egérrel nagyítás *//* nagy kijelzőn (ds>1) a világ arányosan nagyobb */let w=W0/zo,h=H0/zo;
  if(cv.width!=Math.round(W0*dp)||cv.height!=Math.round(H0*dp)){cv.width=Math.round(W0*dp);cv.height=Math.round(H0*dp);dk=null}
  const x=cv.getContext('2d',{alpha:false});/* átlátszatlan vászon: a böngészőnek nem kell a lap alá keverni (gyorsabb) */x.setTransform(dp*zo,0,0,dp*zo,0,0);const dt=Math.min(.05,(ts-pt)/1e3||0);pt=ts;
  if(Math.abs(S.x-rx)>60||Math.abs(S.depth-ry)>60){rx=S.x;ry=S.depth;pSX=S.x;pSY=S.depth}else{const a=1-Math.exp(-dt*18);rx+=(S.x-rx)*a;ry+=(S.depth-ry)*a}if(window.HILL)HILL.frame(dt,rx,ry);
@@ -537,7 +537,7 @@ function drawF(ts){if(!isFinite(S.x)||!isFinite(S.depth)){S.x=0;S.depth=0}const 
   const ci=clamp(.5/(Math.min(vsp/K,8)+1),.05,.35)*1000;if(AC&&pv>.15&&dep<.9&&ts-clkT>ci){clkT=ts;clatter()}
   if(AC&&((tl&&S.st!='idle')||(S.st=='H'&&vsp>5))&&ts-beepT>520){beepT=ts;if(window.MX&&MX.mech)MX.mech(S.st=='H')}}
  const mov=act&&S.mode!='',dv=DV[dir]||[0,0];pv+=((mov?1:0)-pv)*Math.min(1,dt*4);ph+=dt*pv;rate+=((dr?14*(window.RPM?RPM.k():1):act?2:0)-rate)*Math.min(1,dt*2.5);sp+=dt*rate;sk+=((ry>2?.6:3.2)-sk)*Math.min(1,dt*2);
- let hv=Math.max(120,h-(window.HUDB||0)/zo),cy=Math.round(hv*.5+(window.CAM?CAM.oy:0)),cx=w/2+(window.CAM?CAM.ox:0);/* a jármű KÖZEPE a kép közepén */const Ys=cy-ry*K,SX=m=>(m-rx)*K+cx,SY=m=>cy+(m-ry)*K;
+ let hv=Math.max(120,h-(window.HUDB||0)/zo),cy=Math.round(hv*.5+(window.CAM?CAM.oy:0)+(window.LOOK?LOOK.py:0)),cx=w/2+(window.CAM?CAM.ox:0)+(window.LOOK?LOOK.px:0);/* a jármű KÖZEPE a kép közepén */const Ys=cy-ry*K,SX=m=>(m-rx)*K+cx,SY=m=>cy+(m-ry)*K;
  const now=new Date(),hr=now.getHours()+now.getMinutes()/60,el=Math.sin((hr-6)/12*Math.PI),day=clamp(el*3+.35,0,1),LT=[],CN=[],GL=[];
  const lamp=(px,py,r,i)=>{if(px>-r&&px<w+r&&py>-r&&py<h+r)LT.push({x:px,y:py,r,i})};
  x.fillStyle='#000';x.fillRect(0,0,w,h);
