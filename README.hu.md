@@ -65,6 +65,16 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.81
+- **Műhely – kevesebb görgetés és kattintás:**
+  - **🔧 Mindent rendbe:** minden alfül tetején egy sáv mutatja, mi szorul szervizre (páncél, tank, fúrófej, lánctalp, generátor), és egy gombbal mindet elintézi (pénz híján a páncél és a tank előbb). Ha nincs teendő, a sáv eltűnik.
+  - **Jelzőpont az alfüleken**, ahol teendő van – nem kell végigkattintgatni.
+  - **Karbantartás:** a tankolás, a generátor és a páncél egy tömör kártyában; a többi (szeizmográf, labor, beszámolók, kihívások stb.) összecsukható sor – egyszerre egy nyílik ki, és nyitva marad vásárlás után is.
+  - **Fúrófejek:** a raktár (javítás, csere, vásárlás) elöl, a katalógus összecsukva.
+  - **Lánctalp:** a kopás elöl; csak a felszerelt, a birtokolt és a következő megvehető anyag látszik, a későbbiek és a kinézet összecsukva.
+  - **Gépészet:** kisebb tervrajz, a fejlesztés gombja alul mindig elérhető.
+  - Telefonon a Karbantartás 1866 → 848 px, a Lánctalp 1809 → 883 px, a Fúrófejek 1078 → 446 px hosszú.
+
 ## v5.80
 - **Életmentő előrejelzés – még a baj előtt:** vízszintes figyelmeztető sáv jelenik meg, amely megmondja, mennyi időd van, és egy koppintással elhárítható:
   - 🔥 / 🗜 **túlterhelés:** „a páncél kb. N mp múlva felmond” – valós másodpercben, a gyorsított játékidővel számolva. Koppintás: ⌂ haza (hazafelé az idő valós, így a páncél sokkal tovább bírja).

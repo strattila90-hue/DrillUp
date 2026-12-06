@@ -24,6 +24,7 @@ const BIT={
  ok(){if(!base()){toast('🔩 A fúrófejet csak a bázison lehet cserélni.');return false}return true},
  buy(t){if(!BIT.ok())return;if(S.hs.length>=MAXS)return toast('A fúrófej-raktár tele van ('+MAXS+').');const p=price(t);if(S.cash<p)return toast('Nincs elég pénzed.');S.cash-=p;S.hs.push([t,0]);view()},
  install(i){if(!BIT.ok())return;const b=S.hs[i];if(!b)return;S.hs[i]=[S.hf,S.hw];S.u.f=b[0];S.hf=b[0];S.hw=b[1];msg('🔩 Fúrófej cserélve: '+HD[S.u.f][0]+' ('+nf(S.hw,0)+'% kopás).');if(W.clank)clank(.6);view()},
+ rc(){return repairPrice(S.hf,S.hw)},   // a felszerelt fej javításának ára (gyorsszerviz)
  repair(i){if(!BIT.ok())return;const b=i<0?[S.hf,S.hw]:S.hs[i];if(!b||b[1]<=0)return;const c=repairPrice(b[0],b[1]);if(S.cash<c)return toast('Nincs elég pénzed.');S.cash-=c;if(i<0)S.hw=0;else b[1]=0;if(W.hiss)hiss(.2);view()},
  sell(i){if(!BIT.ok())return;const b=S.hs[i];if(!b)return;S.cash+=Math.round(price(b[0])*.4*(1-b[1]/100));S.hs.splice(i,1);view()},
  afterBuy(k){if(k!=='f')return;if(S.hs.length<MAXS)S.hs.push([S.hf,S.hw]);S.hf=S.u.f;S.hw=0}, // a régi fej a raktárba kerül
@@ -150,5 +151,6 @@ const sty=(typeof document.getElementById==='function'&&document.getElementById(
 .bgc{position:relative}.bgk{position:absolute;top:5px;right:6px;background:var(--c);color:#10141a;font:800 11px Georgia;padding:1px 7px;border-radius:9px;box-shadow:0 1px 3px #0008}.bgk.z{background:#2a3442;color:#8a97a8}\n@keyframes bgspin{to{transform:translateX(-14px)}}.bgspin{animation:bgspin .35s linear infinite}.bgspin.slow{animation-duration:2.4s}\n@keyframes bgsp{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}.bgsparks .sp{fill:#ffd067;animation:bgsp .55s ease-out infinite}.sp0{--dx:-10px;--dy:3px}.sp1{--dx:11px;--dy:2px;animation-delay:.12s}.sp2{--dx:-6px;--dy:-4px;animation-delay:.25s}.sp3{--dx:7px;--dy:-5px;animation-delay:.34s}.sp4{--dx:-14px;--dy:-1px;animation-delay:.44s}\n@media(prefers-reduced-motion:reduce){.bgspin,.bgsparks .sp,.bgc.cur,.bgu i{animation:none}}\n.bgb{height:6px;border-radius:3px;background:#1d2a38;margin:3px 0;overflow:hidden}.bgb i{display:block;height:100%;background:var(--c)}.bgl{display:flex;gap:1px;margin-top:3px}.bgl s{flex:1;height:8px;border-radius:1px}`;
 (document.head||document.body).appendChild(sty);
 BIT.pal=PAL;BIT._svg=bitSVG;W.BIT=BIT;
-if(W.BP)BP.extras.push(()=>BIT.gallery()+BIT.html());
+/* a tennivaló (javítás, csere, vásárlás) elöl; a katalógus összecsukva alatta */
+if(W.BP)BP.extras.push(()=>BIT.html()+(BP.wrap?BP.wrap(BIT.gallery(),'bcat'):BIT.gallery()));
 })(typeof window!=='undefined'?window:globalThis);

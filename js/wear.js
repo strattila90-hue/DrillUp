@@ -19,6 +19,7 @@ const WEAR={prevX:null,
  repair(){let b=false;try{b=!!base()}catch(e){}if(!b)return toast('🛞 A lánctalpat csak a bázison lehet felújítani.');
   const c=WEAR.cost();if(WEAR.tk()<=0)return;if(S.cash<c)return toast('Nincs elég pénzed.');S.cash-=c;S.tk=0;try{msg('🛞 Lánctalp felújítva ('+c.toLocaleString(window.I18N&&I18N.lang==='en'?'en-US':'hu-HU')+' Ft).')}catch(e){}if(W.clank)clank(.5);try{view()}catch(e){}},
  html(){const t=WEAR.tk(),c=WEAR.cost(),b=(()=>{try{return!!base()}catch(e){return false}})();
+  if(t<.05)return`<div class="card">🛞 <b>Lánctalp</b> <span class="mu">kopás 0% – új állapot ✔</span></div>`;/* nincs mit felújítani: egy sor */
   return`<div class="card">🛞 <b>Lánctalp</b><div class="mu">Kopás <b class="${t>=90?'bad':''}">${t.toFixed(1).replace('.',',')}%</b> · tapadás ${Math.round(WEAR.mf()*100)}%-a az újnak</div><div class="lad">${typeof lad==='function'?lad(1-t/100,0):''}</div>
   <button class="b g" style="width:100%" ${b&&t>0&&S.cash>=c?'':'disabled'} onclick="WEAR.repair()">Felújítás – ${c.toLocaleString(window.I18N&&I18N.lang==='en'?'en-US':'hu-HU')} Ft</button>${b?'':'<div class="mu">Csak a bázison.</div>'}</div>`}};
 W.WEAR=WEAR;
