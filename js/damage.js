@@ -111,9 +111,9 @@ const DMG={P:[],B:null,fl:0,hot:0,lastHp:100,tt:0,
   try{save()}catch(e){}try{view()}catch(e){}
   msg('🪦 Mindent elvesztettél. Új gép, nulla pénz-előny: kezdd elölről! Az emlékhelyet a műhely mellett találod (felszín, bal oldal).');if(W.BB&&BB.get())setTimeout(()=>{try{msg('📼 A fekete doboz rögzítette, mi történt – nyomd meg a „Mi történt?” gombot.')}catch(e){}},4200)},
  // ---- rajzolás a világban
- world(V){const x=V.x,tb=S.tb;
+ world(V){const x=V.x,tb=S.tb;DMG.tombR=null;
   // sírkő a műhely mellett, a felszínen
-  if(Array.isArray(tb)&&tb.length){const sx=V.SX(TOMB_X);if(sx>-60&&sx<V.w+60&&V.Ys>-120&&V.Ys<V.h+60){DMG.tomb(x,sx,V.Ys,V,tb)}}
+  if(Array.isArray(tb)&&tb.length){const sx=V.SX(TOMB_X);if(sx>-60&&sx<V.w+60&&V.Ys>-120&&V.Ys<V.h+60){DMG.tomb(x,sx,V.Ys,V,tb);DMG.tombR={x:sx-28,y:V.Ys-62,w:104,h:68}/* koppintás: 📼 Mi történt? (blackbox.js) */}}
   // a robbanás a világban (a gép helyén)
   const B=DMG.B;if(B){const sx=V.SX(B.x-6*B.f),sy=V.SY(B.d),K=V.K;x.save();x.translate(sx,sy);DMG.blast(x,B,K,V);x.restore()}},
  tomb(x,sx,Y0,V,tb){const last=tb[tb.length-1],best=tb.reduce((a,b)=>Math.max(a,b.d||0),0),day=V.day==null?1:V.day;x.save();x.translate(sx,Y0);
@@ -132,6 +132,7 @@ const DMG={P:[],B:null,fl:0,hot:0,lastHp:100,tt:0,
   // tábla az előző rekordokkal
   if(tb.length>1||true){x.fillStyle='#4a3a24';x.fillRect(34,-18,2,18);x.fillStyle='#6b5434';x.fillRect(30,-30,44,13);x.strokeStyle='#2a2013';x.lineWidth=.8;x.strokeRect(30,-30,44,13);x.fillStyle='#f0e6cc';x.font='4.4px Georgia';x.textAlign='left';
    x.fillText('Előző rekord: '+DMG.fd(last.d||0),32,-24);x.fillText('Eddig '+tb.length+'× tört össze',32,-19)}
+  if(W.BB&&BB.get()){x.fillStyle='#ffe2a0';x.font='bold 5px Georgia';x.textAlign='center';x.fillText('📼 Mi történt? – koppints',24,9)}
   x.restore()},
  fd(m){m=+m||0;return m>=1000?(m/1000).toFixed(m>=1e5?0:2).replace('.',',')+' km':Math.round(m)+' m'},
  blast(x,B,K,V){const t=B.t;

@@ -65,6 +65,13 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.80
+- **Life-saving early warning – before it happens:** a horizontal warning strip tells you how much time you have, and one tap fixes it:
+  - 🔥 / 🗜 **overload:** “the armor fails in about N s” – in real seconds, accounting for accelerated game time. Tap: ⌂ home (the trip home runs in real time, so the armor lasts much longer).
+  - 💥 **fall:** when the fall brake is OFF and the speed exceeds 75% of the lethal impact speed (computed from the armor's condition). Tap: brake ON.
+  - ⛽ **fuel** (with automatic return off): when the tank only covers the way back. Tap: ⌂ home.
+- **Tombstone:** tapping the memorial at the surface also opens the “📼 What happened?” report.
+
 ## v5.79
 - **📼 What happened? – black box:** when the machine explodes (heat, pressure, impact) or is lost (out of fuel), a “📼 What happened?” button appears on the Drill view. The report explains what happened, how it led there (a chart of the last seconds: armor, depth, heat load / fuel, plus the last messages), why (e.g. “the rock was 900 °C, your armor withstands 150 °C”, “30 m/s impact, limit 10 m/s, the fall brake was OFF”), and what to do next time.
 - The report survives the restart and can be opened later on the Knowledge tab. Available in Hungarian and English.
