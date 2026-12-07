@@ -65,6 +65,9 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.86 – used, dirty, three-dimensional rocker switches
+- The ENGINE and GENERATOR switches sit on worn, painted steel plates with rivets, scratches, oil stains and rust streaks running down from the rivets. The bakelite rocker sits in a recessed frame, and its pressed half tilts inward with perspective, so the switch looks three-dimensional. The raised half is polished by fingers, the I / O marking is worn and the lamp glass is dusty. The handler and behaviour are unchanged.
+
 ## v5.85 – new control panel, automatic RPM, proportional fall brake
 - **No slow motion**: the automatic 1/8× slow-motion clip during drilling (on layer change, every 6 min) is off by default. It used to pause the game, which felt like lag. (`S.set.slowmo = 1` turns it back on.)
 - **Automatic RPM**: the RPM slider is gone. While drilling, the automatic control keeps the set RPM (60 by default) but lowers it in hard rock, so the bit never overspeeds. The economy is unchanged. The panel shows "AUTO 60 rpm".
