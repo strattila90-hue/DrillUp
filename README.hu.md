@@ -65,6 +65,9 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.86 – használt, koszos, térhatású billenőkapcsolók
+- A MOTOR és GENERÁTOR kapcsoló kopott, festett acéllemezen ül, szegecsekkel, karcokkal, olajfoltokkal, a szegecsek alól lefutó rozsdával. A bakelit billenő mélyített keretben van, és a megnyomott fele perspektívával befelé dől, így látszik a térhatás. A kiálló fele ujjtól fényesre kopott, az I / O festés kopott, a lámpaüveg poros. A kezelő és a működés nem változott.
+
 ## v5.85 – új kezelőpult, automata fordulat, fokozatos zuhanófék
 - **Nincs lassított felvétel**: a fúrás közben (rétegváltáskor, 6 percenként) automatikusan induló 1/8-os lassított jelenet alapból kikapcsolt – eddig megállította a játékot, ami akadásnak tűnt. (`S.set.slowmo = 1` visszakapcsolja.)
 - **Automata fordulat**: a fordulat-csúszka megszűnt. Fúrás közben az automata a beállított fordulatot (alapból 60 rpm) tartja, de kemény kőzetben magától lejjebb veszi, így sosem pörög túl. A gazdaság nem változik. A pulton „AUTO 60 rpm” látszik.
