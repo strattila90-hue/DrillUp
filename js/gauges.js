@@ -95,7 +95,7 @@ function needle(x,cx,cy,a,len,col,w){x.save();x.translate(cx+1,cy+1.6);x.rotate(
  const g=x.createRadialGradient(cx-1,cy-1,0,cx,cy,w*2.2);g.addColorStop(0,'#eee');g.addColorStop(1,'#2a2a2a');x.fillStyle=g;x.beginPath();x.arc(cx,cy,w*2,0,TAU);x.fill();x.fillStyle='#b8261c';x.beginPath();x.arc(cx,cy,w*.8,0,TAU);x.fill()}
 function lamp(x,px,py,r,on,col){const g=x.createRadialGradient(px-r*.3,py-r*.3,0,px,py,r);g.addColorStop(0,on?'#fff':'#bbb');g.addColorStop(.35,on?col:'#3a3a3a');g.addColorStop(1,on?'#3a0a05':'#111');x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,TAU);x.fill();x.strokeStyle='#888';x.lineWidth=.8;x.stroke();
  if(on){x.fillStyle=col.replace('rgb','rgba').replace(')',',.25)');x.beginPath();x.arc(px,py,r*2.2,0,TAU);x.fill()}}
-function draw(cv,d,ts){const w=cv.clientWidth,h=cv.clientHeight;if(w<10||h<10)return;const lum=safe(()=>S.depth>2?1:0)===1;d._lum=lum;const dp=Math.min(3,(W.devicePixelRatio||1)*(W.DESK?DESK.u||1:1))/* nagy kijelzőn a CSS-nagyítással élesen */,key=w+'x'+h+'@'+dp+(lum?'L':'');
+function draw(cv,d,ts){const w=cv.clientWidth,h=cv.clientHeight;if(w<10||h<10)return;const lum=safe(()=>S.depth>2?1:0)===1;d._lum=lum;const dp=Math.min((W.DESK&&DESK.u>1)?3:2,(W.devicePixelRatio||1)*(W.DESK?DESK.u||1:1))/* nagy kijelzőn a CSS-nagyítással élesen; telefonon legfeljebb 2× (3× sűrűségen is éles, de feleannyi pixel) */,key=w+'x'+h+'@'+dp+(lum?'L':'');
  if(cv._k!==key){cv._k=key;cv.width=Math.round(w*dp);cv.height=Math.round(h*dp);const f=document.createElement('canvas');f.width=cv.width;f.height=cv.height;const fx=f.getContext('2d');fx.scale(dp,dp);
   (d.t==='round'?roundFace:d.t==='olive'?oliveFace:tubeFace)(fx,w,h,d);cv._f=f;cv._sig=''}
  // rugózott mutató (valódi időlépéssel, a képkockaszámtól független) + remegés járó motornál
@@ -126,8 +126,11 @@ const TR={k:0,els:null,et:0,
 GAU.TR=TR;
 if(W.on)on('frame',dt=>{try{TR.step(dt,performance.now())}catch(e){}});
 let last=0,lastFit=0,GL=null;
+// a pult takarása a játékkép alján (W.HUDB, --hb) – akkor is, ha nincs jobb oldali műszeroszlop (v5.83: a műszerek a pultban vannak)
+function fitB(){try{const cv=document.getElementById('cv'),dk=document.querySelector('.dock');if(cv&&dk&&getComputedStyle(dk).position==='absolute'){const a=cv.getBoundingClientRect(),r=dk.getBoundingClientRect();W.HUDB=r.height>0?Math.max(0,Math.round(a.bottom-r.top)):0}else W.HUDB=0}catch(e){}
+ try{const st=document.getElementById('stage');if(st&&st._hb!==W.HUDB){st._hb=W.HUDB;st.style.setProperty('--hb',(W.HUDB||0)+'px')}}catch(e){}}
 // a jobb oldali műszeroszlop: ami nem fér ki a játékkép aljáig (a vezérlőpult fölé), azt elrejti – kis kijelzőn nem lóg a pult alá
-function fitR(){const g=document.querySelector('.gauges.hudR');if(!g)return;const pw=g.parentElement&&g.parentElement.getBoundingClientRect();if(!pw)return;
+function fitR(){const g=document.querySelector('.gauges.hudR');if(!g){fitB();W.GRR=null;return}const pw=g.parentElement&&g.parentElement.getBoundingClientRect();if(!pw)return;
  let lim=Math.min(pw.bottom,W.innerHeight||1e9);const dk=document.querySelector('.dock');if(dk){const r=dk.getBoundingClientRect();if(r.height>0&&r.top>pw.top+40)lim=Math.min(lim,r.top)}
  try{const cv=document.getElementById('cv');if(cv&&dk&&getComputedStyle(dk).position==='absolute'){const a=cv.getBoundingClientRect(),r=dk.getBoundingClientRect();W.HUDB=r.height>0?Math.max(0,Math.round(a.bottom-r.top)):0/* rejtett pult (filmes mód) nem foglal helyet */}else W.HUDB=0}catch(e){}
  try{const st=document.getElementById('stage');if(st&&st._hb!==W.HUDB){st._hb=W.HUDB;st.style.setProperty('--hb',(W.HUDB||0)+'px')}}catch(e){}

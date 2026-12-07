@@ -65,6 +65,26 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.83 – a Fúrás képernyő fedélzeti vezérlőfelülete
+- **Felső állapotsáv**: játékidő, mélység, oldalirányú távolság, páncél és **rendszerállapot-lámpa** (RENDBEN / FIGYELEM / KRITIKUS). A lámpára koppintva a riasztások listája nyílik.
+- **Szabad játéktér**: a jobb oldali műszeroszlop a pultba került, így semmi nem takarja a gép jobb oldalát. A minitérkép, a szeizmográf és a réteg-kártya külön kezelhető ablak (👁).
+- **Műszerfal**: nyomás, hőmérséklet, raktár és fúrófej egyforma órákon, alattuk a valós érték és zöld / sárga / piros állapotlámpa. A nyomás és a hő a páncél határához, a raktár a telítettséghez, a fej a kopáshoz mérve.
+- **Csoportokba rendezett vezérlőpult**:
+  - **MOZGÁS**: nagy joystick, alatta az irány, a sebesség és az automatikus menet (retesz, ⌂ haza, csörlő) állapota;
+  - **FÚRÁS**: fordulat, fúrási terhelés, fej kopása;
+  - **ENERGIA**: üzemanyag, PORG., motor, generátor, HYD;
+  - **MŰVELETEK**: SZONDA, FELSZÍN (vízszintes tolókar), ZUHANÓFÉK.
+- **Prioritásos riasztási rendszer** a meglévő jelzésekből: kritikus > túlmelegedés > nyomás > üzemanyag > meghibásodás > egyéb. A figyelmeztető sávba független, azonnali veszély (kritikus oxigén, gáz, kőzetütés, falösszenyomódás) is bekerül. A gombok csak a játék meglévő műveleteit indítják (⌂ haza, fék BE, szellőztetés, tankolás), és csak koppintásra.
+- Kis és alacsony kijelzőn tömörebb, széles kijelzőn egysoros konzol. Az automatikus pultméret 1×, mert a konzol eleve telefonra méretezett (a Beállításokban továbbra is nagyítható).
+- Játékszabály, gazdaság, fizika és mentés nem változott.
+
+## v5.82
+- **Sima játék 120 Hz-es telefonokon**: a játék a kijelző saját (120/144 Hz) frissítése helyett egyenletes 60 fps-sel rajzol – feleannyi munka, nincs akadás és melegedés. A minőségszabályzó így végre észreveszi, ha a telefon nem bírja, és magától visszavesz. Beállítások → Képfrissítés: 60 fps (ajánlott) / 30 fps (akkumulátorkímélő) / a kijelző maximuma.
+- **Átdolgozott joystick**: kisebb holtjáték (hamarabb reagál), az átló közelében „ragad” az irány (nem ugrál ide-oda, a gép nem áll meg–indul), irányváltáskor rövid rezgés, és a kar képe képkockánként egyszer frissül a sok érintésjel helyett. Lekerült a joystickot minden mozdulatnál újrafestő árnyék-szűrő.
+- Kevesebb képkockánkénti munka: a lángcsík nem animálódik folyamatosan, a műszerek telefonon legfeljebb 2× felbontással rajzolódnak.
+- A játéktér fölötti panelekről (alsó pult, kerek gombok, felső sáv, üzenetek) lekerült a drága háttér-elmosás.
+- **Kezelőgombok mérete** (Beállítások): Automatikus / Kisebb / Normál / Nagy / Extra nagy. Automatikusan telefonon nagyobb (427 px széles kijelzőn ≈1,15×, keskenyebben arányosan kevesebb): nagyobb joystick, kerek gombok és mérőórák, a pult elemei mégis kiférnek.
+
 ## v5.81
 - **Műhely – kevesebb görgetés és kattintás:**
   - **🔧 Mindent rendbe:** minden alfül tetején egy sáv mutatja, mi szorul szervizre (páncél, tank, fúrófej, lánctalp, generátor), és egy gombbal mindet elintézi (pénz híján a páncél és a tank előbb). Ha nincs teendő, a sáv eltűnik.
