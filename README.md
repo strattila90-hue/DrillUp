@@ -65,6 +65,17 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.85 – new control panel, automatic RPM, proportional fall brake
+- **No slow motion**: the automatic 1/8× slow-motion clip during drilling (on layer change, every 6 min) is off by default. It used to pause the game, which felt like lag. (`S.set.slowmo = 1` turns it back on.)
+- **Automatic RPM**: the RPM slider is gone. While drilling, the automatic control keeps the set RPM (60 by default) but lowers it in hard rock, so the bit never overspeeds. The economy is unchanged. The panel shows "AUTO 60 rpm".
+- **Square gauges**: pressure, temperature, cargo and bit are rounded-square needle gauges side by side, filling the full width. Each shows the real value and a green/yellow/red lamp. The ▴ / ▾ button still collapses them to one row.
+- **2-in-1 tank**: the fuel and dust-generator level indicators are one display, twice as large (left: fuel, right: dust generator charge). Tap the left side to refuel, the right side to see the dust generator status.
+- **Rocker switches**: the engine and generator gauges are now I/O rocker switches on the existing on/off handlers. Each shows a status lamp and a value (OFF / START / ON + load).
+- **SURFACE lever removed from OPERATIONS**: it did the same as the HOME button, so it was a duplicate. Bit wear was also removed from the DRILLING row, because the DRILL BIT gauge shows it.
+- **Vertical proportional fall brake**: an industrial slide lever. Bottom is OFF, in between gives proportional braking force (5% steps, clicks every 10%), and top (≥ 90%) is ON, which stops the machine in the shaft. A tap still toggles ON/OFF, and the B key and the alarm's "Brake ON" button still work.
+- **Surface**: on the surface the machine sits in the lower part of the view (more sky and base buildings). The top strip shows "surface" and the joystick status shows "STOPPED · BASE". The minimap and layer card no longer cover the base on the surface and come back underground.
+- **Uniform button sizes**: all round buttons over the game area are 40 px. The panel controls share the same heights (energy row, 44 px PROBE button).
+
 ## v5.84 – more room for the game on the Drill screen
 - **Collapsible instrument panel**: pressure, temperature, cargo and bit can also be shown as one compact row (lamp + short name + real value). It is compact by default on short phone screens (below 900 px). The **▾ / ▴** button opens and closes it, and the choice is kept. Tapping the BIT value in the compact row opens the Drill bit sheet, just like the large gauge.
 - **One tools button**: the round buttons over the game area (🎬 cinema, cockpit view, 👁 displays, 🎓 classroom) are now behind a single tools button. One tap shows them, another tap hides them, and the choice is kept. The context buttons 🗼 drilling rig and 💡 lights are always shown.

@@ -65,6 +65,17 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.85 – új kezelőpult, automata fordulat, fokozatos zuhanófék
+- **Nincs lassított felvétel**: a fúrás közben (rétegváltáskor, 6 percenként) automatikusan induló 1/8-os lassított jelenet alapból kikapcsolt – eddig megállította a játékot, ami akadásnak tűnt. (`S.set.slowmo = 1` visszakapcsolja.)
+- **Automata fordulat**: a fordulat-csúszka megszűnt. Fúrás közben az automata a beállított fordulatot (alapból 60 rpm) tartja, de kemény kőzetben magától lejjebb veszi, így sosem pörög túl. A gazdaság nem változik. A pulton „AUTO 60 rpm” látszik.
+- **Négyzetes műszerek**: a nyomás, a hő, a raktár és a fúrófej lekerekített négyzetes, mutatós órák egymás mellett, a teljes szélességet kitöltve. Mindegyiken látszik a valós érték és a zöld/sárga/piros lámpa. A ▴ / ▾ gomb továbbra is egysoros sávvá csukja őket.
+- **2 az 1-ben tartály**: az üzemanyag- és a porgenerátor-szintjelző egyetlen, kétszer nagyobb kijelzőben van (bal: üzemanyag, jobb: porgenerátor töltése). A bal oldalára koppintva tankolsz, a jobbra koppintva a porgenerátor állapotát látod.
+- **Billenőkapcsolók**: a motor és a generátor órája I/O billenőkapcsoló lett, a meglévő be/ki kezelőkkel. Mindkettőn látszik az állapotlámpa és az érték (KI / INDUL / BE + terhelés).
+- **FELSZÍN kar törölve a MŰVELETEK-ből**: ugyanazt teszi, mint a HAZA gomb, felesleges volt a dupla kijelzés. A FÚRÁS sorból a fej kopása is kikerült, mert a FÚRÓFEJ óra mutatja.
+- **Függőleges, fokozatos zuhanófék**: ipari tolókar. Lent KI, közte arányos fékerő (5%-os lépések, 10%-onként kattan), fent (≥ 90%) BE, ilyenkor a gép megáll az aknában. Egy koppintás továbbra is BE/KI kapcsol, a B billentyű és a riasztás „Fék BE” gombja is működik.
+- **Felszín**: a gép a felszínen a kép alsó részére kerül (több ég, a bázis épületei), a felső sávban „felszín”, a joystick alatt „ÁLL · BÁZIS” látszik. A minitérkép és a réteg-kártya a felszínen nem takar, föld alatt visszajön.
+- **Egységes gombméret**: a játéktér kerek gombjai mind 40 px-esek. A pult kezelői egyforma magasak (energiasor, 44 px-es SZONDA).
+
 ## v5.84 – nagyobb játéktér a Fúrás képernyőn
 - **Összecsukható műszerfal**: a nyomás, hő, raktár és fúrófej egysoros, tömör sávként is látszik (lámpa + rövid név + valós érték). Alacsony telefonkijelzőn (900 px alatt) alapból tömör; a **▾ / ▴** gombbal nyitható-csukható, a választás megmarad. A tömör sávban a FEJ értékére koppintva ugyanúgy a Fúrófej-lap nyílik, mint a nagy órán.
 - **Egy eszközgomb**: a játéktér kerek gombjai (🎬 film, fülke-nézet, 👁 kijelzők, 🎓 tanterem) egyetlen eszközgomb mögé kerültek. Koppintásra kinyílnak, újabb koppintásra elrejtőznek, és a választás megmarad. A helyzetfüggő 🗼 fúróállomás és 💡 világítás gomb továbbra is mindig látszik.
