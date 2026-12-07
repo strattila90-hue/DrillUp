@@ -55,19 +55,24 @@ const TRK={MAT,SKIN,FORGE,
   const stat=(l,v,u)=>`<span class="tkS"><small>${l}</small><b>${v}${u||''}</b></span>`;
   let h=`<div class="card tkHero"><div class="tkPrev">${TRK.svg(o.m,o.sk,o.lv)}</div><div class="tkHd"><b>🛞 ${tr(m.n)}${o.m===4&&o.lv?' +'+o.lv:''}</b><span class="mu">${tr('Kinézet')}: ${tr(sk.n)} · ${tr('két lánctalp-egység (hátsó és első forgóváz)')}</span></div>
   <div class="tkStats">${stat(tr('Tapadás'),'+'+pc(TRK.mu()),'%')}${stat(tr('Kopás'),Math.round(TRK.wr()*100),'%')}${stat(tr('Sebesség'),'+'+pc(TRK.spd()),'%')}${stat(tr('Hőtűrés'),TRK.heat(),' °C')}</div></div>`;
+  if(W.WEAR)h+=WEAR.html();/* a kopás / felújítás (a gyakori tennivaló) elöl */
   h+=`<h3 class="tkH">${tr('Összetétel')}</h3>`;
+  let later='',nl=0;/* a még nem megvehető (későbbi / titkos) anyagok összecsukva – kevesebb görgetés */
   MAT.forEach((q,i)=>{const own=o.own.includes(i),cur=o.m===i,lock=q.ash&&!o.ash,p=Math.round(q.p*k),prevOk=i===0||o.own.includes(i-1);
    let btn;if(cur)btn=`<button class="b" disabled>✔ ${tr('Felszerelve')}</button>`;else if(own)btn=`<button class="b" onclick="TRK.buy(${i})">${tr('Felszerel')}</button>`;
    else if(q.ash)btn=`<button class="b" disabled>🔒 ${tr('Csak ajándékba')}</button>`;else btn=`<button class="b g" ${b&&S.cash>=p&&prevOk?'':'disabled'} onclick="TRK.buy(${i})">${ft(p)}</button>`;
-   h+=`<div class="card tkRow${cur?' on':''}${lock?' lock':''}${q.ash?' ash':''}"><div class="tkIc">${TRK.svg(i,cur?o.sk:(q.ash?5:0),q.ash?o.lv:0,1)}</div><div class="tkTx"><b>${lock?'??? – '+tr('a Tűzhegy titka'):tr(q.n)}</b><span class="mu">${lock?tr('Valaki a Tűzhegy előtti gerincen talán megajándékoz vele…'):tr(q.d)}</span>
-   <span class="tkMini">${tr('tapadás')} +${Math.round(q.mu*100)}% · ${tr('kopás')} ${Math.round(q.wr*100)}% · ${tr('sebesség')} +${Math.round((q.sp-1)*100)}%${q.heat?' · '+q.heat+' °C':''}</span></div>${btn}</div>`});
+   const row=`<div class="card tkRow${cur?' on':''}${lock?' lock':''}${q.ash?' ash':''}"><div class="tkIc">${TRK.svg(i,cur?o.sk:(q.ash?5:0),q.ash?o.lv:0,1)}</div><div class="tkTx"><b>${lock?'??? – '+tr('a Tűzhegy titka'):tr(q.n)}</b><span class="mu">${lock?tr('Valaki a Tűzhegy előtti gerincen talán megajándékoz vele…'):tr(q.d)}</span>
+   <span class="tkMini">${tr('tapadás')} +${Math.round(q.mu*100)}% · ${tr('kopás')} ${Math.round(q.wr*100)}% · ${tr('sebesség')} +${Math.round((q.sp-1)*100)}%${q.heat?' · '+q.heat+' °C':''}</span></div>${btn}</div>`;
+   if(cur||own||(prevOk&&!q.ash)||!(W.BP&&BP.acc))h+=row;else{later+=row;nl++}});
+  if(later)h+=BP.acc('tlater',`🔒 <b>${tr('Későbbi anyagok')}</b> <span class="mu">(${nl})</span>`,later);
   if(o.ash){const nx=FORGE[o.lv],p=nx?Math.round(nx*k):0;
    h+=`<div class="card tkForge"><b>🔥 ${tr('Kovácsolás a Tűzhegy lángjában')}</b><div class="tkPips">${FORGE.map((_,i)=>`<i class="${i<o.lv?'on':''}"></i>`).join('')}</div><span class="mu">${tr('Minden szint: +2% tapadás, −4% kopás, +3% sebesség, +150 °C hőtűrés.')}</span>
    ${nx?`<button class="b g" style="width:100%" ${b&&S.cash>=p?'':'disabled'} onclick="TRK.forge()">${tr('Átkovácsolás')} (${o.lv+1}/${FORGE.length}) – ${ft(p)}</button>`:`<div class="mu ok"><b>${tr('Tökéletesre kovácsolva')} ✔</b></div>`}</div>`}
-  h+=`<h3 class="tkH">${tr('Kinézet')}</h3><div class="tkSk">`+SKIN.map((s,i)=>{if(s.ash&&!o.ash)return'';const own=o.sko.includes(i),cur=o.sk===i;
+  const skH=`<div class="tkSk">`+SKIN.map((s,i)=>{if(s.ash&&!o.ash)return'';const own=o.sko.includes(i),cur=o.sk===i;
    return`<button class="tkSw${cur?' on':''}" onclick="TRK.skinSet(${i})" ${!own&&S.cash<(s.p||0)?'disabled':''}><i style="background:${s.c||'#5b5852'};${s.glow?'box-shadow:0 0 10px #ff7a2a':''}"></i><b>${tr(s.n)}</b><small>${own?(cur?'✔':tr('megvan')):ft(s.p||0)}</small></button>`}).join('')+'</div>';
+  h+=W.BP&&BP.acc?BP.acc('skin',`🎨 <b>${tr('Kinézet')}</b> <span class="mu">${tr(sk.n)}</span>`,skH):`<h3 class="tkH">${tr('Kinézet')}</h3>`+skH;
   if(!b)h+=`<div class="mu bad">${tr('Anyagcsere és kovácsolás csak a bázison.')}</div>`;
-  return h+(W.WEAR?WEAR.html():'')},
+  return h},
  // kis előnézet (SVG): lánctagok, kerekek, anyag-szín, kinézet-szín, kovácsolt izzás
  svg(i,sk,lv,small){const m=MAT[i]||MAT[0],s=SKIN[sk]||SKIN[0],lk=m.col||'#55524c',hub=s.hub,ash=!!m.ash,W0=small?96:220,H0=small?40:84;
   let o=`<svg viewBox="0 0 220 84" width="${W0}" height="${H0}" class="tkSvg">`;

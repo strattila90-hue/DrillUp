@@ -65,6 +65,23 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.81
+- **Workshop – less scrolling and tapping:**
+  - **🔧 Fix everything:** a strip at the top of every sub-tab shows what needs service (armor, tank, drill bit, tracks, generator) and one button handles all of it (with limited money armor and tank first). It disappears when nothing is due.
+  - **Dots on the sub-tabs** where something needs attention.
+  - **Maintenance:** refuelling, generator and armor in one compact card; the rest (seismograph, lab, reports, challenges, …) are collapsible rows – one open at a time, staying open after a purchase.
+  - **Drill bits:** the store (repair, swap, buy) first, the catalogue collapsed.
+  - **Tracks:** wear first; only the equipped, owned and next buyable materials are shown, later ones and skins collapsed.
+  - **Engineering:** smaller blueprint, the upgrade button always reachable.
+  - On a phone Maintenance is 1866 → 848 px, Tracks 1809 → 883 px, Drill bits 1078 → 446 px long.
+
+## v5.80
+- **Life-saving early warning – before it happens:** a horizontal warning strip tells you how much time you have, and one tap fixes it:
+  - 🔥 / 🗜 **overload:** “the armor fails in about N s” – in real seconds, accounting for accelerated game time. Tap: ⌂ home (the trip home runs in real time, so the armor lasts much longer).
+  - 💥 **fall:** when the fall brake is OFF and the speed exceeds 75% of the lethal impact speed (computed from the armor's condition). Tap: brake ON.
+  - ⛽ **fuel** (with automatic return off): when the tank only covers the way back. Tap: ⌂ home.
+- **Tombstone:** tapping the memorial at the surface also opens the “📼 What happened?” report.
+
 ## v5.79
 - **📼 What happened? – black box:** when the machine explodes (heat, pressure, impact) or is lost (out of fuel), a “📼 What happened?” button appears on the Drill view. The report explains what happened, how it led there (a chart of the last seconds: armor, depth, heat load / fuel, plus the last messages), why (e.g. “the rock was 900 °C, your armor withstands 150 °C”, “30 m/s impact, limit 10 m/s, the fall brake was OFF”), and what to do next time.
 - The report survives the restart and can be opened later on the Knowledge tab. Available in Hungarian and English.

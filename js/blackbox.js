@@ -28,6 +28,7 @@ const BB={buf:[],acc:0,MAX:90,
    S.bb=rep;BB.buf=[];return rep}catch(e){if(W.DBG)DBG.err='blackbox: '+(e.message||e);return null}},
  // mióta volt folyamatosan túlterhelve a páncél (hő / nyomás) a vég előtt (mp), és mennyi páncélt vitt el
  over(b){let i=b.length-1;if(i<0||!(b[i].r>1))return{s:0,hp:0};while(i>0&&b[i-1].r>1)i--;return{s:Math.round((b[b.length-1].t-b[i].t)/1000),hp:Math.round(b[i].hp-b[b.length-1].hp)}},
+ tap(px,py,T){if(!T||!(px>=T.x&&px<=T.x+T.w&&py>=T.y&&py<=T.y+T.h))return false;return BB.open()},
  get(){const r=typeof S!=='undefined'&&S.bb;return r&&typeof r==='object'&&!Array.isArray(r)&&r.k?r:null},
  // ---- elemzés: mi, hogyan, miért, mit tegyél ----
  analyze(r){const I=r.info||{},u=r.u||{},out={title:'',what:'',how:[],why:[],tips:[]};const sh=(typeof H!=='undefined'&&H[u.h])||null,nx=(typeof H!=='undefined'&&H[(u.h|0)+1])||null;
@@ -98,5 +99,11 @@ const BB={buf:[],acc:0,MAX:90,
   b.textContent='📼 '+L('Mi történt?','What happened?');b.style.display='block'}
 };
 W.BB=BB;
+// koppintás a sírkőre (felszín, a műhely mellett): a legutóbbi jelentés megnyitása
+if(typeof document!=='undefined'&&document.addEventListener){let dn=null;document.addEventListener('pointerdown',e=>{dn=e.target&&e.target.id==='cv'?{x:e.clientX,y:e.clientY,t:Date.now()}:null},true);
+ document.addEventListener('pointerup',e=>{if(!dn||!e.target||e.target.id!=='cv')return;const d=dn;dn=null;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>9||Date.now()-d.t>600)return;
+  if(!BB.get()||!W.DMG||!DMG.tombR||(W.CAM&&CAM.z<.99)||(W.ZM&&(ZM.t>1||ZM.z>1.02))||(W.LOOK&&LOOK.busy()))return;
+  const r=e.target.getBoundingClientRect(),D=W.DESK&&DESK.pt?DESK.pt:v=>v,p0=[D(e.clientX-r.left),D(e.clientY-r.top)],[px,py]=W.LOOK?LOOK.map(p0[0],p0[1]):p0,T=DMG.tombR;
+  if(BB.tap(px,py,T))e.stopPropagation()},true)}
 if(W.on){let ut=0;on('frame',dt=>{try{BB.tick(Math.min(dt||0,.5));ut+=dt||0;if(ut>.4){ut=0;BB.ui()}}catch(e){if(W.DBG)DBG.err='blackbox: '+(e.message||e)}})}
 })(typeof window!=='undefined'?window:globalThis);

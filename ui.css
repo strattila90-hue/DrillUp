@@ -797,3 +797,8 @@ body.ckon .gauges.hudR,body.ckon #mmap,body.ckon #srfCard,body.ckon #stoCard,bod
 html.mmw #mm.v2 .in{margin:0 4vw 0 auto!important;max-width:470px!important;width:100%}
 html.mmw #mm.v2{justify-content:center}
 @media (prefers-reduced-motion:reduce){#mm.v2 .in>*,#mm.v2 .ttl,#mm.v2 .memb,#mm.v2 .memb .icn,#mm.v2 .mgo,#mm.v2 .mgo::after,#mm.v2 .mbar u{animation:none!important}}
+/* v5.81 – Műhely: tömörebb lánctalp-lista (kevesebb görgetés) */
+.tkPrev{padding:2px 0 0}.tkPrev .tkSvg{width:min(100%,240px)}.tkHero{gap:4px}.tkH{margin:10px 0 6px}
+.tkRow{padding:8px 10px!important;gap:8px}.tkIc .tkSvg{width:64px;height:auto}.tkRow .tkTx b{font-size:14px}
+.tkRow .tkTx>.mu{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;line-height:1.3}.tkRow .b{min-width:84px;padding:8px 8px}
+.wsx .tkSk{margin-top:4px}
