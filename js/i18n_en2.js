@@ -260,5 +260,13 @@ W.I18N_LONG=W.I18N_LONG.concat([[/🌙 Éjszaka a napelemek nem termelnek – v�
 "generátor":"generator",
 "📼 Mi történt? – koppints":"📼 What happened? – tap",
 "📼 A fekete doboz rögzítette, mi történt – nyomd meg a „Mi történt?” gombot.":"📼 The black box recorded what happened – press the “What happened?” button.",
-"🔎 Nézelődés: húzással oldalra és fel-le, csippentéssel vagy görgővel nagyítás – 5 mp után a kamera magától visszaáll.":"🔎 Look around: drag to pan sideways and up/down, pinch or scroll to zoom – after 5 s the camera returns by itself."
+"🔎 Nézelődés: húzással oldalra és fel-le, csippentéssel vagy görgővel nagyítás – 5 mp után a kamera magától visszaáll.":"🔎 Look around: drag to pan sideways and up/down, pinch or scroll to zoom – after 5 s the camera returns by itself.",
+"Kezelőgombok mérete":"Control button size",
+"Automatikus (telefonon tömörebb)":"Automatic (more compact on phones)",
+"Nagy (eredeti)":"Large (original)",
+"Extra nagy":"Extra large",
+"Képfrissítés":"Frame rate",
+"60 fps (ajánlott, sima)":"60 fps (recommended, smooth)",
+"30 fps (akkumulátorkímélő)":"30 fps (battery saver)",
+"A kijelző maximuma (120 Hz+: sok munka)":"Display maximum (120 Hz+: heavy load)"
 });})(typeof window!=='undefined'?window:globalThis);

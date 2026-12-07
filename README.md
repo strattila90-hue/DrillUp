@@ -65,6 +65,11 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.82
+- **Smooth play on 120 Hz phones**: the game now renders at a steady 60 fps instead of the display's own 120/144 Hz – half the work, no stutter or heat. The quality governor can now notice when the phone struggles and step down by itself. Settings → Frame rate: 60 fps (recommended) / 30 fps (battery saver) / display maximum.
+- Removed the expensive backdrop blur from panels over the game view (bottom dock, round buttons, top bar, toasts).
+- **Control button size** (Settings): Automatic / Small / Medium / Large / Extra large. Automatic is more compact on phones (0.86×): smaller dock and gauge column, more of the world visible, all 6 round buttons fit.
+
 ## v5.81
 - **Workshop – less scrolling and tapping:**
   - **🔧 Fix everything:** a strip at the top of every sub-tab shows what needs service (armor, tank, drill bit, tracks, generator) and one button handles all of it (with limited money armor and tank first). It disappears when nothing is due.
