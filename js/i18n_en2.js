@@ -268,5 +268,6 @@ W.I18N_LONG=W.I18N_LONG.concat([[/🌙 Éjszaka a napelemek nem termelnek – v�
 "Képfrissítés":"Frame rate",
 "60 fps (ajánlott, sima)":"60 fps (recommended, smooth)",
 "30 fps (akkumulátorkímélő)":"30 fps (battery saver)",
-"A kijelző maximuma (120 Hz+: sok munka)":"Display maximum (120 Hz+: heavy load)"
+"A kijelző maximuma (120 Hz+: sok munka)":"Display maximum (120 Hz+: heavy load)",
+"Minitérkép":"Minimap"
 });})(typeof window!=='undefined'?window:globalThis);

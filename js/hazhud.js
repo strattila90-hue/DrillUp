@@ -32,7 +32,7 @@ const HZH={TX,HZ:10,acc:0,last:'',writes:0,
    st.innerHTML=['rock','conv','gas','water'].map(k=>`<div class="hzL" data-k="${k}" title="${TX[k]}"${k==='gas'?` role="button" aria-label="${TX.gas} – ${TX.vent}"`:''}><b>${IC[k]}</b><span></span></div>`).join('');
    st.addEventListener&&st.addEventListener('pointerdown',e=>{const t=e.target&&e.target.closest&&e.target.closest('.hzL');if(t&&t.getAttribute('data-k')==='gas'&&W.DRV){e.stopPropagation&&e.stopPropagation();DRV.vent()}});
    stage.appendChild(st);o.fresh=true}
-  let hm=document.getElementById('hydM');const rb=document.getElementById('rpmBox');
+  let hm=document.getElementById('hydM');const rb=document.getElementById('hydSlot')||document.getElementById('rpmBox');/* v5.83: a pult Energia-csoportjában saját helye van */
   if(!hm&&rb){hm=document.createElement('span');hm.id='hydM';hm.title=TX.hyd;hm.innerHTML='<b>HYD</b><i class="hzB"><i></i></i><span class="hzV"></span><s title="'+TX.leak+'"></s>';rb.appendChild(hm);o.fresh=true}
   o.st=st;o.hm=hm;return o},
  render(o,L,H,sh){try{const sp=(typeof sheetT!=='undefined'&&sheetT)?1:0;

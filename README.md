@@ -65,6 +65,19 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.83 – onboard control interface for the Drill screen
+- **Top status bar**: game time, depth, lateral distance, armor and a **system status lamp** (ALL OK / CAUTION / CRITICAL). Tap the lamp for the alarm list.
+- **Unobstructed game view**: the right-hand gauge column moved into the console, so nothing covers the right side of the machine. The minimap, seismograph and layer card are separately managed windows (👁).
+- **Instrument panel**: pressure, temperature, cargo and drill bit on equal-sized gauges, each with its real value and a green / yellow / red status lamp. Pressure and heat are measured against the armor limits, cargo against fill level, the bit against wear.
+- **Grouped control console**:
+  - **MOTION**: large joystick, with direction, speed and automatic movement state (latch, ⌂ home, winch) underneath;
+  - **DRILLING**: RPM, drilling load, bit wear;
+  - **POWER**: fuel, dust generator, engine, generator, HYD;
+  - **OPERATIONS**: PROBE, SURFACE (horizontal slide lever), FALL BRAKE.
+- **Prioritised alarm system** built from the existing signals: critical > overheating > pressure > fuel > malfunction > other. Independent immediate dangers (critical oxygen, gas, rock burst, wall convergence) also reach the warning banner. Buttons only trigger existing game actions (⌂ home, brake ON, ventilate, refuel), and only when tapped.
+- More compact on small and short screens, single-row console on wide screens. Automatic console size is 1×, since the console is sized for phones (it can still be enlarged in Settings).
+- No changes to game rules, economy, physics or saving.
+
 ## v5.82
 - **Smooth play on 120 Hz phones**: the game now renders at a steady 60 fps instead of the display's own 120/144 Hz – half the work, no stutter or heat. The quality governor can now notice when the phone struggles and step down by itself. Settings → Frame rate: 60 fps (recommended) / 30 fps (battery saver) / display maximum.
 - **Reworked joystick**: smaller dead zone (responds sooner), the direction "sticks" near diagonals (no flip-flopping, no stop–start of the machine), a short vibration on direction change, and the lever is redrawn once per frame instead of on every touch event. Removed the shadow filter that repainted the whole joystick on every move.
