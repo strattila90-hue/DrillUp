@@ -67,6 +67,8 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 
 ## v5.82
 - **Smooth play on 120 Hz phones**: the game now renders at a steady 60 fps instead of the display's own 120/144 Hz – half the work, no stutter or heat. The quality governor can now notice when the phone struggles and step down by itself. Settings → Frame rate: 60 fps (recommended) / 30 fps (battery saver) / display maximum.
+- **Reworked joystick**: smaller dead zone (responds sooner), the direction "sticks" near diagonals (no flip-flopping, no stop–start of the machine), a short vibration on direction change, and the lever is redrawn once per frame instead of on every touch event. Removed the shadow filter that repainted the whole joystick on every move.
+- Less per-frame work: the flame bar no longer animates continuously, and gauges render at most 2× resolution on phones.
 - Removed the expensive backdrop blur from panels over the game view (bottom dock, round buttons, top bar, toasts).
 - **Control button size** (Settings): Automatic / Smaller / Normal / Large / Extra large. Automatic is larger on phones (≈1.15× on a 427 px wide screen, proportionally less on narrower ones): bigger joystick, round buttons and gauges, while everything in the dock still fits.
 

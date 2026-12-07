@@ -4,6 +4,7 @@
      A minőségszabályzó (Gov) így a valós rajzolási időt méri – 120 Hz-en eddig a lassú képkocka is „gyorsnak” tűnt neki.
    • Kezelőpult mérete (Beállítások): Automatikus / Kisebb / Normál / Nagy / Extra nagy. Automatikusan telefonon nagyobb (≈1,15×),
      nagyobb joystick, gombok és mérőórák. CSS zoom (ugyanaz a technika, mint a nagy kijelzős nagyítás) – a joystick érintése a valós méretből számol.
+   • A joystick árnyék-szűrője (minden mozdulatnál újrafestette az egész kart) és a lángcsík szélesség-animációja lekerül.
    • A játéktér fölötti elemekről lekerül a háttér-elmosás (backdrop-filter): mozgó vászon fölött Androidon képkockánként újra kell mosni.
    Beállítások: S.set.fps (60 | 30 | 0 = a kijelző saját frissítése), S.set.uiz ('a' | szám). */
 (function(W){
@@ -33,6 +34,8 @@ if(typeof document!=='undefined'&&document.createElement){try{const st=document.
  /* a játéktér fölött nincs háttér-elmosás (mozgó vászon fölött drága); helyette kicsit sötétebb háttér */
  '#top,#toast,.dock,#cinBtn,#pnBtn,#lgBtn,#lecBtn,#ckBtn,#rgBtn,.stmb,#relCard{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}'+
  '#cinBtn,#pnBtn,#lgBtn,#lecBtn,#ckBtn,#rgBtn,.stmb{background-color:rgba(10,12,14,.74)!important}'+
+ /* joystick: a gomb saját rétegen mozog (nem festi újra a kart), a drága árnyék-szűrő helyett egyszerű árnyék; a lángcsík szélessége nem animálódik képkockánként */
+ '.joy{filter:none!important;border-radius:50%;box-shadow:0 4px 10px rgba(0,0,0,.5)}.joy .jK{will-change:transform}.kzf i{transition:none!important}'+
  /* kezelőpult-méret (telefonon); a gombok alsó távolsága a pult valós magasságához igazodik */
  'html.uiz .dock.hudB,html.uiz .gauges.hudR,html.uiz #stage #cinBtn,html.uiz #stage #ckBtn,html.uiz #stage #pnBtn,html.uiz #stage #rgBtn,html.uiz #stage #lgBtn,html.uiz #stage #lecBtn,html.uiz #stage .stmb,html.uiz #homeBig{zoom:var(--uiz,1)}'+
  'html.uiz #stage #cinBtn,html.uiz #stage #ckBtn,html.uiz #stage #pnBtn,html.uiz #stage #rgBtn,html.uiz #stage #lgBtn,html.uiz #stage #lecBtn,html.uiz #stage .stmb{bottom:calc(var(--hb,0px) / var(--uiz,1) + 34px)!important}'+

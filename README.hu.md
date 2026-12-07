@@ -67,6 +67,8 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 
 ## v5.82
 - **Sima játék 120 Hz-es telefonokon**: a játék a kijelző saját (120/144 Hz) frissítése helyett egyenletes 60 fps-sel rajzol – feleannyi munka, nincs akadás és melegedés. A minőségszabályzó így végre észreveszi, ha a telefon nem bírja, és magától visszavesz. Beállítások → Képfrissítés: 60 fps (ajánlott) / 30 fps (akkumulátorkímélő) / a kijelző maximuma.
+- **Átdolgozott joystick**: kisebb holtjáték (hamarabb reagál), az átló közelében „ragad” az irány (nem ugrál ide-oda, a gép nem áll meg–indul), irányváltáskor rövid rezgés, és a kar képe képkockánként egyszer frissül a sok érintésjel helyett. Lekerült a joystickot minden mozdulatnál újrafestő árnyék-szűrő.
+- Kevesebb képkockánkénti munka: a lángcsík nem animálódik folyamatosan, a műszerek telefonon legfeljebb 2× felbontással rajzolódnak.
 - A játéktér fölötti panelekről (alsó pult, kerek gombok, felső sáv, üzenetek) lekerült a drága háttér-elmosás.
 - **Kezelőgombok mérete** (Beállítások): Automatikus / Kisebb / Normál / Nagy / Extra nagy. Automatikusan telefonon nagyobb (427 px széles kijelzőn ≈1,15×, keskenyebben arányosan kevesebb): nagyobb joystick, kerek gombok és mérőórák, a pult elemei mégis kiférnek.
 

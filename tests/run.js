@@ -602,7 +602,7 @@ t('személyzet: a bázison kívül nem lehet felvenni; a geológus növeli a mag
 
 group('Z17) v5.74: arányos irányítókar, dombi kapaszkodás, felszíni hazaút, fókusz');
 t('irányítókar: a kitérés szabja a sebességet (12%…100%), végállás / reteszelés / ⌂ = teljes; Shift-billentyű = 25%',()=>{const g=boot(),J=g.sb.JOY,S=g.T.S;
- near(J.thrOf(.35),.12,1e-9);ok(J.thrOf(.6)>.4&&J.thrOf(.6)<.7);eq(J.thrOf(.95),1);
+ near(J.thrOf(J.DZ),.12,1e-9);ok(J.thrOf(.6)>.4&&J.thrOf(.6)<.7);eq(J.thrOf(.95),1);
  S.st='R';J.dir='R';J.drag={moved:true};J.lat=false;J.thr=.3;eq(J.k(),.3);J.lat=true;eq(J.k(),1);J.lat=false;S.st='H';eq(J.k(),1);S.st='R';J.drag=null;eq(J.k(),1);
  g.sb.KB.slow=true;g.sb.KB.last={k:'R',st:'R'};eq(J.k(),.25);g.sb.KB.slow=false;eq(J.k(),1)});
 t('irányítókar: félig húzva lassabban halad a gép, mint teljes kitéréssel',()=>{const run=thr=>{const g=boot(),S=g.T.S,J=g.sb.JOY;g.engineOn();S.fuel=900;g.T.go('R');J.dir='R';J.drag={moved:true};J.lat=false;J.thr=thr;g.frames(120);return S.x};
@@ -692,5 +692,13 @@ t('kezelőgomb-méret: automatikusan telefonon nagyobb, kézzel állítható, ko
  const h=require('vm').runInContext('setBody()',g.sb);ok(/Kezelőgombok mérete/.test(h)&&/MOB\.set\('uiz'/.test(h)&&/Képfrissítés/.test(h)&&/MOB\.set\('fps'/.test(h),'választók');ok(/value="a"[^>]*>Automatikus|selected value="a"/.test(h))});
 t('a játéktér fölött nincs háttér-elmosás, a pult méretezése CSS zoommal; a modul gyorsítótárazva, a rajzolóciklus a korláton át megy',()=>{const fs=require('fs'),R=__dirname+'/../',m=fs.readFileSync(R+'js/mobfit.js','utf8'),sw=fs.readFileSync(R+'sw.js','utf8'),ix=fs.readFileSync(R+'index.html','utf8');
  ok(/backdrop-filter:none!important/.test(m)&&/\.dock/.test(m));ok(/zoom:var\(--uiz/.test(m));ok(sw.includes("'js/mobfit.js'"));ok(/requestAnimationFrame\(draw\);if\(window\.MOB&&!MOB\.due\(ts\)\)return;/.test(ix))});
+t('joystick: kis holtjáték, átló közelében „ragad” (nem ugrál ide-oda), egyértelmű váltásra vált; holtjátékban megáll',()=>{const g=boot(),S=g.T.S,J=g.sb.JOY;g.engineOn();S.fuel=900;S.depth=0;S.x=0;
+ eq(J.dirOf(10,9,null),'R');eq(J.dirOf(9,10,null),'D');eq(J.dirOf(9,10,'R'),'R');eq(J.dirOf(10,-9,'U'),'U');eq(J.dirOf(5,10,'R'),'D');eq(J.dirOf(-10,4,'U'),'L');ok(J.DZ<.35);
+ let n=0;const og=g.sb.go;g.sb.go=function(d){n++;return og.apply(this,arguments)};
+ J.drag={cx:0,cy:0,R:40,id:1,t:0,moved:true,was:false,sx:0,sy:0};const mv=(x,y)=>J.move({pointerId:1,clientX:x,clientY:y});
+ mv(30,0);eq(J.dir,'R');eq(S.st,'R');for(let i=0;i<20;i++)mv(28,i%2?27:29);eq(J.dir,'R','átló körül nem vált');eq(n,1,'nem indít újra: '+n);
+ mv(8,0);eq(J.dir,null,'holtjátékban áll');eq(S.st,'idle');g.sb.go=og;J.drag=null});
+t('joystick: a kar képe képkockánként egyszer frissül (a sok mozgásjelből az utolsó)',()=>{const g=boot(),J=g.sb.JOY;const q=[];g.sb.requestAnimationFrame=f=>{q.push(f);return q.length};let put=[];const op=J.put;J.put=(x,y,l)=>{put.push([x,y,l]);J.pv=null};
+ J.vis(1,0,false);J.vis(2,0,false);J.vis(3,0,true);eq(q.length,1);eq(put.length,0);q.shift()();eq(put.length,1);eq(put[0][0],3);eq(put[0][2],true);J.vis(4,0,false);eq(q.length,1);J.put=op});
 require('./deep')({group,t,eq,near,ok,boot});
 console.log(`\nÖsszesen: ${pass} sikeres, ${fail} sikertelen`);process.exit(fail?1:0);

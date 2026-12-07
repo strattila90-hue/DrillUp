@@ -95,7 +95,7 @@ function needle(x,cx,cy,a,len,col,w){x.save();x.translate(cx+1,cy+1.6);x.rotate(
  const g=x.createRadialGradient(cx-1,cy-1,0,cx,cy,w*2.2);g.addColorStop(0,'#eee');g.addColorStop(1,'#2a2a2a');x.fillStyle=g;x.beginPath();x.arc(cx,cy,w*2,0,TAU);x.fill();x.fillStyle='#b8261c';x.beginPath();x.arc(cx,cy,w*.8,0,TAU);x.fill()}
 function lamp(x,px,py,r,on,col){const g=x.createRadialGradient(px-r*.3,py-r*.3,0,px,py,r);g.addColorStop(0,on?'#fff':'#bbb');g.addColorStop(.35,on?col:'#3a3a3a');g.addColorStop(1,on?'#3a0a05':'#111');x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,TAU);x.fill();x.strokeStyle='#888';x.lineWidth=.8;x.stroke();
  if(on){x.fillStyle=col.replace('rgb','rgba').replace(')',',.25)');x.beginPath();x.arc(px,py,r*2.2,0,TAU);x.fill()}}
-function draw(cv,d,ts){const w=cv.clientWidth,h=cv.clientHeight;if(w<10||h<10)return;const lum=safe(()=>S.depth>2?1:0)===1;d._lum=lum;const dp=Math.min(3,(W.devicePixelRatio||1)*(W.DESK?DESK.u||1:1))/* nagy kijelzőn a CSS-nagyítással élesen */,key=w+'x'+h+'@'+dp+(lum?'L':'');
+function draw(cv,d,ts){const w=cv.clientWidth,h=cv.clientHeight;if(w<10||h<10)return;const lum=safe(()=>S.depth>2?1:0)===1;d._lum=lum;const dp=Math.min((W.DESK&&DESK.u>1)?3:2,(W.devicePixelRatio||1)*(W.DESK?DESK.u||1:1))/* nagy kijelzőn a CSS-nagyítással élesen; telefonon legfeljebb 2× (3× sűrűségen is éles, de feleannyi pixel) */,key=w+'x'+h+'@'+dp+(lum?'L':'');
  if(cv._k!==key){cv._k=key;cv.width=Math.round(w*dp);cv.height=Math.round(h*dp);const f=document.createElement('canvas');f.width=cv.width;f.height=cv.height;const fx=f.getContext('2d');fx.scale(dp,dp);
   (d.t==='round'?roundFace:d.t==='olive'?oliveFace:tubeFace)(fx,w,h,d);cv._f=f;cv._sig=''}
  // rugózott mutató (valódi időlépéssel, a képkockaszámtól független) + remegés járó motornál
