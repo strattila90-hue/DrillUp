@@ -30,7 +30,7 @@ const P={
  stop:'<rect class="f" x="6" y="6" width="12" height="12" rx="2"/>',
  rig:'<path d="M12 2.5 7.5 21M12 2.5 16.5 21M8.7 16h6.6M9.8 11.3h4.4M10.9 6.8h2.2M3.5 21h17"/>',
  film:'<rect x="3" y="6.5" width="13" height="11" rx="2"/><path d="m16 10.5 5-3v9l-5-3"/>',
- eye:'<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',eye:'<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
  cap:'<path d="M2 9.5 12 4.5l10 5-10 5z"/><path d="M6.5 11.8V16c3 2.4 8 2.4 11 0v-4.2M21 10v5"/>',
  bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
  pin:'<path d="M12 21.5s6.5-6.3 6.5-11.5a6.5 6.5 0 0 0-13 0c0 5.2 6.5 11.5 6.5 11.5z"/><circle cx="12" cy="10" r="2.4"/>',
@@ -46,7 +46,7 @@ const ICN=(n,c)=>'<svg class="icn'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidd
 ICN.P=P;W.ICN=ICN;
 
 // ---- lebegő vászon-gombok: ikon + automatikus sorba rendezés (balról, 46 px-enként, csak a láthatók)
-const RAIL=[['cinBtn','film'],['ckBtn','helm'],['pnBtn','eye'],['rgBtn','rig'],['lgBtn','bulb'],['lecBtn','cap']];
+const RAIL=[['tlB','grid'],['cinBtn','film'],['ckBtn','helm'],['pnBtn','eye'],['rgBtn','rig'],['lgBtn','bulb'],['lecBtn','cap']];
 let lastT=0;
 function rail(){if(typeof document==='undefined'||!document.getElementById||!W.getComputedStyle)return;let i=0;
  for(const[id,ic]of RAIL){const b=document.getElementById(id);if(!b)continue;

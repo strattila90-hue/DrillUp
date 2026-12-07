@@ -3,6 +3,7 @@
    kőzetkitörés (gm.burst), gázgyulladás (drv.ign), vízbetörés (drv.water).
    • A kisfilm alatt a játék szimulációja SZÜNETEL (a gép nem sérül tovább, nem fúr tovább), utána pontosan onnan folytatódik.
    • Koppintásra / ⏭ gombbal azonnal kihagyható.  Beállítás: S.set.cut (0 = kikapcsolva).
+   • v5.85: a fúrás közbeni lassított felvétel (1/8×) alapból nem jelenik meg; S.set.slowmo = 1 kapcsolja vissza.
    • Ugyanaz a fajta esemény legfeljebb 90 s-onként, bármely kisfilm legfeljebb 15 s-onként játszódik le (ne legyen tolakodó).
    A közös filmes segédeket (CUT.fx) a bevezető animáció (intro.js) is használja. */
 (function(W){
@@ -199,7 +200,7 @@ if(W.on){
  on('drv.ign',()=>{try{CUT.play('ign',{txt:'Gázgyulladás! A metán berobbant, a láng végigcsapott a járaton.'})}catch(e){}});
  {let li=-1,dt0=0;const LINES=['Lassított felvétel: a vágóélek egyenként harapnak a kőzetbe.','Ezredmásodpercek alatt: a forgács szétrepül, a szikrák kihunynak.','Közelről: a fúrófej minden fordulattal csak milliméternyit halad.','Így még sosem láttad: a kőzet porrá őrlődik a vágóélek alatt.'];let ln=0;
   on('frame',dt=>{try{if(typeof S==='undefined'||CUT.on)return;if(S.mode!=='drill'||S.st==='idle'||!(S.depth>8)){dt0=0;return}dt0+=+dt||0;let l=-1;try{l=LY.indexOf(layer(S.depth))}catch(e){}
-   const nl=li>=0&&l!==li;li=l;if((nl||dt0>300)&&CUT.can('slow')){dt0=0;CUT.play('slow',{txt:LINES[ln++%LINES.length],dep:S.depth})}}catch(e){}})}
+   const nl=li>=0&&l!==li;li=l;if((nl||dt0>300)&&S.set&&S.set.slowmo===1&&CUT.can('slow')){/* v5.85: a lassított felvétel alapból KI (megállította a játékot) – csak S.set.slowmo=1 esetén */dt0=0;CUT.play('slow',{txt:LINES[ln++%LINES.length],dep:S.depth})}}catch(e){}})}
  // vízbetörés: NEM kisfilm, csak egy vízszintes értesítő sáv a játéktér tetején (a játék megy tovább)
  if(W.on)on('hud',V=>{try{BAN.draw(V)}catch(e){}});
  on('drv.water',()=>{try{BAN.show('💧 VÍZBETÖRÉS! Egy víztartó réteg tört át a falon – szivattyúzz, vagy húzódj vissza.','#4fb4ff')}catch(e){}});
