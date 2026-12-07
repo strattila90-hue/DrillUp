@@ -2,8 +2,8 @@
    • Képkocka-korlát: 120/144 Hz-es kijelzőn a játék nem rajzol képkockánként (az kétszer-háromszor annyi munka, melegedés, akadás),
      hanem egyenletes 60 fps-sel (vagy kímélő módban 30-cal). Időgyűjtős ütemezés: 90 Hz-en is valóban 60 fps lesz, nem 45.
      A minőségszabályzó (Gov) így a valós rajzolási időt méri – 120 Hz-en eddig a lassú képkocka is „gyorsnak” tűnt neki.
-   • Kezelőpult mérete (Beállítások): Automatikus / Kicsi / Közepes / Nagy / Extra nagy. Automatikusan telefonon tömörebb (0,86×),
-     így több látszik a világból. CSS zoom (ugyanaz a technika, mint a nagy kijelzős nagyítás) – a joystick érintése a valós méretből számol.
+   • Kezelőpult mérete (Beállítások): Automatikus / Kisebb / Normál / Nagy / Extra nagy. Automatikusan telefonon nagyobb (≈1,15×),
+     nagyobb joystick, gombok és mérőórák. CSS zoom (ugyanaz a technika, mint a nagy kijelzős nagyítás) – a joystick érintése a valós méretből számol.
    • A játéktér fölötti elemekről lekerül a háttér-elmosás (backdrop-filter): mozgó vászon fölött Androidon képkockánként újra kell mosni.
    Beállítások: S.set.fps (60 | 30 | 0 = a kijelző saját frissítése), S.set.uiz ('a' | szám). */
 (function(W){
@@ -17,14 +17,15 @@ const MOB={acc:0,last:0,z0:null,
  // a rajzolóciklus elején: rajzoljon-e most (időgyűjtős – a kihagyott idő nem vész el)
  due(ts){const p=MOB.period();if(!p)return true;const d=MOB.last?ts-MOB.last:p;MOB.last=ts;if(!(d>=0&&d<1000)){MOB.acc=p;}else MOB.acc=Math.min(MOB.acc+d,p*3);if(MOB.acc<p-1.5)return false;MOB.acc-=p;return true},
  coarse(){try{return !!(W.matchMedia&&W.matchMedia('(pointer:coarse)').matches)}catch(e){return false}},
- auto(){const w=W.innerWidth||0;return MOB.coarse()&&w>0&&w<=560?.86:1},
- z(){let v;try{v=S.set&&S.set.uiz}catch(e){}if(v==null||v==='a')return MOB.auto();const n=+v;return isFinite(n)?cl(n,.7,1.3):1},
+ /* telefonon nagyobb (a szélességhez igazítva, hogy a pult elemei kiférjenek): 427 px-en ≈1,15×, 371 px alatt 1× */
+ auto(){const w=W.innerWidth||0,h=W.innerHeight||0;if(!MOB.coarse()||!(w>0)||w>560||h<640)return 1;return Math.round(cl(w/371,1,1.15)*100)/100},
+ z(){let v;try{v=S.set&&S.set.uiz}catch(e){}if(v==null||v==='a')return MOB.auto();const n=+v;return isFinite(n)?cl(n,.8,1.5):1},
  apply(){if(typeof document==='undefined'||!document.documentElement||!document.documentElement.style)return;const de=document.documentElement,dsk=de.classList&&de.classList.contains('dsk'),z=dsk?1:MOB.z();
   if(z===MOB.z0)return;MOB.z0=z;de.style.setProperty('--uiz',String(z));if(de.classList)de.classList.toggle('uiz',Math.abs(z-1)>.01);if(W.JOY)JOY.w=0;/* a joystick újramérje magát */},
  set(k,v){try{S.set[k]=v;save()}catch(e){}MOB.z0=null;MOB.apply();try{view()}catch(e){}},
  // a Beállítások lapra
  setHTML(){let s={};try{s=S.set||{}}catch(e){}const u=s.uiz==null?'a':String(s.uiz),f=s.fps==null?60:+s.fps,o=(v,n,c)=>`<option ${c===v?'selected':''} value="${v}">${n}</option>`;
-  return`<div style="margin-top:10px">Kezelőgombok mérete<select onchange="MOB.set('uiz',this.value==='a'?'a':+this.value)">${o('a','Automatikus (telefonon tömörebb)',u)}${o('0.78',L('Kicsi','Small'),u)}${o('0.88','Közepes',u)}${o('1','Nagy (eredeti)',u)}${o('1.12','Extra nagy',u)}</select></div>
+  return`<div style="margin-top:10px">Kezelőgombok mérete<select onchange="MOB.set('uiz',this.value==='a'?'a':+this.value)">${o('a','Automatikus (telefonon nagyobb)',u)}${o('0.9',L('Kisebb','Smaller'),u)}${o('1','Normál (eredeti)',u)}${o('1.15',L('Nagy','Large'),u)}${o('1.25','Extra nagy',u)}</select></div>
   <div style="margin-top:10px">Képfrissítés<select onchange="MOB.set('fps',+this.value)">${o('60','60 fps (ajánlott, sima)',String(f))}${o('30','30 fps (akkumulátorkímélő)',String(f))}${o('0','A kijelző maximuma (120 Hz+: sok munka)',String(f))}</select></div>`}
 };
 W.MOB=MOB;

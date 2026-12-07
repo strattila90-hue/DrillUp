@@ -68,7 +68,7 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## v5.82
 - **Sima játék 120 Hz-es telefonokon**: a játék a kijelző saját (120/144 Hz) frissítése helyett egyenletes 60 fps-sel rajzol – feleannyi munka, nincs akadás és melegedés. A minőségszabályzó így végre észreveszi, ha a telefon nem bírja, és magától visszavesz. Beállítások → Képfrissítés: 60 fps (ajánlott) / 30 fps (akkumulátorkímélő) / a kijelző maximuma.
 - A játéktér fölötti panelekről (alsó pult, kerek gombok, felső sáv, üzenetek) lekerült a drága háttér-elmosás.
-- **Kezelőgombok mérete** (Beállítások): Automatikus / Kicsi / Közepes / Nagy / Extra nagy. Automatikusan telefonon tömörebb (0,86×): kisebb pult és műszeroszlop, több látszik a világból, és mind a 6 kerek gomb kifér.
+- **Kezelőgombok mérete** (Beállítások): Automatikus / Kisebb / Normál / Nagy / Extra nagy. Automatikusan telefonon nagyobb (427 px széles kijelzőn ≈1,15×, keskenyebben arányosan kevesebb): nagyobb joystick, kerek gombok és mérőórák, a pult elemei mégis kiférnek.
 
 ## v5.81
 - **Műhely – kevesebb görgetés és kattintás:**
