@@ -65,6 +65,13 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.84 – nagyobb játéktér a Fúrás képernyőn
+- **Összecsukható műszerfal**: a nyomás, hő, raktár és fúrófej egysoros, tömör sávként is látszik (lámpa + rövid név + valós érték). Alacsony telefonkijelzőn (900 px alatt) alapból tömör; a **▾ / ▴** gombbal nyitható-csukható, a választás megmarad. A tömör sávban a FEJ értékére koppintva ugyanúgy a Fúrófej-lap nyílik, mint a nagy órán.
+- **Egy eszközgomb**: a játéktér kerek gombjai (🎬 film, fülke-nézet, 👁 kijelzők, 🎓 tanterem) egyetlen eszközgomb mögé kerültek. Koppintásra kinyílnak, újabb koppintásra elrejtőznek, és a választás megmarad. A helyzetfüggő 🗼 fúróállomás és 💡 világítás gomb továbbra is mindig látszik.
+- **Kevesebb ismétlés**: telefonon a páncél-kisablak alapból rejtett, mert a felső sáv 🛡 értéke és a műszerfal hőmérséklete már mutatja. A 👁 Kijelzők listából visszakapcsolható, és a kifejezett választás mindig érvényes.
+- **Vékonyabb felső sáv és HAZA gomb** a Fúrás képernyőn. A gombok érinthetők maradnak, a rendszerállapot-gomb ≥ 36 px.
+- Eredmény 412 × 797-es kijelzőn: a szabad játéktér **377 px-ről 423 px-re** nő, és kevesebb dolog takarja. Játékszabály, gazdaság, fizika és mentésformátum nem változott; az új beállítások (`insMini`, `tlo`) a meglévő beállítások közé kerülnek.
+
 ## v5.83 – a Fúrás képernyő fedélzeti vezérlőfelülete
 - **Felső állapotsáv**: játékidő, mélység, oldalirányú távolság, páncél és **rendszerállapot-lámpa** (RENDBEN / FIGYELEM / KRITIKUS). A lámpára koppintva a riasztások listája nyílik.
 - **Szabad játéktér**: a jobb oldali műszeroszlop a pultba került, így semmi nem takarja a gép jobb oldalát. A minitérkép, a szeizmográf és a réteg-kártya külön kezelhető ablak (👁).

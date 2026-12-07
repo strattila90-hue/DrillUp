@@ -65,6 +65,13 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.84 – more room for the game on the Drill screen
+- **Collapsible instrument panel**: pressure, temperature, cargo and bit can also be shown as one compact row (lamp + short name + real value). It is compact by default on short phone screens (below 900 px). The **▾ / ▴** button opens and closes it, and the choice is kept. Tapping the BIT value in the compact row opens the Drill bit sheet, just like the large gauge.
+- **One tools button**: the round buttons over the game area (🎬 cinema, cockpit view, 👁 displays, 🎓 classroom) are now behind a single tools button. One tap shows them, another tap hides them, and the choice is kept. The context buttons 🗼 drilling rig and 💡 lights are always shown.
+- **Less duplication**: on phones the armor window is hidden by default, because the 🛡 value in the top strip and the temperature gauge already show the same data. It can be turned back on from the 👁 Displays list, and an explicit choice always wins.
+- **Slimmer top bar and HOME button** on the Drill screen. Buttons stay touch-friendly, and the system status button stays ≥ 36 px.
+- Result on a 412 × 797 screen: the free game area grows **from 377 px to 423 px**, with less on top of it. Game rules, economy, physics and save format are unchanged; the new settings (`insMini`, `tlo`) are stored with the existing ones.
+
 ## v5.83 – onboard control interface for the Drill screen
 - **Top status bar**: game time, depth, lateral distance, armor and a **system status lamp** (ALL OK / CAUTION / CRITICAL). Tap the lamp for the alarm list.
 - **Unobstructed game view**: the right-hand gauge column moved into the console, so nothing covers the right side of the machine. The minimap, seismograph and layer card are separately managed windows (👁).
