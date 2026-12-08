@@ -17,16 +17,35 @@ const RZ={off:false,tile:null,pat:null,
    const crack=Math.abs(Math.sin((x*.19+at(x>>2,y>>2)*6)+(y*.07)))<.05?-.22:0;
    const k=cl(128+(v-.95)*150+crack*120,40,215)|0,o=(y*N+x)*4;d.data[o]=d.data[o+1]=d.data[o+2]=k;d.data[o+3]=255}
   g.putImageData(d,0,0);RZ.tile=c;return c},
+ // v5.89: az „overlay” keverés telefonon (GPU) és szoftveresen is drága, teljes képernyőn kétszer: helyette ugyanaz a hatás
+ // előre kikeverve – a közép-szürkénél világosabb pont áttetsző fehér, a sötétebb áttetsző fekete (sötét kőzetre, ~30% fényerőre hangolva:
+ // overlay ott világosításnál ≈0,86·e, sötétítésnél ≈2·e változást ad). A rajz így sima source-over, ami a leggyorsabb.
+ // v5.89: minta a vászon eszköz-felbontásán: a csempét egyszer előre felnagyítjuk (simítva), és a minta 1 texel = 1 képpont
+ // leképezéssel rajzol – így futás közben nincs teljes képernyős nagyítás/szűrés (DPR 2-n ez a kitöltés ~2× olcsóbb). Ugyanúgy néz ki.
+ dp(x,src,key){let s=1;try{const m=x.getTransform();s=Math.round(Math.hypot(m.a,m.b)*4)/4||1}catch(e){}const k=key+'@'+s,C=RZ._dp||(RZ._dp={});
+  if(C[k]!==undefined&&C[k].x===x)return C[k].p;let p=null;
+  try{let c=src;if(Math.abs(s-1)>.01&&typeof DOMMatrix!=='undefined'){c=document.createElement('canvas');c.width=Math.round(src.width*s);c.height=Math.round(src.height*s);const g=c.getContext('2d');g.imageSmoothingEnabled=true;g.drawImage(src,0,0,c.width,c.height)}
+   p=x.createPattern(c,'repeat');if(p&&c!==src){if(p.setTransform)p.setTransform(new DOMMatrix().scaleSelf(src.width/c.width,src.height/c.height));else p=x.createPattern(src,'repeat')}}catch(e){p=null}
+  C[k]={x,p};return p},
+ cmb(t){if(RZ.cb!==undefined)return RZ.cb;RZ.cb=null;try{const c=document.createElement('canvas');c.width=c.height=320;const g=c.getContext('2d'),pt=g.createPattern(t,'repeat');
+  g.globalAlpha=.55;g.fillStyle=pt;g.fillRect(0,0,320,320);g.globalAlpha=.32;g.imageSmoothingEnabled=true;g.drawImage(t,0,0,320,320);RZ.cb=c}catch(e){}return RZ.cb},
+ ov(src,key){if(RZ[key]!==undefined)return RZ[key];RZ[key]=null;if(!src)return null;try{const N=src.width,M=src.height,c=document.createElement('canvas');c.width=N;c.height=M;const g=c.getContext('2d');
+  const s=src.getContext('2d').getImageData(0,0,N,M),d=g.createImageData(N,M);for(let i=0;i<s.data.length;i+=4){const e=(s.data[i]-128)/255;
+   if(e>=0){d.data[i]=d.data[i+1]=d.data[i+2]=255;d.data[i+3]=Math.min(255,e*.86*255)|0}else{d.data[i]=d.data[i+1]=d.data[i+2]=0;d.data[i+3]=Math.min(255,-e*2*255)|0}}
+  g.putImageData(d,0,0);RZ[key]=c}catch(e){RZ[key]=null}return RZ[key]},
  world(V){
   if(!RZ.on())return;const x=V.x,w=V.w,h=V.h,Ys=V.Ys,K=V.K||20,q=W.Gov?Gov.q:2;
   const top=Math.max(0,Ys);
   // 1) kőzet-textúra a föld alatt (két rétegben, eltérő parallaxszal)
-  const t=RZ.mk();
+  const t0=RZ.mk(),t1=t0&&RZ.ov(t0,'tileO'),t=t1||t0;
   if(t&&h-top>4){if(!RZ.pat)RZ.pat=x.createPattern(t,'repeat');
-   if(RZ.pat){x.save();x.beginPath();x.rect(0,top,w,h-top);x.clip();x.globalCompositeOperation='overlay';
+   if(RZ.pat){x.save();x.beginPath();x.rect(0,top,w,h-top);x.clip();x.globalCompositeOperation=t1?'source-over':'overlay';
     const px=-(V.rx||0)*K,py=(V.ry||0)*K;
-    x.globalAlpha=.55;x.save();x.translate(px%160,py%160);x.scale(1,1);x.fillStyle=RZ.pat;x.fillRect(-160,-160+0,w+320,h+320);x.restore();
-    if(q>=2){x.globalAlpha=.32;x.save();x.translate((px*.6)%160,(py*.6)%160);x.scale(2.2,2.2);x.fillStyle=RZ.pat;x.fillRect(-160,-160,(w+320)/2.2,(h+320)/2.2);x.restore()}
+    const cb=t1?RZ.cmb(t1):null;
+    if(cb){// v5.89: a finom és a durva (2× nagyított) réteg egyetlen, előre összerakott 320-as csempében – egy teljes képernyős kitöltés kettő helyett, futás közbeni nagyítás nélkül
+     const pc=RZ.dp(x,cb,'cmb');x.save();x.translate(px%320,py%320);x.fillStyle=pc;x.fillRect(-320,-320,w+640,h+640);x.restore()}
+    else{x.globalAlpha=.55;x.save();x.translate(px%160,py%160);x.scale(1,1);x.fillStyle=RZ.pat;x.fillRect(-160,-160+0,w+320,h+320);x.restore();
+    if(q>=2){x.globalAlpha=.32;x.save();x.translate((px*.6)%160,(py*.6)%160);x.scale(2.2,2.2);x.fillStyle=RZ.pat;x.fillRect(-160,-160,(w+320)/2.2,(h+320)/2.2);x.restore()}}
     x.restore()}}
   // 2) horizont-pára a felszín fölött: nappal világos, éjjel sötétkék
   if(Ys>8&&Ys<h){const day=cl(V.day==null?1:V.day,0,1),H=Math.min(90,Ys);
@@ -62,8 +81,11 @@ RZ.post=function(V){
  if(q>=2&&typeof document!=='undefined'&&document.createElement&&x.canvas){const c=x.canvas,tw=Math.max(8,c.width>>3),th=Math.max(8,c.height>>3);
   if(!RZ.tmp)RZ.tmp=document.createElement('canvas');const t=RZ.tmp;if(t.width!==tw||t.height!==th){t.width=tw;t.height=th;t._fresh=0}
   // a teljes kép visszaolvasása drága: a lekicsinyített fény-réteg csak minden 3. képkockán frissül (a ragyogás lassan változik)
-  RZ.bn=((RZ.bn||0)+1)%3;if(RZ.bn===0||t._fresh!==1){t._fresh=1;const g=t.getContext('2d');g.imageSmoothingEnabled=true;g.clearRect(0,0,tw,th);g.drawImage(c,0,0,c.width,c.height,0,0,tw,th)}
-  x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='screen';x.globalAlpha=.16+(day<.4?.06:0);x.imageSmoothingEnabled=true;x.drawImage(t,0,0,tw,th,0,0,c.width,c.height);x.restore()}
+  // v5.89: a felnagyítás (simított, teljes képernyős) is csak frissítéskor fut, egy teljes méretű tárolt képbe; képkockánként 1:1 másolás (~4× olcsóbb)
+  if(!RZ.big)RZ.big=document.createElement('canvas');const B=RZ.big;if(B.width!==c.width||B.height!==c.height){B.width=c.width;B.height=c.height;t._fresh=0}
+  RZ.bn=((RZ.bn||0)+1)%3;if(RZ.bn===0||t._fresh!==1){t._fresh=1;const g=t.getContext('2d');g.imageSmoothingEnabled=true;g.clearRect(0,0,tw,th);g.drawImage(c,0,0,c.width,c.height,0,0,tw,th);
+   const bg=B.getContext('2d');bg.imageSmoothingEnabled=true;bg.clearRect(0,0,B.width,B.height);bg.drawImage(t,0,0,tw,th,0,0,B.width,B.height)}
+  x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='screen';x.globalAlpha=.16+(day<.4?.06:0);x.drawImage(B,0,0);x.restore()}
 };
 // ---- a gép: mozgó fényes visszaverődés a hengeres hátsó testen
 RZ.mach=function(V){
