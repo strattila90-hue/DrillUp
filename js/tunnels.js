@@ -49,7 +49,7 @@ const NET={hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,bkT:0,
   NET.each(S.x,S.depth,g=>{if(!NET.hit(g,S.x,S.depth,0))return false;if(g[0]===g[2])inV=true;else if(ds===null)ds=g[1];return false});
   if(ds===null||inV||Math.abs(S.depth-ds)<.02)return;
   const dd=Math.max(-S.depth,clamp(ds-S.depth,-4*dt,4*dt));S.depth+=dd;NET.trail(dd>0?'D':'U',Math.abs(dd))},
- hcap(){return 1.9e8*(1+S.u.h)},
+ hcap(){const h=S.u.h|0;return 1.9e8*(h>=3?h-2:.55+.15*h)}/* v5.88: a régi 0. páncél (most 3.) = 1×; a rozsdás 1–3. szint gyengébb fék-hőtároló */,
  // szabadesési sebességkorlát (m/s): a valós végsebesség a tömeg gyökével nő (v = √(m·g / (½·ρ·Cd·A))), a nehéz gép gyorsabban zuhan.
  // Alapgép (~30 t) ≈ 40 m/s, 180 t ≈ 98 m/s, a legnehezebb gépek 160 m/s-ig; a fékasszisztens ennél lassabban érkezik le.
  vmax(m){return clamp(40*Math.sqrt((m||3e4)/3e4),40,160)},

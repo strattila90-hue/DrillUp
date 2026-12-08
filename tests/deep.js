@@ -3,8 +3,9 @@
    A tests/run.js hívja ugyanazokkal a segédekkel (group/t/eq/near/ok/boot), így a párhuzamos futtató (par.js) is szétosztja. */
 module.exports=function({group,t,eq,near,ok,boot}){
 const fs=require('fs'),path=require('path'),ROOT=path.join(__dirname,'..');
+const UP={d:2,h:3,f:3,t:2,c:2,g:2}; // v5.88: régi i. szint = új i+UP[k]
 // fúrásra kész játék a megadott mélységben (járat és visszaút is van)
-const deepG=(d,o={})=>{const g=boot(o),S=g.T.S;g.engineOn();S.depth=d;S.x=0;S.tr=[['D',d]];S.tn=[[0,0,0,d]];S.fuel=1e9;S.u.t=6;S.u.d=6;S.u.h=5;S.u.f=o.f==null?5:o.f;S.hf=S.u.f;S.hw=0;return g};
+const deepG=(d,o={})=>{const g=boot(o),S=g.T.S;g.engineOn();S.depth=d;S.x=0;S.tr=[['D',d]];S.tn=[[0,0,0,d]];S.fuel=1e9;S.u.t=UP.t+6;S.u.d=UP.d+6;S.u.h=UP.h+5;S.u.f=UP.f+(o.f==null?5:o.f);S.hf=S.u.f;S.hw=0;return g};
 const env=(o)=>Object.assign({d:1000,li:3,ucs:250,r:.5,ld:.5,rpm:1,drill:false,moving:false,move:0,base:false,hw:0,tier:2,wi:0},o);
 
 group('GM1) Mélységprofil: sávok, Kola SG-3, hőmérséklet és nyomás');
@@ -72,7 +73,7 @@ t('kis fordulaton a dízel nem terheli túl a szellőzést; a gőz többet, a tu
 t('elektromos üzem: nincs kipufogógáz-terhelés; 120 °C fölött / víznél 15–35% hatásfok-veszteség, a jobb páncél felezi',()=>{const D=boot().sb.DRV;eq(D.vlTarget(denv({mode:'electric',thr:1,drill:true,d:2e4})),4);eq(D.vlTarget(denv({mode:'nuclear',thr:1,drill:true})),4);
  eq(D.elecLoss('electric',100,0,0),0);near(D.elecLoss('electric',121,0,0),.15,.002);near(D.elecLoss('electric',400,0,0),.35,1e-9);near(D.elecLoss('electric',9000,0,0),.35,1e-9);near(D.elecLoss('electric',50,600,0),.35,1e-9);ok(D.elecLoss('electric',50,30,0)>=.15);
  near(D.elecLoss('electric',400,0,5),.175,1e-9);eq(D.elecLoss('diesel',400,500,0),0);
- const g=boot(),S=g.T.S,DD=g.sb.DRV;S.u.d=2;eq(DD.mode(),'diesel');DD.toggleEl();eq(DD.mode(),'electric');eq(DD.torque('electric'),.7);S.u.d=5;eq(DD.torque('electric'),1);DD.toggleEl();eq(DD.mode(),'nuclear');S.u.d=0;eq(DD.mode(),'steam')});
+ const g=boot(),S=g.T.S,DD=g.sb.DRV;S.u.d=UP.d+2;eq(DD.mode(),'diesel');DD.toggleEl();eq(DD.mode(),'electric');eq(DD.torque('electric'),.7);S.u.d=UP.d+5;eq(DD.torque('electric'),1);DD.toggleEl();eq(DD.mode(),'nuclear');S.u.d=UP.d+0;eq(DD.mode(),'steam')});
 t('driveState: a kért mezők, a fordulat-csúszka a throttlePct',()=>{const g=boot(),S=g.T.S,D=g.sb.DRV;S.rp=120;const d=D.driveState();eq(Object.keys(d),['driveMode','throttlePct','fuelPct','oxygenPct','ventilationLoadPct','hydraulicTempC','hydraulicLeakRate']);eq(d.throttlePct,100);S.rp=20;eq(D.driveState().throttlePct,0);ok(d.fuelPct>=0&&d.fuelPct<=100)});
 
 group('DRV2) Hidraulika: hősávok és szivárgás');
@@ -101,7 +102,7 @@ group('DRV4) Biztonsági tartalékok és élő játék');
 t('napelemes felszíni hajtás változatlanul működik (a felszínen nincs DRV/GM szorzó)',()=>{const g=boot(),S=g.T.S,L=g.sb.SOL;L.hr=12;S.fuel=0;S.depth=0;S.x=0;S.tr=[];S.gm={o2:0,ht:200,lk:1,vl:100,cv:100};eq(g.sb.DRV.pf(),1);eq(g.sb.GM.trv(),1);g.T.go('R');g.frames(60);ok(S.x>0,'mozdult: '+S.x)});
 t('porszemcse-generátor: üres tankkal a mélyben a tank 1,5%-áig tölt; a legrosszabb állapotban is marad haladás (≥ 0,15 / ≥ 0,25)',()=>{const g=boot(),S=g.T.S,P=g.sb.SPG;S.depth=800;S.x=0;S.tr=[['D',800]];S.fuel=0;S.cg={};S.cash=0;ok(P.need());P.sim(600);near(S.fuel,P.goal(),1e-6);near(P.goal()/g.T.tank(),.015,1e-9);
  S.gm={o2:0,ht:250,lk:1,vl:100,cv:100,wi:5000};ok(g.sb.DRV.pf()>=.15);ok(g.sb.GM.trv()>=.25);ok(g.sb.GM.spd()>=.08)});
-t('élő játék: dízellel mélyen, nagy fordulaton a szellőzés nő; a felszínen az O₂ visszatöltődik; hiba nélkül',()=>{const g=deepG(5000),S=g.T.S;S.u.d=2;S.u.f=3;S.hf=3;S.rp=120;g.T.go('D');const e=g.frames(400);eq(e,[]);ok(S.gm.vl>40,'vl '+S.gm.vl);
+t('élő játék: dízellel mélyen, nagy fordulaton a szellőzés nő; a felszínen az O₂ visszatöltődik; hiba nélkül',()=>{const g=deepG(5000),S=g.T.S;S.u.d=UP.d+2;S.u.f=UP.f+3;S.hf=S.u.f;S.rp=120;g.T.go('D');const e=g.frames(400);eq(e,[]);ok(S.gm.vl>40,'vl '+S.gm.vl);
  S.gm.o2=20;S.st='idle';S.depth=0;S.tr=[];S.x=0;g.frames(120);ok(S.gm.o2>25,'o2 '+S.gm.o2);const vm=require('vm');vm.runInContext("sheetT='info'",g.sb);ok(/Szellőzés/.test(vm.runInContext('sheetHTML()',g.sb)))});
 
 group('AN1) Mélyföldi anomáliák: mélységablak, egyszeri felfedezés, mentés és Sandbox-elkülönítés');
