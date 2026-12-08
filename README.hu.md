@@ -65,6 +65,11 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.87 – mechanikus mélységszámláló és fékszámláló
+- A műszerfalon, a HŐMÉRSÉKLET és a RAKTÁR óra fölött két új, görgős dobos számláló van. A **mélységszámláló** úgy működik, mint egy régi kilométeróra: a legkisebb dob folyamatosan gördül, a nagyobbak csak a 9→0 átforduláskor. Zuhanáskor pörögnek a dobok.
+- A **fékszámláló** zuhanás közben megmutatja, hány másodperc múlva kell legkésőbb BE kapcsolni a zuhanóféket, hogy a gép ne csapódjon be. A játék saját esés-fizikáját számolja előre, és 1 mp tartalékot hagy a reakcióra (a korai fékezés nem árt: a karok megállítják a gépet az aknában, ▼ elengedi). A lámpa zöld (> 5 mp), sárga (2–5 mp), majd piros. 3-2-1-nél csippan, „FÉK BE MOST!”-nál villog és rezeg. Ha már késő, „KÉSŐ · FÉK BE!” jelenik meg (a fék ilyenkor is csökkenti a sérülést). Fékezés közben azt mutatja, hogy a gép megáll-e. Bekapcsolt fékasszisztensnél a talajig hátralévő időt mutatja. Zuhanás közben a számlálóra koppintva a fék BE kapcsol.
+- A fizika, a gazdaság és a mentés nem változott.
+
 ## v5.86 – használt, koszos, térhatású billenőkapcsolók
 - A MOTOR és GENERÁTOR kapcsoló kopott, festett acéllemezen ül, szegecsekkel, karcokkal, olajfoltokkal, a szegecsek alól lefutó rozsdával. A bakelit billenő mélyített keretben van, és a megnyomott fele perspektívával befelé dől, így látszik a térhatás. A kiálló fele ujjtól fényesre kopott, az I / O festés kopott, a lámpaüveg poros. A kezelő és a működés nem változott.
 

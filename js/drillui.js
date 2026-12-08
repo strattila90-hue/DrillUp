@@ -25,8 +25,11 @@ const CDK={vis:false,acc:0,A:[],open:false,
  // ---------- sablon-darabok (az index.html vDrill hívja) ----------
  h6(k){const g=GN[k];return g?`<h6 class="cH">${L(g[0],g[1])}</h6>`:''},
  grp(k,html){return`<div class="cGrp c-${k}">${CDK.h6(k)}${html}</div>`},
- ins(){const D=W.GAU?GAU.DEF:[],mi=CDK.mini();return`<div class="cGrp c-ins${mi?' mini':''}" id="cIns">${CDK.h6('ins')}<button type="button" class="cTg" id="cTg" aria-expanded="${!mi}" aria-label="${CDK.tgLab(mi)}">${mi?'▾':'▴'}</button><div class="dGr hudI">`+INS.map(k=>{const d=D.find(q=>q.k===k);if(!d)return'';
+ ins(){const D=W.GAU?GAU.DEF:[],mi=CDK.mini();return`<div class="cGrp c-ins${mi?' mini':''}" id="cIns">${CDK.h6('ins')}<button type="button" class="cTg" id="cTg" aria-expanded="${!mi}" aria-label="${CDK.tgLab(mi)}">${mi?'▾':'▴'}</button>${CDK.ctr()}<div class="dGr hudI">`+INS.map(k=>{const d=D.find(q=>q.k===k);if(!d)return'';
    return`<div class="dIn" data-k="${k}"><canvas class="dG" data-k="${k}" role="button" aria-label="${d.lab}" onclick="void 0"></canvas><div class="dIv" id="dIv_${k}" data-k="${k}" onclick="void 0"><i></i><small>${L(SH[k][0],SH[k][1])}</small><span></span></div></div>`}).join('')+'</div></div>'},
+ // v5.87: a HŐMÉRSÉKLET és a RAKTÁR óra fölött: mechanikus mélységszámláló (görgős dobok) és fékszámláló (hány mp múlva kell a zuhanóféket BE kapcsolni)
+ ctr(){return`<div class="dCt" id="dCt"><div class="dCw"><div class="dOd" id="dOd" role="img" aria-label="${L('Mélységszámláló','Depth counter')}"><canvas id="dOdC"></canvas></div>`
+  +`<button type="button" class="dBc" id="dBc" aria-label="${L('Fékszámláló: hány másodperc múlva kell a zuhanóféket BE kapcsolni. Zuhanás közben koppintás = fék BE','Brake counter: seconds left until the fall brake must be switched ON. While falling, tap = brake ON')}"><canvas id="dBcC"></canvas></button></div></div>`},
  // ---------- v5.85: a teljes pult (az index.html vDrill hívja) ----------
  // MŰSZERFAL (4 négyzetes óra) · MOZGÁS (joystick) | FÚRÁS (automata fordulat, terhelés, fej) · ENERGIA (2-az-1-ben tartály, MOTOR és GENERÁTOR billenőkapcsoló, HYD) · MŰVELETEK (szonda) | ZUHANÓFÉK (függőleges tolókar)
  dock(){return CDK.ins()+`<div class="hbRow"><div class="cMov">${W.JOY?JOY.ui():''}${CDK.jst()}</div><div class="hbSide">`
@@ -207,6 +210,62 @@ function tkDraw(force){const c=document.getElementById('dTkC');if(!c)return;cons
  if(t.gl>.5||t.act){x.fillStyle='#7fd8ff';x.shadowColor='#7fd8ff';x.shadowBlur=6;x.beginPath();x.arc(gx+gw/2,top+4,2.4,0,TAU);x.fill();x.shadowBlur=0}
  const lb=document.getElementById('dTkV');if(lb){const v=t.act?'🌀 '+Math.round(t.g*100)+'%':'⛽ '+Math.round(t.f*100)+'%';if(lb._v!==v){lb._v=v;lb.textContent=v}const cc=t.act?'#9fe6ff':t.low?'#ff8a6a':'#f0e2c4';if(lb._c!==cc){lb._c=cc;lb.style.color=cc}}}
 CDK.gDraw=gDraw;CDK.tkDraw=tkDraw;
+// ---------- v5.87: mechanikus számlálók – görgős dobok, mint egy régi kilométeróra ----------
+// Mélységszámláló: 7 dob (méter), a legkisebb folyamatosan gördül, a nagyobbak csak az alattuk lévők 9→0 átfordulásakor (valódi számlálómű).
+// Fékszámláló: zuhanás közben a NET.eta() előrejelzéséből: hány mp múlva kell legkésőbb a zuhanóféket BE kapcsolni, hogy a gép ne csapódjon be
+// (1 mp tartalék a reakcióra – a korai fékezés nem árt: a karok megállítják és rögzítik a gépet az aknában, ▼ elengedi). 3-2-1 hangjelzés, „MOST!” villogás; koppintás zuhanás közben = fék BE. Csak olvas, a fizikát nem módosítja.
+const CT={eta:null,et:0,beep:99,now:false,MARGIN:1,od:'',bc:''};
+// az i. dob (0 = legkisebb helyiérték) számjegye és gördülési hányada (0..1)
+function odDig(v,n){const o=[];v=Math.max(0,+v||0);for(let i=0;i<n;i++){const p=Math.pow(10,i),d=Math.floor(v/p)%10;let f;if(i===0)f=v-Math.floor(v);else{const r=v%p;f=r>p-1?r-(p-1):0}o.push([d,cl(f,0,1)])}return o}
+// a fékszámláló állapota (k) és ideje (t mp, vagy null)
+function ctState(){const N=W.NET;if(!N||typeof S==='undefined'||!S)return{k:'idle',t:null};if(S.bkh)return{k:'grip',t:null};if(!N.falling){CT.eta=null;return{k:'idle',t:null}}
+ const now=Date.now();if(!CT.eta||now-CT.et>200){try{CT.eta=N.eta?N.eta():null}catch(e){CT.eta=null}CT.et=now}
+ const e=CT.eta,el=(now-CT.et)/1000;if(!e)return{k:'idle',t:null};
+ if(e.auto)return{k:'auto',t:e.imp==null?null:Math.max(0,e.imp-el)};if(e.brk)return{k:e.safe?'brk':'brkX',t:null};
+ if(e.ok)return{k:'ok',t:e.imp==null?null:Math.max(0,e.imp-el)};if(e.late)return{k:'late',t:0};
+ const t=Math.max(0,e.t-CT.MARGIN-el);return{k:t<=0?'now':'cd',t}}
+// felirat, lámpaszín, villogás
+const CTX={idle:['FÉKSZÁMLÁLÓ','BRAKE TIMER',''],grip:['RÖGZÍTVE','LOCKED','#4fd06a'],auto:['AUTO FÉK · TALAJIG','AUTO BRAKE · GROUND','#f0b030'],
+ brk:['FÉKEZ · RENDBEN','BRAKING · OK','#4fd06a'],brkX:['FÉKEZ · ÜTKÖZIK!','BRAKING · IMPACT!','#ff3b2f',1],ok:['NEM KELL FÉK','NO BRAKE NEEDED','#4fd06a'],
+ cd:['FÉK BE … MÚLVA','BRAKE ON IN',''],now:['FÉK BE MOST!','BRAKE ON NOW!','#ff3b2f',1],late:['KÉSŐ · FÉK BE!','TOO LATE · BRAKE!','#ff3b2f',1]};
+function ctInfo(st){const c=CTX[st.k]||CTX.idle;let lc=c[2];if(st.k==='cd')lc=st.t>5?'#4fd06a':st.t>2?'#f0b030':'#ff3b2f';const hot=!!c[3]||(st.k==='cd'&&st.t<=2);
+ return{lab:L(c[0],c[1]),lc,bl:hot,lv:hot?3:st.k==='cd'&&st.t<=5?2:0}}
+function ctFrame(x,w,h,lab,lc,on){let g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#f0cf86');g.addColorStop(.45,'#9c6e24');g.addColorStop(1,'#3e2a08');x.fillStyle=g;rr(x,0,0,w,h,8);x.fill();
+ g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#211a12');g.addColorStop(1,'#0b0805');x.fillStyle=g;rr(x,2,2,w-4,h-4,6);x.fill();
+ const ly=h<33?7:8.5;let fs=h<33?6:7;x.font='800 '+fs+'px Georgia,serif';const mw=w-12-(lc?10:0);while(fs>5&&x.measureText(lab).width>mw){fs-=.5;x.font='800 '+fs+'px Georgia,serif'}
+ x.fillStyle='#d8b878';x.textAlign='left';x.textBaseline='middle';x.fillText(lab,6,ly);
+ if(lc){x.fillStyle=on?lc:'#2a2118';if(on){x.shadowColor=lc;x.shadowBlur=6}x.beginPath();x.arc(w-8,ly,h<33?2.6:3,0,TAU);x.fill();x.shadowBlur=0}}
+// egy dob: d = számjegy (gördül a következőre) vagy jel; red = piros (tized) dob
+function ctDrum(x,X,Y,w,h,d,f,red){x.save();x.beginPath();x.rect(X,Y,w,h);x.clip();const c=red?['#2a0503','#9a2414']:['#070706','#34322d'];
+ let g=x.createLinearGradient(0,Y,0,Y+h);g.addColorStop(0,c[0]);g.addColorStop(.5,c[1]);g.addColorStop(1,c[0]);x.fillStyle=g;x.fillRect(X,Y,w,h);
+ x.fillStyle=red?'#fff0e4':'#f2ead8';x.font='700 '+Math.max(8,Math.round(Math.min(h*.8,w*1.45)))+'px "Courier New",Courier,monospace';x.textAlign='center';x.textBaseline='middle';
+ const cx=X+w/2,cy=Y+h/2+1;if(typeof d==='number'){const yo=-f*h;x.fillText(String(d),cx,cy+yo);if(f>0)x.fillText(String((d+1)%10),cx,cy+yo+h)}else x.fillText(d,cx,cy);
+ g=x.createLinearGradient(0,Y,0,Y+h);g.addColorStop(0,'rgba(0,0,0,.8)');g.addColorStop(.3,'rgba(0,0,0,0)');g.addColorStop(.62,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.8)');x.fillStyle=g;x.fillRect(X,Y,w,h);
+ x.fillStyle='rgba(255,255,255,.07)';x.fillRect(X,Y+h*.18,w,h*.16);x.restore()}
+// dobsor: cells = [[számjegy|jel, hányad, piros?, rés előtte]], jobbra az egység
+function ctRow(x,w,h,cells,unit){const X0=5,Y=h<33?11.5:14,H=h-Y-(h<33?3.5:4),uw=unit?Math.max(7,unit.length*5+3):0;let gaps=0;cells.forEach((c,i)=>{if(i)gaps+=c[3]||1});
+ const dw=Math.max(5,(w-X0*2-uw-gaps)/cells.length);let X=X0;x.fillStyle='#000';x.fillRect(X0-1,Y-1,w-X0*2-uw+2,H+2);
+ cells.forEach((c,i)=>{if(i)X+=c[3]||1;ctDrum(x,X,Y,dw,H,c[0],c[1],c[2]);X+=dw});
+ if(unit){x.fillStyle='#bfae8c';x.font='700 8px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText(unit,w-X0-uw/2+1,Y+H/2+1)}}
+function cvPrep(id){const c=document.getElementById(id);if(!c||!c.getBoundingClientRect)return null;const r=c.getBoundingClientRect();if(!(r.width>8&&r.height>8))return null;const dp=Math.min(3,Math.max(1,W.devicePixelRatio||1)),W2=Math.round(r.width*dp),H2=Math.round(r.height*dp);
+ let rs=false;if(c.width!==W2||c.height!==H2){c.width=W2;c.height=H2;rs=true}const x=c.getContext&&c.getContext('2d');if(!x)return null;return{c,x,w:r.width,h:r.height,dp,k:W2+'x'+H2+(EN()?'e':'h'),rs}}
+function odDraw(force){const P=cvPrep('dOdC');if(!P)return;const v=Math.max(0,num(typeof S!=='undefined'&&S?S.depth:0,0)),key=P.k+'|'+v.toFixed(2);if(!force&&!P.rs&&CT.od===key)return;CT.od=key;
+ const x=P.x;x.setTransform(P.dp,0,0,P.dp,0,0);x.clearRect(0,0,P.w,P.h);ctFrame(x,P.w,P.h,L('MÉLYSÉG','DEPTH'),'',false);
+ const D=odDig(v,7),cells=[];for(let i=6;i>=0;i--)cells.push([D[i][0],D[i][1],false,i===5||i===2?3:1]);ctRow(x,P.w,P.h,cells,'m')}
+function bcDraw(st,force){const I=ctInfo(st),b=document.getElementById('dBc');if(b)CDK.set(b,'bcl','dBc l'+I.lv,'className');const P=cvPrep('dBcC');if(!P)return;
+ const blink=I.bl?Math.floor(Date.now()/250)%2:1,tv=st.t==null?null:Math.min(99.9,st.t);
+ const key=P.k+'|'+st.k+'|'+(tv==null?'-':tv.toFixed(2))+'|'+blink+'|'+I.lc;if(!force&&!P.rs&&CT.bc===key)return;CT.bc=key;
+ const x=P.x;x.setTransform(P.dp,0,0,P.dp,0,0);x.clearRect(0,0,P.w,P.h);ctFrame(x,P.w,P.h,I.lab,I.lc||'#4fd06a',!!I.lc&&!!blink);
+ /* két egész dob + piros tized dob (legfeljebb 99,9 mp) */let cells;if(tv==null)cells=[['–',0,false],['–',0,false],['–',0,true,3]];else{const D=odDig(tv*10,3);cells=[[D[2][0],D[2][1],false],[D[1][0],D[1][1],false],[D[0][0],D[0][1],true,3]]}
+ ctRow(x,P.w,P.h,cells,'s');if(I.lv>=3&&!blink){x.fillStyle='rgba(255,40,20,.22)';rr(x,2,2,P.w-4,P.h-4,6);x.fill()}}
+// hangjelzés: 3-2-1 másodpercnél rövid csippanás, „MOST!” (és késő) pillanatában hosszabb, magasabb hang + rezgés
+function ctSfx(st){try{if(st.k==='cd'){const s=Math.ceil(st.t);if(s<CT.beep&&s<=3&&s>=1){if(typeof beep==='function')beep(880,.07,.05)}CT.beep=s;CT.now=false;return}
+  if(st.k==='now'||st.k==='late'){if(!CT.now){CT.now=true;if(typeof beep==='function')beep(1320,.2,.08);if(typeof navigator!=='undefined'&&navigator.vibrate)navigator.vibrate([60,40,60])}return}
+  CT.beep=99;CT.now=false}catch(e){}}
+CDK.ctDraw=function(force){if(typeof document==='undefined'||!document.getElementById||!CDK.vis)return;if(!document.getElementById('dCt'))return;const st=ctState();ctSfx(st);odDraw(force);bcDraw(st,force)};
+CDK.ctState=ctState;CDK.ctInfo=ctInfo;CDK.odDig=odDig;CDK.CT=CT;
+// koppintás a fékszámlálóra zuhanás közben: zuhanófék BE (ugyanaz, mint a tolókar felhúzása)
+CDK.bcTap=function(){try{if(W.NET&&NET.falling&&W.BK&&!BK.on){BK.set(true);BK.fb(true);return true}}catch(e){}return false};
 // a négy műszer mutatója rugózva követi a valós értéket (~30 fps, csak ha látszik és változik)
 CDK.gauges=function(dt,force){if(typeof document==='undefined'||!document.querySelectorAll||!CDK.vis)return;const g=document.getElementById('cIns');if(!g||g.classList.contains('mini'))return;
  const D=W.GAU?GAU.DEF:[],I=CDK._I||CDK.insData();for(const cv of document.querySelectorAll('.cdk canvas.dG')){const k=cv.getAttribute('data-k'),d=D.find(q=>q.k===k);if(!d)continue;let v=0;try{v=cl(num(d.v(),0),0,1.02)}catch(e){}
@@ -251,6 +310,12 @@ if(typeof document!=='undefined'&&document.createElement){try{const st=document.
  '.cdk .dIv i{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#4fd06a;box-shadow:0 0 5px #4fd06a}.cdk .dIv.s1 i{background:#f0b030;box-shadow:0 0 5px #f0b030}.cdk .dIv.s2 i{background:#ff3b2f;box-shadow:0 0 6px #ff3b2f}.cdk .dIv.s2{color:#ffb4a8}',
  '.cdk .cTg{position:absolute;top:-10px;right:8px;z-index:2;width:46px;height:20px;padding:0;border-radius:7px;border:1px solid #8a6424;background:linear-gradient(#2e2416,#18120b);color:#ffe0a0;font:700 13px/1 Georgia,serif;cursor:pointer;touch-action:manipulation}',
  '.cdk .cTg::after{content:"";position:absolute;inset:-6px -4px}.cdk .dIv small{display:none}',
+ /* v5.87: mélységszámláló + fékszámláló a HŐMÉRSÉKLET és a RAKTÁR óra fölött */
+ '.cdk .dCt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 4px}.cdk .dCw{grid-column:2/4;display:flex;gap:4px;min-width:0;height:var(--ch,36px)}',
+ '.cdk .dOd{flex:1.45 1 0;min-width:0}.cdk .dBc{flex:1 1 0;min-width:0;padding:0;margin:0;border:0;background:none;border-radius:8px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}',
+ '.cdk .dOd canvas,.cdk .dBc canvas{display:block;width:100%;height:100%;border-radius:8px}.cdk .dBc.l2{box-shadow:0 0 8px rgba(240,176,48,.55)}.cdk .dBc.l3{animation:dBcP .5s infinite}',
+ '@keyframes dBcP{50%{box-shadow:0 0 14px 3px rgba(255,59,47,.85)}}@media (prefers-reduced-motion:reduce){.cdk .dBc.l3{animation:none;box-shadow:0 0 10px 2px rgba(255,59,47,.8)}}',
+ '.cdk .c-ins.mini{flex-wrap:wrap}.cdk .c-ins.mini .dCt{flex:0 0 100%;order:-1;display:flex;justify-content:center;margin:0 0 3px}.cdk .c-ins.mini .dCw{width:min(100%,214px);height:32px}',
  /* tömör (egysoros) műszerfal */
  '.cdk .c-ins.mini{display:flex;align-items:center;gap:3px;padding:5px 3px 4px}.cdk .c-ins.mini .dGr{flex:1;min-width:0;gap:3px;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr) minmax(0,1.05fr) minmax(0,.82fr)}',
  '.cdk .c-ins.mini .cTg{position:relative;top:auto;right:auto;flex:0 0 34px;width:34px;height:32px;font-size:15px}.cdk .c-ins.mini canvas.dG{display:none}',
@@ -327,20 +392,21 @@ if(typeof document!=='undefined'&&document.createElement){try{const st=document.
  /* tömörebb HAZA gomb (a részletes ok a rendszerállapot-listában látszik) */
  'html.cdkon #homeBig{min-height:42px;padding:4px 12px 4px 8px;gap:6px}html.cdkon #homeBig svg{width:26px;height:26px}html.cdkon #homeBig b{font-size:16px}html.cdkon #homeBig small{display:none}}',
  /* kijelzőmagasság szerint: a műszerek és az energiasor magassága */
- '@media (max-height:820px){.cdk{--gh:64px;--eh:60px}.cdk .joy.lev{width:118px;height:118px}.cdk .cOps .pb{height:42px!important}.cdk .hbRow{margin-top:6px}.cdk .hbSide{gap:7px!important}}',
- '@media (max-height:700px){.cdk{--gh:54px;--eh:52px}.cdk .joy.lev{width:104px;height:104px}.cdk .cOps .pb{height:40px!important}.bkV{min-height:104px}}',
+ '@media (max-height:820px){.cdk{--gh:64px;--eh:60px;--ch:34px}.cdk .joy.lev{width:118px;height:118px}.cdk .cOps .pb{height:42px!important}.cdk .hbRow{margin-top:6px}.cdk .hbSide{gap:7px!important}}',
+ '@media (max-height:700px){.cdk{--gh:54px;--eh:52px;--ch:30px}.cdk .joy.lev{width:104px;height:104px}.cdk .cOps .pb{height:40px!important}.bkV{min-height:104px}}',
  '@media (min-height:880px){.cdk{--gh:80px;--eh:70px}}',
  /* keskeny kijelző */
  '@media (max-width:380px){.cdk .c-ins.mini .dIv{padding:0 2px;gap:2px;font-size:10px}.cdk .c-ins.mini .dGr{gap:2px;grid-template-columns:minmax(0,1.27fr) minmax(0,.98fr) minmax(0,1.1fr) minmax(0,.9fr)}.cdk .c-ins.mini .cTg{flex-basis:30px;width:30px}.cdk .joy.lev{width:104px;height:104px}.cdk .jSt{max-width:108px}.cdk .c-brk{width:50px}.cdk .dTk{flex-basis:44px}.cdk .enR{gap:3px}.cdk .dLl{display:none}.cdk .enR .tb.sw .rkL{font-size:7px}.cdk .enR .tb.sw .rkV{font-size:8px}.cdk .hbRow{gap:5px!important}}',
  /* széles kijelző (fekvő telefon, tablet, asztali gép): egysoros konzol */
- '@media (min-width:720px){.cdk .cTg{display:none}.cdk{--gh:96px;display:grid!important;grid-template-columns:minmax(320px,420px) minmax(0,600px);justify-content:center;column-gap:10px;align-items:stretch}.cdk>.lcd{display:none!important}.cdk .c-ins{grid-column:1;grid-row:1;align-self:stretch;display:flex;align-items:center}.cdk .c-ins .dGr{width:100%}.cdk .hbRow{grid-column:2;grid-row:1;margin-top:0}}'
+ '@media (min-width:720px){.cdk .cTg{display:none}.cdk{--gh:96px;display:grid!important;grid-template-columns:minmax(320px,420px) minmax(0,600px);justify-content:center;column-gap:10px;align-items:stretch}.cdk>.lcd{display:none!important}.cdk .c-ins{grid-column:1;grid-row:1;align-self:stretch;display:flex;flex-wrap:wrap;align-items:center;align-content:center}.cdk .c-ins .dCt{flex:0 0 100%}.cdk .c-ins .dGr{width:100%}.cdk .hbRow{grid-column:2;grid-row:1;margin-top:0}}'
  ].join('');(document.head||document.body).appendChild(st)}catch(e){}}
-if(W.on){let ga=0;on('frame',dt=>{ga+=dt||0;if(ga<.033)return;const d=ga;ga=0;try{CDK.gauges(d)}catch(e){}})}
+if(W.on){let ga=0;on('frame',dt=>{ga+=dt||0;if(ga<.033)return;const d=ga;ga=0;try{CDK.gauges(d)}catch(e){}try{CDK.ctDraw()}catch(e){}})}
 if(W.on)on('frame',dt=>{CDK.acc+=dt||0;if(CDK.acc<.25)return;CDK.acc=0;try{hookW();CDK.hookP();CDK.tick()}catch(e){if(W.DBG)DBG.err='drillui: '+(e.message||e)}});
 // műszerfal: ▾/▴ = nyit/csuk; tömör sávban egy érték koppintása ugyanazt teszi, mint a nagy órán (pl. FEJ → Fúrófej-lap), különben kinyit
 if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;
  if(t.closest('#cTg')){e.preventDefault();e.stopPropagation();CDK.tgIns();return}
  if(t.closest('#dTk')){e.preventDefault();e.stopPropagation();CDK.tkTap(e);return}
+ if(t.closest('#dBc')){e.preventDefault();e.stopPropagation();CDK.bcTap();return}
  const gc=t.closest('.cdk canvas.dG');if(gc){const d=W.GAU&&GAU.DEF.find(q=>q.k===gc.getAttribute('data-k'));if(d&&d.tap){e.preventDefault();e.stopPropagation();try{d.tap()}catch(_){}}return}
  const c=t.closest('.c-ins.mini .dIv');if(!c)return;e.preventDefault();e.stopPropagation();const k=c.getAttribute('data-k'),d=W.GAU&&GAU.DEF.find(q=>q.k===k);if(d&&d.tap){try{d.tap()}catch(_){}}else CDK.tgIns()});
 // a riasztási lista bezárul, ha mellé koppintasz

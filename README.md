@@ -65,6 +65,11 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.87 – mechanical depth counter and brake counter
+- Two new drum counters sit on the instrument panel, above the TEMPERATURE and CARGO gauges. The **depth counter** works like an old odometer: the lowest drum rolls continuously and the higher ones only turn over on a 9→0 carry. The drums spin while you fall.
+- During a fall, the **brake counter** shows how many seconds are left until you must switch the fall brake ON at the latest, so the machine doesn't crash. It runs the game's own fall physics ahead and keeps a 1 s reserve for your reaction (braking early is harmless: the struts stop the machine in the shaft, ▼ releases it). The lamp is green (> 5 s), amber (2–5 s), then red. It beeps at 3-2-1 and flashes and vibrates at "BRAKE ON NOW!". When it is already too late, it shows "TOO LATE · BRAKE!" (braking still reduces the damage). While braking, it shows whether the machine will stop. With the brake assistant on, it shows the time left to the ground. Tapping the counter during a fall switches the brake ON.
+- Physics, economy and saves are unchanged.
+
 ## v5.86 – used, dirty, three-dimensional rocker switches
 - The ENGINE and GENERATOR switches sit on worn, painted steel plates with rivets, scratches, oil stains and rust streaks running down from the rivets. The bakelite rocker sits in a recessed frame, and its pressed half tilts inward with perspective, so the switch looks three-dimensional. The raised half is polished by fingers, the I / O marking is worn and the lamp glass is dusty. The handler and behaviour are unchanged.
 
