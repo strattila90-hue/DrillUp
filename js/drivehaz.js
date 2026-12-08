@@ -36,7 +36,7 @@ const DRV={TX,EX,rnd:Math.random,
   g.el=g.el?1:0;g.igc=cl(num(g.igc,0),0,600);g.vc=cl(num(g.vc,0),0,600);g.fl=num(g.fl,0)|0;return g},
  st(){return DRV.fix(DRV.g())},
  // ---- hajtásmód ----
- mode(){try{if(W.SOL&&SOL.can(S.st))return'solar';const g=DRV.g();if(g.el)return'electric';const t=S.u.d|0;return t<=1?'steam':t===2?'diesel':t===3?'turbine':'nuclear'}catch(e){return'diesel'}},
+ mode(){try{if(W.SOL&&SOL.can(S.st))return'solar';const g=DRV.g();if(g.el)return'electric';const t=ERA('d');return t<=1?'steam':t===2?'diesel':t===3?'turbine':'nuclear'}catch(e){return'diesel'}},
  thr(){try{return W.RPM?cl((RPM.ens()-RPM.MIN)/(RPM.MAX-RPM.MIN),0,1):.5}catch(e){return .5}},
  // zártság: mennyire gyűlik a kipufogógáz (mélyebb járat = kevesebb friss levegő)
  conf(d){return cl(Math.log10(1+Math.max(0,num(d,0))/40)/2.3,0,1)},
@@ -46,10 +46,10 @@ const DRV={TX,EX,rnd:Math.random,
  elecLoss(mode,rockT,wi,hTier){if(mode!=='electric'&&mode!=='nuclear')return 0;if(!(rockT>120)&&!(wi>0))return 0;const heat=cl((rockT-120)/280,0,1),moist=cl(wi/600,0,1);return(.15+.2*Math.max(heat,moist))*(1-cl(hTier/5,0,1)*.5)},
  hydEff(ht,lk){const b=ht<=75?1:ht<=95?1-(.05+.1*(ht-75)/20):.85;return b*(1-.3*cl(num(lk,0),0,1))},
  o2F(o2){return o2>=30?1:.4+.6*cl(o2,0,30)/30},
- torque(mode){if(mode!=='electric')return 1;try{return(S.u.d|0)>=4?1:.7}catch(e){return .7}},
+ torque(mode){if(mode!=='electric')return 1;try{return ERA('d')>=4?1:.7}catch(e){return .7}},
  pfOf(g,e){return Math.max(.15,DRV.torque(e.mode)*DRV.dieselDerate(e.mode,g.vl)*(1-DRV.elecLoss(e.mode,e.rockT,g.wi,e.hTier))*DRV.hydEff(g.ht,g.lk)*DRV.o2F(g.o2))},
  // a GM.spd()/GM.trv() ezt szorozza – a felszínen 1 (a napelemes és a felszíni haladás érintetlen)
- pf(){try{if(!(S.depth>2))return 1;const g=DRV.st();return DRV.pfOf(g,{mode:DRV.mode(),rockT:W.GM?GM.tempC(S.depth):20,hTier:S.u.h|0})}catch(e){return 1}},
+ pf(){try{if(!(S.depth>2))return 1;const g=DRV.st();return DRV.pfOf(g,{mode:DRV.mode(),rockT:W.GM?GM.tempC(S.depth):20,hTier:ERA('h')})}catch(e){return 1}},
  htTarget(e,g){const a2=e.en?(e.drill||e.moving?1:.3):0;return 30+40*cl(num(e.ld,.5),0,1.3)*a2+15*(e.thr-.4)*a2+12*Math.log10(1+Math.max(0,e.rockT-30)/50)*(1-.12*cl(e.hTier,0,5))+10*g.lk-Math.min(8,num(g.wi,0)/60)},
  // ---- zsebek (determinisztikus a mentés magjából) ----
  seed(){try{return W.GEO?GEO.ens().seed:12345}catch(e){return 12345}},
@@ -87,7 +87,7 @@ const DRV={TX,EX,rnd:Math.random,
   const el=DRV.elecLoss(e.mode,e.rockT,g.wi,e.hTier);if(el>0&&!(g.fl&8)){g.fl|=8;ev.push('elWarn')}else if(el<=0)g.fl&=~8;
   return ev},
  env(){const d=Math.max(0,num(S.depth,0));let ld=.5,b=false;try{if(W.ENG)ld=ENG.ld}catch(e){}try{b=!!base()}catch(e){}
-  return{mode:DRV.mode(),thr:DRV.thr(),d,rockT:W.GM?GM.tempC(d):20,drill:S.st!=='idle'&&S.mode==='drill',moving:S.st!=='idle'&&S.mode==='travel',en:S.en==1,ld,base:b,hTier:S.u.h|0,ct:S.gm&&S.gm.ct||20,
+  return{mode:DRV.mode(),thr:DRV.thr(),d,rockT:W.GM?GM.tempC(d):20,drill:S.st!=='idle'&&S.mode==='drill',moving:S.st!=='idle'&&S.mode==='travel',en:S.en==1,ld,base:b,hTier:ERA('h'),ct:S.gm&&S.gm.ct||20,
    gasT:DRV.gasAt(S.x,d),waterT:DRV.waterAt(S.x,d)}},
  live(real){if(typeof S==='undefined'||!S||(W.GM&&GM.paused()))return;const g=DRV.st(),e=DRV.env(),ev=DRV.step(g,Math.min(num(real,0),1),e);for(const k of ev)DRV.on(k,g);DRV.last=ev},
  on(k,g){try{const sb=S.sbx===1;

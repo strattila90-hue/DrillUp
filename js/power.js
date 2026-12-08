@@ -5,7 +5,7 @@
 W.MODS=W.MODS||[];W.MODS.push('power');
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 // áramfejlesztő szintek: [név, villamos kW, hatásfok, üzemanyag, tank kg, ár]  (az ár az utolsó elem, mint a többi fejlesztési táblában)
-W.GN=[['Gőzdinamó',30,.10,'coal',150,0],['Dízel aggregátor',120,.30,'diesel',400,2.5e5],['Ipari dízelgenerátor',400,.35,'diesel',1200,3e6],['Gázturbinás generátor',1500,.38,'diesel',4000,6e7],['Kompakt reaktor-generátor',6000,.33,'uran',8,1.5e9]];
+W.GN=[['Rozsdás kézi dinamó (rozsdatemető)',12,.05,'coal',80,0],['Foltozott gőzdinamó',20,.07,'coal',110,6e4],['Gőzdinamó',30,.10,'coal',150,1.2e5],['Dízel aggregátor',120,.30,'diesel',400,2.5e5],['Ipari dízelgenerátor',400,.35,'diesel',1200,3e6],['Gázturbinás generátor',1500,.38,'diesel',4000,6e7],['Kompakt reaktor-generátor',6000,.33,'uran',8,1.5e9],['Gyorsneutronos reaktor-generátor',25000,.36,'uran',20,3e10],['Fúziós generátor (hipotetikus)',1e5,.42,'uran',40,6e11],['Ősmag-generátor (idegen acél)',4e5,.5,'uran',80,8e12]];
 // régi mentések: semleges kezdőérték (az eddigi világítás megmarad: induló üzemanyaggal bekapcsolt generátor)
 if(W.Save)Save.addMig(2,o=>{o.u=o.u&&typeof o.u==='object'?o.u:{};if(o.u.g==null)o.u.g=0;if(o.gf==null)o.gf=60;if(o.gon==null)o.gon=1;o.en=0});
 
@@ -81,7 +81,7 @@ function audioInit(){if(AU||typeof AC==='undefined'||!AC)return;AU={};
  AU.go=AC.createOscillator();AU.go.type='sawtooth';AU.gfl=AC.createBiquadFilter();AU.gfl.type='lowpass';AU.gfl.frequency.value=240;AU.gg=AC.createGain();AU.gg.gain.value=0;AU.go.connect(AU.gfl);AU.gfl.connect(AU.gg);AU.gg.connect(AC.destination);AU.go.start();
  if(typeof NB!=='undefined'&&NB){const s=AC.createBufferSource();s.buffer=NB;s.loop=true;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=420;f.Q.value=.9;AU.nzg=AC.createGain();AU.nzg.gain.value=0;s.connect(f);f.connect(AU.nzg);AU.nzg.connect(AC.destination);s.start();AU.nz=1}}
 function audio(){if(typeof AC==='undefined'||!AC)return;if(!AU)audioInit();if(!AU)return;
- const t=AC.currentTime,v=(S.set.vol||0)/100,tier=S.u.d,rpm=ENG.rpm,prox=S.depth<4?1:.4,f0=[22,24,32,40,48,56,60][tier],run=rpm>.02&&v>0;
+ const t=AC.currentTime,v=(S.set.vol||0)/100,tier=ERA('d'),rpm=ENG.rpm,prox=S.depth<4?1:.4,f0=[22,24,32,40,48,56,60][tier],run=rpm>.02&&v>0;
  AU.eo.type=tier>=4?'sine':'sawtooth';AU.eo.frequency.setTargetAtTime(f0*(.35+.9*rpm)*(1+(Math.random()-.5)*.03),t,.05);AU.ef.frequency.setTargetAtTime(110+rpm*140,t,.1);
  AU.eg.gain.setTargetAtTime(run?(.04+.08*ENG.ld)*v*(tier>=4?.7:1):0,t,.08);
  AU.so.frequency.setTargetAtTime(90+260*clamp(ENG.cr/.8,0,1)+Math.random()*30,t,.04);AU.sg.gain.setTargetAtTime(ENG.phase==='crank'&&v>0?.06*v:0,t,.05);
@@ -93,7 +93,7 @@ const rr=(x,a,b,c,d,r)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,c,d,r);els
 function drawGen(V){const x=V.x,Y0=V.Ys;if(Y0<-200||Y0>V.h+200)return;const lv=S.u.g,g=GN[lv],Wm=6+1.2*lv,x0=V.SX(-64),W2=Wm*10;if(x0>V.w+40||x0+W2<-40)return;
  const run=GEN.running(),sh=run?Math.sin(V.ts/37)*.5*GEN.lf:0;
  x.fillStyle='#4a4742';x.fillRect(x0-6,Y0-3,W2+12,5);
- x.fillStyle=['#5b6b4f','#4f6a7a','#6b5b4f','#4a5560','#dfe3e8'][lv];x.fillRect(x0,Y0-28+sh,W2,25);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(x0,Y0-8+sh,W2,5);
+ x.fillStyle=['#5b6b4f','#4f6a7a','#6b5b4f','#4a5560','#dfe3e8'][typeof ERA==='function'?ERA('g'):Math.min(4,lv)];x.fillRect(x0,Y0-28+sh,W2,25);if(window.LVS)LVS.skin(x,[[x0,Y0-28+sh,W2,20]],lv,V.ts,{u:10,seed:7});x.fillStyle='rgba(0,0,0,.25)';x.fillRect(x0,Y0-8+sh,W2,5);
  x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=1;for(let i=1;i<Math.floor(W2/9);i++){x.beginPath();x.moveTo(x0+i*9,Y0-27+sh);x.lineTo(x0+i*9,Y0-4+sh);x.stroke()}
  const fx=x0+W2-14,fy=Y0-16+sh,fa=run?V.ts/40*(.4+GEN.lf):0;x.fillStyle='#222';x.beginPath();x.arc(fx,fy,8,0,7);x.fill();x.strokeStyle='#8a8e95';x.lineWidth=2;for(let i=0;i<3;i++){const a=fa+i*2.094;x.beginPath();x.moveTo(fx,fy);x.lineTo(fx+7*Math.cos(a),fy+7*Math.sin(a));x.stroke()}
  if(g[3]==='uran'){x.fillStyle='#e8ecef';x.beginPath();x.arc(x0+W2*.35,Y0-28+sh,W2*.22,Math.PI,0);x.fill();if(run)V.GL.push({x:x0+W2*.35,y:Y0-34,r:60,c:'90,200,255',i:.25})}
@@ -114,7 +114,7 @@ function drawHud(V){const starting=S.en&&!(ENG.phase==='run'&&ENG.ready());if(!s
 if(W.on){
  on('world.back',V=>{try{drawGen(V)}catch(e){}});
  // indítási ellenőrző sáv eltávolítva (felesleges animáció)
- on('world.front',V=>{if(ENG.burst){ENG.burst=0;if(S.u.d<4&&V.lw){const[a,b]=S.u.d<2?V.lw(-11.15,-2.1-V.sk):V.lw(-10,-2.9);for(let i=0;i<16;i++)pr.push({x:V.rx+(a-V.cx)/V.K,y:V.ry+(b-V.cy)/V.K,vx:(Math.random()-.5)*1.6,vy:-1.2-Math.random()*2.2,l:1.6+Math.random()*1.4,t:S.u.d<2?'s':'k'})}}});
+ on('world.front',V=>{if(ENG.burst){ENG.burst=0;if(ERA('d')<4&&V.lw){const[a,b]=ERA('d')<2?V.lw(-11.15,-2.1-V.sk):V.lw(-10,-2.9);for(let i=0;i<16;i++)pr.push({x:V.rx+(a-V.cx)/V.K,y:V.ry+(b-V.cy)/V.K,vx:(Math.random()-.5)*1.6,vy:-1.2-Math.random()*2.2,l:1.6+Math.random()*1.4,t:ERA('d')<2?'s':'k'})}}});
  on('step',dg=>{GEN.stepped=true;GEN.step(dg)});
  on('sim',real=>{if(S.st==='idle'&&!GEN.stepped)GEN.step(Math.min(real,900));GEN.stepped=false;
   if(S.st==='idle'&&S.depth<2&&S.gon){GEN.idleT+=real;if(GEN.idleT>300){S.gon=0;msg('⚡ A generátor leállt (a bázison hosszan tétlen volt).')}}else GEN.idleT=0});

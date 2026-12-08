@@ -18,7 +18,7 @@ BP.register({k:'t',lab:['Kapacitás'],n:'Üzemanyagtartály',t:()=>T,st:e=>fk(e[
 BP.register({k:'c',lab:['Kapacitás'],n:'Raktér',t:()=>C,st:e=>fk(e[1]),fx:'Egy úton hazahozható rakomány.',s:'Raktér',c:'#5fd68a',u:'kg',v:e=>e[1],cond:()=>({l:'Raktér telítettsége',p:(W.DEP?DEP.used():cargoKg())/cap()*100}),pin:[196,158],at:[X(-7.5),Y(.9)]});
 BP.register({k:'g',lab:['Teljesítmény','Üzemanyag','Tank'],n:'Áramfejlesztő (felszíni)',t:()=>W.GN||[['–']],st:e=>e[1]?`${e[1]} kW · ${F[e[3]].n} · tank ${fk(e[4])}`:'–',fx:'Világítás, a hajtómotor tehermentesítése (+~9% fúrási teljesítmény).',s:'Generátor',c:'#c78bff',u:'kW',v:e=>e[1]||0,cond:()=>{const g=W.GN&&GN[S.u.g];return g&&g[4]?{l:'Generátor-tank',p:S.gf/g[4]*100}:null},pin:[150,172],at:[62,160]});
 const sel=k=>BP.sel===k?' sel':'',col=k=>(BP.parts.find(p=>p.k===k)||{}).c||'#7fc8ff';
-function svg(){const tier=S.u.d,hl=S.u.h,ex=hl+2,tk=Math.max(0,Math.min(1,S.fuel/tank())),cg=Math.max(0,Math.min(1,(W.DEP?DEP.used():cargoKg())/cap()));
+function svg(){const tier=ERA('d'),hl=S.u.h,ex=ERA('h')+2,tk=Math.max(0,Math.min(1,S.fuel/tank())),cg=Math.max(0,Math.min(1,(W.DEP?DEP.used():cargoKg())/cap()));
  const R=(m,n,w,h,r=2)=>`<rect x="${X(m).toFixed(1)}" y="${Y(n).toFixed(1)}" width="${(w*24).toFixed(1)}" height="${(h*24).toFixed(1)}" rx="${r}"/>`,C=(m,n,r)=>`<circle cx="${X(m).toFixed(1)}" cy="${Y(n).toFixed(1)}" r="${r}"/>`,L=(a,b,c,d)=>`M${X(a).toFixed(1)} ${Y(b).toFixed(1)}L${X(c).toFixed(1)} ${Y(d).toFixed(1)}`;
  let s=`<svg viewBox="0 0 360 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A gép gépészeti rajza"><defs><pattern id="bpg" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#d9a35a" stroke-opacity=".10"/></pattern><pattern id="bpg5" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#d9a35a" stroke-opacity=".16"/></pattern></defs><rect width="360" height="236" fill="url(#bpg)"/><rect width="360" height="236" fill="url(#bpg5)"/><text x="8" y="14" class="ttl">M.E.D.V.E. // MŰSZAKI ÁTTEKINTÉS</text>`+
  `<path class="dm" d="M246 17H352M246 13v8M352 13v8"/><text x="299" y="11" class="tt" text-anchor="middle">12,7 m</text>`;
@@ -74,7 +74,7 @@ function cmpTable(p,cur,nx){const a=vals(p,cur),b=nx?vals(p,nx):null,lab=p.lab||
  a.forEach((v,k)=>{h+=`<tr><td>${lab[k]||''}</td><td>${v}</td>${b?`<td class="nx">${b[k]||''}</td>`:''}</tr>`});return h+'</table>'}
 const cat=f=>/BIT\./.test(String(f))?'f':/WEAR\./.test(String(f))&&W.TRK?'l':'k';
 // ---- gyorsszerviz: minden javítás / tankolás egy gombbal (a Műhely minden alfülén) ----
-BP.armC=()=>(100-S.hp)*2e3*Math.pow(8,S.u.h)*(W.SRF?SRF.disc('ws'):1);
+BP.armC=()=>(100-S.hp)*2e3*ARMK()*(W.SRF?SRF.disc('ws'):1);
 BP.svcList=function(){const L=[],add=(k,ic,l,need,c,fn,tab)=>{if(need)L.push({k,ic,l,c:Math.max(0,Math.round(c)),fn,tab})};
  try{add('h','🛡','páncél '+Math.round(S.hp)+'%',S.hp<99.95,BP.armC(),()=>repair(),'k')}catch(e){}
  try{const f=calc().f,miss=tank()-S.fuel;add('t','⛽','tank '+Math.round(S.fuel/tank()*100)+'%',miss>tank()*.005,miss*f.p*(W.SRF?SRF.disc('fu'):1),()=>fill(1),'k')}catch(e){}

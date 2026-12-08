@@ -80,9 +80,9 @@ const STM={held:0,rh:0,rp:0,vl:0,rl:0,sl:0,ch:0,pf:0,bt:0,sc:0,al:0,A:null,burst
   const A=STM.A,t=AC.currentTime,v=(S.set.vol||0)/100,o=STM.st();if(!o)return;
   A.hiss.g.gain.setTargetAtTime(STM.vl*.13*v,t,.05);A.wg.gain.setTargetAtTime(STM.vl>.3&&v>0?.035*v*STM.vl:0,t,.05);A.wo.frequency.setTargetAtTime(820+STM.vl*260+o.p*180,t,.08);
   // csuffogás: ütem és hangerő a terheléssel; elektromos / reaktoros hajtásnál nincs
-  const run=S.en&&(S.st!=='idle'||(typeof rate!=='undefined'&&rate>.3))&&S.u.d<4&&v>0;STM.ch-=dt;
-  if(run&&STM.ch<=0){const L=STM.load(),pw=.4+.6*cl(o.p/.8,0,1);STM.ch=(.62-.4*L)*(S.u.d>=2?.8:1);
-   A.ch.fl.frequency.setValueAtTime((S.u.d>=2?150:230)+130*L*pw,t);A.ch.g.gain.cancelScheduledValues(t);A.ch.g.gain.setValueAtTime(0,t);A.ch.g.gain.linearRampToValueAtTime((.1+.2*L)*pw*v,t+.025);A.ch.g.gain.exponentialRampToValueAtTime(.001,t+.16)}
+  const run=S.en&&(S.st!=='idle'||(typeof rate!=='undefined'&&rate>.3))&&ERA('d')<4&&v>0;STM.ch-=dt;
+  if(run&&STM.ch<=0){const L=STM.load(),pw=.4+.6*cl(o.p/.8,0,1);STM.ch=(.62-.4*L)*(ERA('d')>=2?.8:1);
+   A.ch.fl.frequency.setValueAtTime((ERA('d')>=2?150:230)+130*L*pw,t);A.ch.g.gain.cancelScheduledValues(t);A.ch.g.gain.setValueAtTime(0,t);A.ch.g.gain.linearRampToValueAtTime((.1+.2*L)*pw*v,t+.025);A.ch.g.gain.exponentialRampToValueAtTime(.001,t+.16)}
   else if(!run&&STM.ch<=0)STM.ch=.3},
  // ---- kezelőfelület: kerek gombok a játéktér bal alsó részén (a 🎬 👁 📖 🎓 gombok után, 184 px-től) ----
  btns(){if(typeof document==='undefined'||!document.getElementById)return;const st=document.getElementById('stage');if(!st)return;if(STM.ui())return;

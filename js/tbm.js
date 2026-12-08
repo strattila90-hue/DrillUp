@@ -56,7 +56,7 @@ const TBM={u:1,cu:1,lt:0,
   // kiürítő garat: fúráskor kihulló kőzet a farokból
   if(run){for(let i=0;i<10;i++){const t=((ts/1000*1.1+h(i)*1.7)%1),px=-13.5-t*1.3,py=.78+t*t*.9+(h(i+2)-.5)*.25;x.globalAlpha=1-t*.7;x.fillStyle=i%3?col:'#4a3c2c';const z=.08+h(i+4)*.1;x.fillRect(px-z/2,py-z/2,z,z)}x.globalAlpha=1}},
  // motortér: behúzva a test belsejében (rács mögött), a felszínen hidraulikus emelőn kiemelkedik és „lélegzik”
- engine(x,o){const u=TBM.cu,ts=o.ts||0,tier=S.u.d,br=u*.05*Math.sin(ts/520),rise=u*1.7+br,s=.62,top=-1.35-u*3.6;
+ engine(x,o){const u=TBM.cu,ts=o.ts||0,tier=ERA('d'),br=u*.05*Math.sin(ts/520),rise=u*1.7+br,s=.62,top=-1.35-u*3.6;
   x.save();x.beginPath();x.rect(-12.15,top,2.55,.15-top);x.clip();
   if(u>.02){x.lineCap='round';[-11.7,-10.05].forEach((ax,i)=>{TBM.rod(x,ax,.1,ax,.1-rise+.05,.16,'#5a626b');TBM.rod(x,ax,.1-rise*.45,ax,.1-rise+.05,.09,'#eef2f5')});
    // ollós emelő
@@ -64,6 +64,7 @@ const TBM={u:1,cu:1,lt:0,
   x.translate(-10.875,.12-rise);x.scale(s,s);x.translate(10.9,1.42);
   const lw2=o.lw?(a,b)=>o.lw(-10.875+(a+10.9)*s,.12-rise+(b+1.42)*s):null;
   try{if(tier<2)VART.boiler(x,{ts,sk:o.sk});else VART.engine(x,{tier,ts,sp:o.sp,lw:lw2,GL:o.GL||[],lamp:o.lamp||(()=>{})})}catch(e){}
+  try{if(W.LVS)LVS.skin(x,[tier<2?[-11.95,-2.8,2.3,1.1]:tier<4?[-12.1,-2.4,2.6,.9]:[-12.0,-2.85,2.4,1.05]],S.u.d,ts,{seed:5,a:.9,rr:tier===2||tier===3?.1:.5})}catch(e){}
   x.restore();
   // rács a behúzott motor előtt
   if(u<.6){x.globalAlpha=1-u/.6;x.strokeStyle='#2a2f35';x.lineWidth=.06;for(let i=0;i<9;i++){const px=-12.05+i*.29;x.beginPath();x.moveTo(px,-1.3);x.lineTo(px,.1);x.stroke()}x.globalAlpha=1}

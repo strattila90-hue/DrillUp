@@ -63,7 +63,7 @@ const CAV={T,cache:new Map(),
  ahead(x,d,dx,dd){if(!(d>3))return 0;const L=CAV.near(x-3,x+3,d-3,d+3).filter(c=>CAV.inside(c,x,d));if(!L.length)return 0;const c=L[0];let s=0;
   while(s<240){const n=s+.5;if(!CAV.inside(c,x+dx*n,d+dd*n))break;s=n}return s},
  // a Pokol bejáratában a hőség sebzi a gyengébb páncélt
- heat(dt){if(typeof S==='undefined'||!(S.depth>6000)||S.sbx===1)return;const H=CAV.hell();if(!CAV.inside(H,S.x,S.depth))return;const lv=(S.u&&S.u.h)|0,k=Math.max(0,1-lv/4);if(k<=0)return;
+ heat(dt){if(typeof S==='undefined'||!(S.depth>6000)||S.sbx===1)return;const H=CAV.hell();if(!CAV.inside(H,S.x,S.depth))return;const lv=ERA('h'),k=Math.max(0,1-lv/4);if(k<=0)return;
   S.hp=Math.max(1,S.hp-dt*2.2*k);CAV.hw=(CAV.hw||0)-dt;if(CAV.hw<=0){CAV.hw=12;try{toast('🔥 Pokoli hőség – a páncél olvad! ('+Math.round(S.hp)+'%) Erősebb páncéllal biztonságos.')}catch(e){}}},
  // Tudás fül: napló
  html(){const F=CAV.found(),ids=Object.keys(F);let h=`<h3>🕳 Felfedezett barlangok (${ids.length})</h3>`;

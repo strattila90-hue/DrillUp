@@ -19,7 +19,7 @@ const MX={cl:0,pc:0,snd:{},
   if(!tg&&old>.999&&c<.999)MX.sound('unlock');
   if(!tg&&old>.4&&c<=.4)MX.sound('retr-out')},
  // finom, a motor fordulatától és a szinttől függő remegés (méterben)
- jit(ts){if(!W.ENG||ENG.rpm<.15)return[0,0];const A=.03*ENG.rpm*(1+.6*ENG.ld)*[1.6,1.35,1.1,1,.7,.5,.4][Math.min(6,S.u.d)]*(S.st==='idle'?.55:1);
+ jit(ts){if(!W.ENG||ENG.rpm<.15)return[0,0];const A=.03*ENG.rpm*(1+.6*ENG.ld)*[1.6,1.35,1.1,1,.7,.5,.4][ERA('d')]*(S.st==='idle'?.55:1);
   return[(Math.sin(ts/23)*.6+Math.sin(ts/37+1)*.4)*A,(Math.sin(ts/19+2)*.5+Math.sin(ts/41)*.5)*A*.7]},
  // ---------- hangok (WebAudio; a játék saját AC/NB csomópontjaival) ----------
  ok(){return typeof AC!=='undefined'&&AC&&S.set.vol>0},
@@ -42,7 +42,7 @@ const MX={cl:0,pc:0,snd:{},
   else if(k==='retr-out'){MX.hum(200,150,.9,.05,16);MX.tone('sawtooth',170,330,.8,.03,900);MX.noise(5200,2400,.4,.06,1.2);MX.thud(.18,110,.85)}
  }catch(e){}},
  // motorindítás: búgó hidraulika + a hajtómű szintjének megfelelő karakter
- engine(k){if(!MX.ok())return;const tier=S.u.d,tg=tier<2?0:tier<4?1:2;try{
+ engine(k){if(!MX.ok())return;const tier=ERA('d'),tg=tier<2?0:tier<4?1:2;try{
   if(k==='crank'){MX.hum(38,118,.85,.14,13);MX.noise(260,520,.85,.1,.8,0,true);
    if(tg===0){MX.noise(6500,2800,.8,.07,1);for(let i=0;i<5;i++)MX.tone('square',200+i*20,120,.05,.05,700,.1+i*.14)}
    else if(tg===1){MX.tone('square',180,330,.8,.05,1200);for(let i=0;i<8;i++)MX.thud(.09,70,i*.1)}
@@ -56,7 +56,7 @@ const MX={cl:0,pc:0,snd:{},
  }catch(e){}}};
 W.MX=MX;
 // forgás / hazatérés közbeni gépi hang (sípolás helyett): hidraulikus búgás + lánctalp-csattogás
-MX.mech=function(fast){if(!MX.ok())return;const t=(S.u&&S.u.d)|0,lo=[62,66,72,80,92,105,120][Math.min(6,t)];MX.hum(lo,lo*.9,.5,.07,fast?9:5);MX.noise(fast?260:190,fast?150:110,.42,.06,1.1,0,true);MX.thud(.1,70);};
+MX.mech=function(fast){if(!MX.ok())return;const t=ERA('d'),lo=[62,66,72,80,92,105,120][Math.min(6,t)];MX.hum(lo,lo*.9,.5,.07,fast?9:5);MX.noise(fast?260:190,fast?150:110,.42,.06,1.1,0,true);MX.thud(.1,70);};
 if(W.on)on('frame',dt=>{try{MX.step(Math.min(dt,.1))}catch(e){}});
 // a meglévő motorhangokhoz hozzáfűzzük a hidraulikus réteget
 if(W.ENG&&ENG.snd){const o=ENG.snd;ENG.snd=function(k){o.apply(this,arguments);if(S.set.vol>0)MX.engine(k)}}

@@ -40,9 +40,9 @@ const RT={
  // rétegen áthatol és az üzemanyag bőven elég. A becsült fúrási fogyasztás: rétegenként c.fr / fúrási sebesség.
  digPlan(){if(S.depth<=E)return null;const cap=window.BIT?BIT.cap():HD[S.u.f][1],d0=S.depth;let fuel=0,ok=true;
   try{for(let d=d0;d>0;d-=Math.min(d,60)){const dm=Math.max(0,d-30);S.depth=dm;const c=calc(),hd=HR[LY.indexOf(c.L)];if(hd>cap){ok=false;break}
-   const r=hd/cap,v=Math.min(3,c.v/((.55+.9*Math.min(r,1.15))/(1+.35*S.u.f)));fuel+=Math.min(60,d)*c.fr/Math.max(.05,v)}}finally{S.depth=d0}
+   const r=hd/cap,v=Math.min(3,c.v/((.55+.9*Math.min(r,1.15))/HSP[S.u.f]));fuel+=Math.min(60,d)*c.fr/Math.max(.05,v)}}finally{S.depth=d0}
   if(!ok)return null;return{fuel,len:d0+Math.abs(S.x)}},
- digFpm(c){const cap=window.BIT?BIT.cap():HD[S.u.f][1],hd=HR[LY.indexOf(c.L)],r=hd/cap,v=Math.min(3,c.v/((.55+.9*Math.min(r,1.15))/(1+.35*S.u.f)));return c.fr/Math.max(.05,v)},
+ digFpm(c){const cap=window.BIT?BIT.cap():HD[S.u.f][1],hd=HR[LY.indexOf(c.L)],r=hd/cap,v=Math.min(3,c.v/((.55+.9*Math.min(r,1.15))/HSP[S.u.f]));return c.fr/Math.max(.05,v)},
  markDig(x0,d0,dist,c){const g=S.tn.at(-1),x1=S.x,d1=S.depth;if(g&&g[2]==x0&&g[3]==d0&&g[0]==g[2]&&x0==x1)g[3]=d1,g[4]=Date.now();else{S.tn.push([x0,d0,x1,d1,Date.now()]);if(S.tn.length>3000)S.tn.shift()}
   if(window.BIT&&BIT.wear)BIT.wear(dist,c.L)},
  home(){const p=RT.path();let net=null;

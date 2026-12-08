@@ -86,7 +86,7 @@ const GM={TX,PROF,BANDS,MILES,CUT,BR,PL,AB,KOLA,RE,rnd:Math.random,lastD:null,la
   try{r=typeof HEAT==='number'?HEAT:.5}catch(e){}try{if(W.ENG)ld=ENG.ld}catch(e){}try{if(W.RPM)rpm=RPM.k()}catch(e){}try{b=!!base()}catch(e){}
   const drill=S.st!=='idle'&&S.mode==='drill',moving=S.st!=='idle'&&S.mode==='travel';
   let move=0;if(GM.lastD!=null&&drill)move=Math.abs(d-GM.lastD)+Math.abs(num(S.x,0)-GM.lastX);GM.lastD=d;GM.lastX=num(S.x,0);if(move>500)move=0;
-  return{d,li,ucs,r,ld,rpm,drill,moving,move,base:b,hw:num(S.hw,0),tier:(S.u&&S.u.f)|0,wi:S.gm&&S.gm.wi||0}},
+  return{d,li,ucs,r,ld,rpm,drill,moving,move,base:b,hw:num(S.hw,0),tier:ERA('f'),wi:S.gm&&S.gm.wi||0}},
  live(real){if(typeof S==='undefined'||!S||GM.paused())return;const g=GM.ens(),e=GM.env();const ev=GM.step(g,Math.min(num(real,0),1),e);
   for(const m of GM.miles(e.d))if(!g.ms[m.id]){g.ms[m.id]=Date.now();try{msg((m.id==='kola'?'🛢 '+TX.kolaT:'🌍 '+TX.zone+': '+m.n)+' ('+Math.round(m.d).toLocaleString('hu-HU')+' m)',1)}catch(x){}emit('gm.mile',m)}
   for(const k of ev)GM.on(k,g);GM.flags.ev=ev},
@@ -94,15 +94,15 @@ const GM={TX,PROF,BANDS,MILES,CUT,BR,PL,AB,KOLA,RE,rnd:Math.random,lastD:null,la
   else if(k==='burst'){const dmg=g.lastBurst||5;if(!(S.sbx===1))S.hp=Math.max(5,Math.min(S.hp,S.hp-dmg));S.st='idle';S.mode='';msg(TX.rbB+' (−'+Math.round(dmg)+'%)');if(W.scr)scr(.6,140,40,.9,1)}
   else if(k==='cv30')msg(TX.cv30,1);else if(k==='cv75')msg(TX.cv75);else if(k==='pdcHot')msg(TX.pdcHot)}catch(e){}emit('gm.'+k,g)},
  // ---- szorzók a step()-hez ----
- spd(){try{const g=GM.ens(),t=(S.u.f|0),p=GM.cutter(t),th=GM.thermal(g.ct,t),pf=W.DRV?DRV.pf():1;return Math.max(.08,p.s*th.spd/GM.drag(g,g.wi)*pf)}catch(e){return 1}},
+ spd(){try{const g=GM.ens(),t=ERA('f'),p=GM.cutter(t),th=GM.thermal(g.ct,t),pf=W.DRV?DRV.pf():1;return Math.max(.08,p.s*th.spd/GM.drag(g,g.wi)*pf)}catch(e){return 1}},
  trv(){try{if(!(S.depth>2))return 1;const g=GM.ens();return Math.max(.25,1/GM.drag(g,g.wi)*(W.DRV?DRV.pf():1))}catch(e){return 1}},
- wearMul(){try{const g=GM.ens(),t=(S.u.f|0),p=GM.cutter(t),li=LY.indexOf(layer(S.depth));return p.w*GM.thermal(g.ct,t).wear*(AB[li]||1)*(S.depth>KOLA?1.2:1)}catch(e){return 1}},
+ wearMul(){try{const g=GM.ens(),t=ERA('f'),p=GM.cutter(t),li=LY.indexOf(layer(S.depth));return p.w*GM.thermal(g.ct,t).wear*(AB[li]||1)*(S.depth>KOLA?1.2:1)}catch(e){return 1}},
  // ---- a kért nevű állapot-nézetek ----
  geoState(){const g=GM.ens(),d=Math.max(0,num(S.depth,0));return{depthM:d,lithostaticMPa:GM.pressMPa(d),rockTempC:GM.tempC(d),gasPPM:num(g.gp,0),waterInflowLpm:num(g.wi,0),rockBurstRisk:g.rb,rockBurstCooldownS:g.rbc,convergencePct:g.cv}},
  wearState(){const g=GM.ens();return{bitWearPct:cl(num(S.hw,0),0,100),cutterTempC:g.ct,fatiguePct:g.fa,hullIntegrityPct:cl(num(S.hp,100),0,100),boreDragFactor:GM.drag(g,g.wi)}},
  // ---- kijelzés (Adatok panel, fúrófej panel) ----
  info(it){try{const g=GM.ens(),d=S.depth,b=GM.band(d);return it(TX.telem,b.n)+it(TX.rock,Math.round(GM.tempC(d))+' °C · '+GM.fmtP(GM.pressMPa(d)))+it(TX.risk,Math.round(g.rb*100)+'%'+(g.rbc>0?' · ⏳'+Math.ceil(g.rbc)+' s':''))+it(TX.conv,Math.round(g.cv)+'% · ×'+GM.drag(g,g.wi).toFixed(2))}catch(e){return''}},
- headLine(){try{const g=GM.ens(),t=S.u.f|0,th=GM.thermal(g.ct,t);return`<div class="mu">${TX.cut}: <b class="${th.x>0?'bad':''}">${Math.round(g.ct)} °C</b> · ${TX['c'+t]} · ×${GM.wearMul().toFixed(2)} kopás</div>`}catch(e){return''}},
+ headLine(){try{const g=GM.ens(),t=ERA('f'),th=GM.thermal(g.ct,t);return`<div class="mu">${TX.cut}: <b class="${th.x>0?'bad':''}">${Math.round(g.ct)} °C</b> · ${TX['c'+t]} · ×${GM.wearMul().toFixed(2)} kopás</div>`}catch(e){return''}},
  fmtP(m){return m>=1000?(m/1000).toFixed(m>=1e4?0:2)+' GPa':(m<10?m.toFixed(1):Math.round(m))+' MPa'}
 };
 W.GM=GM;
