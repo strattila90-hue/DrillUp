@@ -23,7 +23,7 @@ const FACTS=[
  'Az 1815-ös Tambora-kitörés (VEI 7) a légkörbe jutott kéngázok miatt az 1816-os „nyár nélküli évet” okozta.'];
 const VOL={SITES,FACTS,VR,PIT,HOT,TLAVA,EDGE,t:0,vp:[],msgT:0,okShown:0,near:null,
  ens(){if(typeof S==='undefined')return{s:{}};if(!S.vl||typeof S.vl!=='object')S.vl={s:{}};if(!S.vl.s||typeof S.vl.s!=='object')S.vl.s={};return S.vl},
- gearOk(){try{return H[S.u.h][1]>=1200&&S.u.f>=3}catch(e){return false}},
+ gearOk(){try{return H[S.u.h][1]>=1200&&ERA('f')>=3}catch(e){return false}},
  // kitörés-intenzitás 0..1 (idő alapján, determinisztikus)
  e(s,t){const p=((t||VOL.t)+s.off)%s.per;if(p>s.erup)return 0;const u=p/s.erup;return Math.pow(Math.sin(Math.PI*u),.7)},
  // helyi hőmérséklet (°C): vezeték, forró kőzet, magmakamra, lávamező sugárzása

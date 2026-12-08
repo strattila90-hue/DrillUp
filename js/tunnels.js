@@ -4,7 +4,7 @@
 (function(W){
 'use strict';
 W.MODS=W.MODS||[];W.MODS.push('tunnels');
-const HW=2.2,PIS=1+4*Math.pow(1.85/2.2,2),G=9.81,AB=40,A=Math.PI*1.85*1.85,VTOL=[10,14,20,28,40,60],VMIN=1.6,SAFE=3;
+const HW=2.2,PIS=1+4*Math.pow(1.85/2.2,2),G=9.81,AB=40,A=Math.PI*1.85*1.85,VTOL=[5,7,8.5,10,14,20,28,40,60,90],VMIN=1.6,SAFE=3;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const NET={hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,bkT:0,fin:0,asp:0,shake:0,alarmT:0,idx:null,
  // a páncél becsapódási tűréshatára (m/s) és az a sebesség, amelynél a becsapódás a mostani páncélállapotnál már halálos (warn.js)

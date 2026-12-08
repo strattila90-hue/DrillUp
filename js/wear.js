@@ -15,7 +15,7 @@ const WEAR={prevX:null,
   const a=S.tk;if(b<75&&a>=75){try{msg('🛞 A lánctalp 75%-ban kopott – a bázison felújíthatod (Műhely).')}catch(e){}}
   if(b<90&&a>=90){try{msg('⚠ A lánctalp 90%-ban kopott: a tapadás érezhetően romlik.')}catch(e){}}},
  step(){if(typeof S==='undefined')return;const x=S.x;if(WEAR.prevX!=null&&isFinite(x)){const d=Math.abs(x-WEAR.prevX);if(d<50)WEAR.add(d)}WEAR.prevX=isFinite(x)?x:null},
- cost(){const t=WEAR.tk(),k=W.SRF?SRF.disc('ws'):1;return Math.round(t*1500*Math.pow(4,S.u.d||0)*k)},
+ cost(){const t=WEAR.tk(),k=W.SRF?SRF.disc('ws'):1;return Math.round(t*1500*Math.pow(4,ERA('d'))*k)},
  repair(){let b=false;try{b=!!base()}catch(e){}if(!b)return toast('🛞 A lánctalpat csak a bázison lehet felújítani.');
   const c=WEAR.cost();if(WEAR.tk()<=0)return;if(S.cash<c)return toast('Nincs elég pénzed.');S.cash-=c;S.tk=0;try{msg('🛞 Lánctalp felújítva ('+c.toLocaleString(window.I18N&&I18N.lang==='en'?'en-US':'hu-HU')+' Ft).')}catch(e){}if(W.clank)clank(.5);try{view()}catch(e){}},
  html(){const t=WEAR.tk(),c=WEAR.cost(),b=(()=>{try{return!!base()}catch(e){return false}})();

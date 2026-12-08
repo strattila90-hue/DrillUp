@@ -30,7 +30,7 @@ const HILL={e0:0,rot:0,sl:0,cr:0,CRAWL:.16,
   const dy=on*(1-vert)*-((y0+y1)/2+lift-HILL.e0)-bm;return{rot:HILL.rot-Math.atan(bp),dy}},
  // haladás a lejtőn: sebesség- és fogyasztás-szorzó (a motor teljesítménye szerint)
  // lánctalp tapadása (μ): a meghajtás szintje szerint (nagyobb gép, szélesebb, mélyebb talpú lánctalp)
- mu(){let d=0;try{d=S.u.d|0}catch(e){}return Math.min(.95,.48+.06*d)},
+ mu(){let d=0;try{d=ERA('d')}catch(e){}return Math.min(.95,.48+.06*d)},
  // haladás a lejtőn: sebesség- és fogyasztás-szorzó, tapadási határ, visszacsúszás
  // v: a sík talajon elérhető sebesség (m/s); a lejtőn a teljesítmény (P·η/(m·g·ellenállás)) és a tapadás korlátoz
  drive(c,x,dx,v0){const g=HILL.gAvg(x,1)*Math.sign(dx||1),rr=.1,mu=HILL.mu();let res=Math.max(.03,rr+g);const m=c.m||1e5,P=(c.d?c.d[1]:1)*1e6,eta=.28;
