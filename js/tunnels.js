@@ -83,7 +83,41 @@ const NET={hw:HW,piston:PIS,sw:0,sv:0,fd:0,falling:false,vz:0,bk:0,bkIn:0,bkT:0,
    if(S.depth+dd>=fl-1e-9){S.depth=fl;NET.falling=false;NET.assist=false;NET.vz=0;NET.crash(Math.max(0,vN-2.2*clamp(NET.bk*1.15,0,1)));break} // a kinyitott teleszkópok elnyelik az ütközés egy részét
    S.depth+=dd;NET.vz=vN;NET.fd+=dd;if(man&&vN<=.05){NET.grip();break}}
   const fell=S.depth-d0;if(fell>1e-9){S.max=Math.max(S.max,S.depth);NET.trail('D',fell)}
-  return true}};
+  return true},
+ // v5.87: fékezési előrejelzés a műszerfal fékszámlálójához. A fenti esés-fizikát számolja előre (ugyanazokkal a képletekkel és 20 ms-os lépéssel, mint a játék – nagy sebességnél már 0,02 mp késés is sérülést jelent):
+ // a mostani fékállással zuhan tovább, majd egy adott pillanattól teljes kézi fékkel (BE). Felezéses kereséssel a legkésőbbi pillanat,
+ // amikor a BE kapcsolt fék még sérülés nélkül megállítja vagy leteszi a gépet (a becsapódási sebesség a sérülésmentes 0,6·tűréshatár alatt).
+ // Csak olvas: a játék állapotát nem változtatja. Eredmény (vagy null, ha nem zuhan):
+ //  {t: mp a legkésőbbi biztonságos fékezésig (0 = most), late: már teljes fékkel sem úszható meg sérülés nélkül, ok: fék nélkül is sértetlen,
+ //   brk: a fék már BE (megáll-e: safe), auto: a fékasszisztens dolgozik, imp: mp a talajig fék nélkül, dist: m a talajig, v: m/s}
+ ETA_H:.02,
+ eta(){if(!NET.falling||typeof S==='undefined'||!S)return null;
+  const h=NET.ETA_H,m=mass(),k=.6*A/m*PIS,fl=NET.floor(S.x,S.depth),tol=VTOL[(S.u&&S.u.h)|0]||VTOL[0],vs=.6*tol*.97,hc=NET.hcap(),co=NET.cool(),in0=clamp(+NET.bkIn||0,0,1);
+  const dist=Math.max(0,fl-S.depth),v0=Math.max(0,+NET.vz||0),base={dist,v:v0};
+  if(S.set&&S.set.abk)return Object.assign(base,{auto:true,imp:v0>.5?dist/v0:null});
+  const cp=s=>({d:s.d,v:s.v,bk:s.bk,fin:s.fin,T:s.T,fd:s.fd});
+  // egy lépés (tgt: a kézi fék fokozata) – 0: zuhan tovább, 1: a fék megállította (rögzül), 2: földet ért (s.vi: a becsapódás sebessége)
+  const step=(s,tgt)=>{const eff=s.T<1?1:Math.max(.4,1-(s.T-1)*.5);s.bk+=(tgt-s.bk)*Math.min(1,h/.25);s.fin+=((s.bk>.03||tgt?1:0)-s.fin)*Math.min(1,h/.08);
+   const ab=s.bk*AB*eff;let a=G-k*(1+.8*s.fin)*s.v*s.v-ab;if(s.v<=0&&a<0)a=0;const man=tgt>=.9&&s.bk>.85;let vN=Math.max(0,s.v+a*h);if(s.v>=VMIN&&vN<VMIN&&!man)vN=VMIN;
+   const dd=(s.v+vN)/2*h;s.T=Math.max(0,s.T+m*ab*(s.v+vN)/2*h/hc-co*h);
+   if(s.d+dd>=fl-1e-9){s.vi=Math.max(0,vN-2.2*clamp(s.bk*1.15,0,1));s.fd+=fl-s.d;s.d=fl;return 2}
+   s.d+=dd;s.v=vN;s.fd+=dd;return man&&vN<=.05?1:0};
+  const landOk=s=>s.fd<SAFE||s.vi<=vs;
+  // teljes fék a megadott állapotból: sértetlen marad-e (és mennyi úton áll meg)
+  const brake=s0=>{const s=cp(s0);for(let i=0;i<10000;i++){const r=step(s,1);if(r===1)return{ok:true,db:s.d-s0.d};if(r===2)return{ok:landOk(s),db:s.d-s0.d}}return{ok:true,db:s.d-s0.d}};
+  const s0={d:S.depth,v:v0,bk:+NET.bk||0,fin:+NET.fin||0,T:+NET.bkT||0,fd:+NET.fd||0};
+  if(in0>=.9){const b=brake(s0);return Object.assign(base,{brk:true,safe:b.ok})}
+  // fék nélküli (a mostani fokozattal folytatott) pálya, legfeljebb 60 mp-ig
+  const P=[cp(s0)],s=cp(s0),N=Math.round(60/h);let imp=null,hit=null;
+  for(let i=0;i<N;i++){const r=step(s,in0);if(r===2){imp=(i+1)*h;hit=s;break}if(r===1)break;P.push(cp(s))}
+  const ok=!!hit&&landOk(hit);if(ok)return Object.assign(base,{ok:true,t:imp,imp});
+  if(!brake(P[0]).ok)return Object.assign(base,{late:true,t:0,imp});
+  let lo=0,hi=P.length-1;if(brake(P[hi]).ok){
+   // a 60 mp-es ablakon túl is biztonságos: a hátralévő út egyenletes (vég)sebességgel, mínusz a fékút
+   if(!hit){const L=P[hi],b=brake(L);return Object.assign(base,{t:hi*h+Math.max(0,fl-L.d-b.db)/Math.max(1,L.v),imp:null})}
+   lo=hi}
+  else while(hi-lo>1){const md=(lo+hi)>>1;if(brake(P[md]).ok)lo=md;else hi=md}
+  return Object.assign(base,{t:lo*h,imp})}};
 W.NET=NET;
 // ---------- fék ----------
 // csúszkás be/ki kapcsoló: KI = szabadesés (gyors lefelé haladás, a tömeggel arányos végsebességig; a fékasszisztens a talaj előtt lassít),
