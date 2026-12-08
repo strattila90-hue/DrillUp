@@ -65,6 +65,14 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.89 – gyorsabb „teljes” grafikai minőség
+- A legmagasabb grafikai minőségen az utófeldolgozó rétegek képkockánként kb. 20%-kal olcsóbbak, ugyanazzal a látvánnyal:
+  - A kőzet-textúra két rétege egyetlen, előre összerakott csempe a kijelző valódi felbontásán. Korábban két teljes képernyős réteg volt, és mindkettőt minden képkockán felnagyítva, szűrve kellett rajzolni.
+  - A filmszemcse egyetlen mintás kitöltés, kb. 40 kis `overlay`-rajz helyett.
+  - A ragyogás és a vignetta felnagyítása csak változáskor fut, utána 1:1 másolás.
+  - Ezeknél a rétegeknél nincs több drága `overlay` keverés. Telefonon (GPU-n) ez minden rajznál a háttér lemásolását kényszerítette ki.
+- A közepes és az alap minőség nem változott.
+
 ## v5.88 – 10 szintes fejlesztési ágak, új főmenü, simább mélyfúrás
 - **Minden ág 10 szintes** (hajtás, páncél, fúrófej, tartály, raktér, generátor). Az 1. szint a **rozsdatemető**: rozsdás, nyikorgó, lyukas gőzkori ócskavas, lassú és gyenge. A 10. szint **olvadt idegen acél a Föld magjából**. A régi szintek közéjük kerültek, új árakkal és erővel. **Mindenki újrakezdi**: az első betöltéskor minden alkatrész az 1. szintre esik vissza, és a gép hazaér a bázisra. A pénzed, a járatok és a gyűjtemény megmarad.
 - **A szint látszik a gépen**: rozsda és lyukak (1), ráhegesztett foltok (2), szegecselt sárgaréz (3), sima acél (4), eloxált titán (5), volfrámkarbid hatszög-lapok (6), szikrázó gyémánt fazetták (7), nano szénszövet (8), irizáló ötvözet (9), sötét kéreg lüktetően izzó erekkel (10). Ez a páncélon, a fúrófejen, a hajtáson és a felszíni generátoron látszik. A raktér- és üzemanyagmérő anyagszínű keretet és 10 fokú szintskálát kap.

@@ -65,6 +65,14 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.89 – faster "full" graphics quality
+- At the highest graphics quality, the post-processing layers now cost about 20% less per frame, with the same look:
+  - The two rock-texture layers are drawn as one precomputed tile at the screen's real resolution, instead of two full-screen layers that were magnified and filtered every frame.
+  - The film grain is one pattern fill instead of about 40 small `overlay` draws.
+  - The glow layer and the vignette are scaled up only when they change, then copied 1:1.
+  - The expensive `overlay` blend mode is no longer used for these layers. On phone GPUs it forced a copy of the background for every draw.
+- The medium and basic quality levels are unchanged.
+
 ## v5.88 – 10-level upgrade branches, new main menu, smoother deep play
 - **10 levels in every branch** (drive, armor, drill bit, tank, cargo, generator). Level 1 is the **scrapyard**: rusty, creaky steam-age junk with holes in it, slow and weak. Level 10 is **molten alien steel from the Earth's core**. The old levels moved up in between, with new prices and power. **Everyone starts again**: on the first load, every part drops back to level 1 and the machine returns to base. Your money, tunnels and collection are kept.
 - **You can see each level on the machine**: rust and holes (1), welded patches (2), riveted brass (3), plain steel (4), anodised titanium (5), tungsten-carbide hex tiles (6), diamond facets with sparkles (7), nano carbon weave (8), iridescent alloy (9), and dark crust with pulsing glowing veins (10). This shows on the armor, the drill bit, the drive and the surface generator. The cargo and fuel gauges get a frame in the material's colour and a 10-step level scale.
