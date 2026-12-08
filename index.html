@@ -59,6 +59,7 @@ h3{margin:14px 0 4px}select,input[type=range]{width:100%;font:inherit;padding:6p
 <script src="js/bits.js"></script>
 <script src="js/depot.js"></script>
 <script src="js/bitgfx.js"></script>
+<script src="js/lvskin.js"></script>
 <script src="js/face.js"></script>
 <script src="js/route.js"></script>
 <script src="js/aging.js"></script>
@@ -84,10 +85,11 @@ h3{margin:14px 0 4px}select,input[type=range]{width:100%;font:inherit;padding:6p
 <script src="js/appshell.js"></script><script src="js/lecture.js"></script>
 <script src="js/fullscreen.js"></script><script src="js/layout.js"></script><script src="js/terrain.js"></script><script src="js/shaft.js"></script><script src="js/stats.js"></script><script src="js/wear.js"></script><script src="js/quests.js"></script><script src="js/paint.js"></script><script src="js/ambient.js"></script>
 <script src="js/music.js"></script><script src="js/tutorial.js"></script><script src="js/errlog.js"></script><script src="js/realism.js"></script><script src="js/industrial.js"></script><script src="js/solar.js"></script><script src="js/perf.js"></script><script src="js/diag.js"></script><script src="js/goals.js"></script><script src="js/gauge.js"></script>
+<script src="js/creak.js"></script>
 <script src="js/tunnels.js"></script>
 <script src="js/lamps.js"></script><script src="js/rig.js"></script><script src="js/pad.js"></script><script src="js/joy.js"></script><script src="js/keys.js"></script><script src="js/complex.js"></script><script src="js/complex2.js"></script><script src="js/vart.js"></script><script src="js/grind.js"></script><script src="js/tbm.js"></script><script src="js/statgen.js"></script><script src="js/winch.js"></script><script src="js/sandbox.js"></script><script src="js/feel.js"></script><script src="js/caves.js"></script><script src="js/lavalake.js"></script><script src="js/tracks.js"></script><script src="js/ashfight.js"></script><script src="js/cockpit.js"></script><script src="js/mmfx.js"></script><script src="js/mm2.js"></script><script src="js/herofx.js"></script><script src="js/dread.js"></script><script src="js/geomech.js"></script><script src="js/drivehaz.js"></script><script src="js/deepanom.js"></script><script src="js/hazhud.js"></script><script src="js/hazsfx.js"></script><script src="js/cam.js"></script><script src="js/desk.js"></script><script src="js/cutscene.js"></script><script src="js/intro.js"></script>
 <script>
-const $=s=>document.querySelector(s),G=9.81,A=Math.PI*.36,R=6371e3,VER='5.87';
+const $=s=>document.querySelector(s),G=9.81,A=Math.PI*.36,R=6371e3,VER='5.88';
 const NFC={},nf=(n,d=0)=>{const l=(typeof I18N!=='undefined'&&I18N.lang==='en')?'en-US':'hu-HU',k=l+d;let f=NFC[k];if(!f){try{f=NFC[k]=new Intl.NumberFormat(l,{maximumFractionDigits:d})}catch(e){return n.toLocaleString(l,{maximumFractionDigits:d})}}return f.format(n)};/* gyorsítótárazott formázó: a toLocaleString minden hívásnál új formázót épít (képkockánként sokszor) */
 const fd=n=>nf(n,n<100?2:1)+' m'+(n>=1000?` (${nf(n/1000,3)} km)`:'');
 const fk=k=>k<1?nf(k*1000,1)+' g':k>=1e4?nf(k/1000,2)+' t':nf(k,1)+' kg';
@@ -449,7 +451,7 @@ function mach(x,o){const{ts,ph,sp,sk,dr,act,lit2,lw,GL,lamp,dep,heat,ht,stroke}=
  if(TB)TBM.shield(x,o);if(window.BG&&BG.shell&&window.MX)BG.shell(x,{ts,hl,shell:MX.sh(),lit:lit2});if(window.BG)BG.shieldFx(x,{ts,act,hl});if(!TB&&window.STM&&STM.mach)STM.mach(x,{ts,ph,act});if(window.HGL&&o.glow>0)HGL.hull(x,{ts,g:o.glow});
  if(S.hp<75){x.strokeStyle='#111';x.lineWidth=.05;for(let i=0;i<Math.ceil((100-S.hp)/10);i++){const b=-1.8-rnd(i+3)*2.6;x.beginPath();x.moveTo(b,-1.65);x.lineTo(b+.3,-.7);x.lineTo(b-.1,-.2);x.stroke()}}
  x.fillStyle='#0b0b0d';rr(-4.2,-1.2,1.2,2.4,.1);x.fill();const cf=clamp((window.DEP?DEP.used():cargoKg())/cap(),0,1),ff=clamp(S.fuel/tank(),0,1);
- x.fillStyle='#2a0d0d';x.fillRect(-4,-1.05,.3,2.1);x.fillStyle='#e5333a';x.fillRect(-4,1.05-2.1*cf,.3,2.1*cf);x.fillStyle='#2a1c08';x.fillRect(-3.5,-1.05,.3,2.1);x.fillStyle='#f0a030';x.fillRect(-3.5,1.05-2.1*ff,.3,2.1*ff);x.fillStyle='rgba(255,255,255,.25)';x.fillRect(-4,-1.05,.05,2.1);
+ if(window.LVS){/* v5.88: a raktér (c) és az üzemanyagtartály (t) szintje: anyagszínű keret + 10 fokú szintskála a mérők mellett */for(const[gx,k]of[[-4,'c'],[-3.5,'t']]){const L=S.u[k]|0;x.lineWidth=.05;x.strokeStyle=LVS.col(L);x.strokeRect(gx-.03,-1.08,.36,2.16);for(let i=0;i<10;i++){x.fillStyle=i<=L?LVS.col(L):'rgba(255,255,255,.12)';x.fillRect(gx+.34,.86-i*.21,.08,.13)}}}x.fillStyle='#2a0d0d';x.fillRect(-4,-1.05,.3,2.1);x.fillStyle='#e5333a';x.fillRect(-4,1.05-2.1*cf,.3,2.1*cf);x.fillStyle='#2a1c08';x.fillRect(-3.5,-1.05,.3,2.1);x.fillStyle='#f0a030';x.fillRect(-3.5,1.05-2.1*ff,.3,2.1*ff);x.fillStyle='rgba(255,255,255,.25)';x.fillRect(-4,-1.05,.05,2.1);
  [-1.65,1.0].forEach(py=>{if(ART2)return VART.light(x,-2.38,py-.05);x.fillStyle='#222';x.fillRect(-2.3,py,.7,.65);x.fillStyle='#fff7c0';x.beginPath();x.arc(-1.9,py+.32,.17,0,7);x.fill()});
  let g;if(ART2&&VART.head(x,{sp,heat,ht,ts}));else if(window.BG)BG.head(x,{sp,heat,ht,ts});else headBasic(x,{sp,heat,ht,ts});
  if(heat>.05){x.save();x.globalCompositeOperation='lighter';const gl=ART2?x.createRadialGradient(.45,0,.05,.45,0,1.1):x.createRadialGradient(-.4,0,.1,-.4,0,2.4);gl.addColorStop(0,`rgba(255,${200-heat*90|0},80,${Math.min(.9,heat*.8)})`);gl.addColorStop(1,'rgba(255,60,0,0)');x.fillStyle=gl;x.beginPath();if(ART2){x.globalAlpha=.55;x.arc(.45,0,1.1,0,7)}else x.ellipse(-1.6,0,1.6,1.85,0,-Math.PI/2,Math.PI/2);x.fill();x.restore();const[a,b]=lw(-.3,0);GL.push({x:a,y:b,r:100+heat*60,c:'255,120,40',i:Math.min(.6,heat*.5)});lamp(a,b,110,Math.min(.9,heat))}

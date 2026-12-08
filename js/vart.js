@@ -27,6 +27,10 @@ function hot(a,scale,hb){const b=spr(a.f,a.w,a.h,scale);if(!b)return null;const 
  const u=hb/8,tx=(.55-a.x0)/a.w*c.width,ty=c.height/2,R=c.width*(.35+u*.5),gr=g.createRadialGradient(tx,ty,0,tx,ty,R);
  gr.addColorStop(0,`rgba(255,${90+u*150|0},${20+u*120|0},${(.35+u*.5).toFixed(3)})`);gr.addColorStop(.45,`rgba(230,${50+u*70|0},10,${(.22+u*.3).toFixed(3)})`);gr.addColorStop(1,'rgba(140,20,0,0)');
  g.fillStyle=gr;g.fillRect(0,0,c.width,c.height);cput(k,c);return c}
+// v5.88: a fúrófej anyaga a szint szerint (rozsda/lyukak … olvadt erek) – csak a fej festett pixelein, fázisonként tárolva
+function skn(a,scale,L){const b=spr(a.f,a.w,a.h,scale);if(!b||!W.LVS||L===3)return b;const k=a.f+'|'+b.width+'|s'+L;let c=cget(k);if(c)return c;
+ c=document.createElement('canvas');c.width=b.width;c.height=b.height;const g=c.getContext('2d');if(!g)return b;g.drawImage(b,0,0);g.globalCompositeOperation='source-atop';
+ const m=c.width/a.w;g.setTransform(m,0,0,m,-a.x0*m,-a.y0*m);try{LVS.skin(g,[[a.x0,a.y0,a.w,a.h]],L,0,{u:1,seed:9})}catch(e){}g.setTransform(1,0,0,1,0,0);cput(k,c);return c}
 const COMP=['wheel','sprocket','roller','link','gear','light','shield','diesel','turbine','reactor','head0','head1','head2','head3','head4','head5','head6','head7'];
 const OL='#1a1712';
 const VART={
@@ -48,7 +52,7 @@ const VART={
   // izzó fém: a hő szerint a csúcs felől sötétvörös → narancs → sárgás fehér (feketetest-sugárzás), csak a fej festett pixelein
   // v5.88: fázisonként csak két izzó változat (közepes és fehéren izzó), átúsztatva – korábban mind a 9 hőfokozat külön
   // ~1 MB-os képet kapott (8 fázis × 9 = 72), és hűlés/melegedés közben folyamatosan újak készültek (akadozás mélyen)
-  const sc=Math.min(160,Math.max(8,scl(x))),u=cl((o.heat||0)-.3,0,.9)/.9,c=spr(a.f,a.w,a.h,sc);if(!c)return false;x.drawImage(c,a.x0,a.y0,a.w,a.h);
+  const sc=Math.min(160,Math.max(8,scl(x))),u=cl((o.heat||0)-.3,0,.9)/.9,c=o.ht!=null&&W.LVS?skn(a,sc,Math.max(0,Math.min(9,o.ht|0))):spr(a.f,a.w,a.h,sc);if(!c)return false;x.drawImage(c,a.x0,a.y0,a.w,a.h);
   if(u>.02){const lo=hot(a,sc,4),hi=u>.5?hot(a,sc,8):null,ga=x.globalAlpha;
    if(lo){x.globalAlpha=ga*Math.min(1,u/.5);x.drawImage(lo,a.x0,a.y0,a.w,a.h)}
    if(hi){x.globalAlpha=ga*(u-.5)/.5;x.drawImage(hi,a.x0,a.y0,a.w,a.h)}x.globalAlpha=ga}

@@ -133,6 +133,7 @@ const BG={sphere,
     x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.ellipse(cx,cy,r,r*.7,.4,0,7);x.fill();x.strokeStyle='rgba(255,255,255,.32)';x.lineWidth=.02;x.beginPath();x.ellipse(cx,cy,r,r*.7,.4,.3,2.3);x.stroke();x.strokeStyle='rgba(0,0,0,.35)';x.beginPath();x.ellipse(cx,cy,r,r*.7,.4,3.4,5.4);x.stroke();
     x.strokeStyle='rgba(235,240,245,.4)';x.lineWidth=.012;x.beginPath();x.moveTo(cx-r*1.3,cy+r*.3);x.lineTo(cx+r*1.1,cy-r*.45);x.stroke()}
    if(dm>.5){x.fillStyle='rgba(8,6,4,.1)';const p=P[2];for(let i=0;i<3;i++){x.beginPath();x.ellipse(p[0]+p[2]-.5,p[1]+.2,.5-i*.13,.22-i*.05,.3,0,7);x.fill()}}}
+  if(W.LVS)LVS.skin(x,P,S.u.h,ts,{seed:3});
   x.restore()},
  // a gép hátulja: szerszámkészlet (csörlő, hidraulikus kalapács-kar, fúrószár-állvány, tartalék vágótárcsák, gázpalackok, szerszámláda, ásó/csákány, poroltó)
  rear(x,o){const ts=o.ts||0,act=o.act,q=W.Gov?Gov.q:2,sw=Math.sin(ts/900)*.04+(act?Math.sin(ts/130)*.03:0),m=(a,b,c,d)=>{x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()},rc=(a,b,w,h,f,r)=>{x.fillStyle=f;x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r||.04);else x.rect(a,b,w,h);x.fill()};
