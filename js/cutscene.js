@@ -40,11 +40,16 @@ const FX={
   x.globalAlpha=1;x.fillStyle=`rgba(0,0,0,${dark==null?.45:dark})`;x.fillRect(-2,-2,w+4,h+4)},
  // vízszintes alagút a géppel (oldalnézet) – visszaadja a gép fejének helyét
  tunnel(x,w,h,t,o){o=o||{};const K=Math.min(w/19,h/9.5),cy=h*.52,hx=o.hx!=null?o.hx:w*.66;FX.rock(x,w,h,o.dep||0,.5);
-  const tg=x.createLinearGradient(0,cy-K*2.6,0,cy+K*2.6);tg.addColorStop(0,'#120c08');tg.addColorStop(.5,'#2a1e14');tg.addColorStop(1,'#0d0906');x.fillStyle=tg;x.fillRect(-2,cy-K*2.6,hx+K*.6+2,K*5.2);
-  x.strokeStyle='rgba(0,0,0,.6)';x.lineWidth=2;x.beginPath();x.moveTo(-2,cy-K*2.6);x.lineTo(hx+K*.6,cy-K*2.6);x.moveTo(-2,cy+K*2.6);x.lineTo(hx+K*.6,cy+K*2.6);x.stroke();
+  // v5.90: egyenetlen falú, a fúrófej formájára lekerekített végű járat (eddig éles sarkú téglalap volt)
+  const tg=x.createLinearGradient(0,cy-K*2.6,0,cy+K*2.6);tg.addColorStop(0,'#120c08');tg.addColorStop(.5,'#2a1e14');tg.addColorStop(1,'#0d0906');x.fillStyle=tg;
+  const ex=hx+K*.9,e0=ex-K*2.2,N=Math.max(6,Math.ceil((e0+2)/(K*1.4))),wy=(i,s)=>cy+s*K*2.6+(h1(i*3+(s>0?7:1))-.5)*K*.42;
+  const pth=c=>{c.beginPath();c.moveTo(-2,wy(0,-1));for(let i=1;i<=N;i++)c.lineTo(-2+(e0+2)*i/N,wy(i,-1));c.bezierCurveTo(ex-K*.2,cy-K*2.6,ex+K*.25,cy-K*1.2,ex+K*.25,cy);c.bezierCurveTo(ex+K*.25,cy+K*1.2,ex-K*.2,cy+K*2.6,e0,wy(N,1));
+   for(let i=N-1;i>=0;i--)c.lineTo(-2+(e0+2)*i/N,wy(i,1));c.closePath()};pth(x);x.fill();x.strokeStyle='rgba(0,0,0,.6)';x.lineWidth=2;x.stroke();
+  // a fal pereme: halvány fény felül, mély árnyék alul
+  x.save();x.clip();const sg=x.createLinearGradient(0,cy-K*2.8,0,cy+K*2.8);sg.addColorStop(0,'rgba(255,220,170,.1)');sg.addColorStop(.12,'rgba(0,0,0,0)');sg.addColorStop(.86,'rgba(0,0,0,0)');sg.addColorStop(1,'rgba(0,0,0,.45)');x.fillStyle=sg;x.fillRect(-2,cy-K*2.8,ex+K+2,K*5.6);x.restore();
   // lámpák a falon
   for(let i=0;i<4;i++){const lx=hx-K*(15+i*9);if(lx<-20)break;const g=x.createRadialGradient(lx,cy-K*2.2,0,lx,cy-K*2.2,K*3);g.addColorStop(0,'rgba(255,200,110,.35)');g.addColorStop(1,'rgba(255,200,110,0)');x.fillStyle=g;x.fillRect(lx-K*3,cy-K*5,K*6,K*6)}
-  x.save();x.translate(hx,cy);FX.mach(x,K,t,o);x.restore();return{K,cy,hx}},
+  x.save();x.translate(hx,cy);FX.mach(x,K,t,o);x.restore();return{K,cy,hx,pth}},
  // repülő darabok (determinisztikus): kezdőpont, sebesség, gravitáció
  chunks(x,n,t,ox,oy,sp,g,col,sz,seed){for(let i=0;i<n;i++){const a=h1(i+seed)*6.2832,v=sp*(.35+h1(i+seed+3)),px=ox+Math.cos(a)*v*t,py=oy+Math.sin(a)*v*t*.8+g*t*t,s=sz*(.4+h1(i+seed+7));x.fillStyle=typeof col==='function'?col(i):col;
   x.save();x.translate(px,py);x.rotate(t*(3+h1(i)*6));x.fillRect(-s/2,-s/2,s,s*.75);x.restore()}},
@@ -64,15 +69,17 @@ const SC={
    if(t>1.1&&t<1.2)CUT.once('crk',()=>{sfx('scr',.6,700,160,.5);sfx('clank',.5)});return}
   const u=t-1.7; // B) tág: az üreg, a gép a résben, a lámpafény végigsöpör
   CUT.once('reveal',()=>{sfx('ding');hum(70,140,4,.08,8)});
-  x.save();FX.cam(x,w,h,1.05+u*.06,w*(.42+u*.02),h*.5,0,u<.5?4*(1-u*2):0);
-  FX.rock(x,w,h,dep,.72);const K=Math.min(w/19,h/9.5),cx=w*.62,cy=h*.52,rx=w*.5,ry=h*.36;
+  // v5.90: álló (keskeny) kijelzőn függőleges kép – a gép felülről, lefelé fúrva töri át az üreg tetejét (eddig balról jött, és a nagy része kilógott)
+  const pt=h>w*1.05;
+  x.save();FX.cam(x,w,h,1.05+u*.06,pt?w*.5:w*(.42+u*.02),pt?h*(.42+u*.02):h*.5,0,u<.5?4*(1-u*2):0);
+  FX.rock(x,w,h,dep,.72);const K=pt?Math.min(w/11,h/19):Math.min(w/19,h/9.5),cx=pt?w*.5:w*.62,cy=pt?h*.63:h*.52,rx=pt?w*.47:w*.5,ry=pt?h*.3:h*.36;
   x.fillStyle='#07060a';x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,7);x.fill();
   x.save();x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,7);x.clip();FX.stalac(x,w,cy-ry,K,5,'#17120e');SC.cave.inner(x,w,h,u,o,cx,cy,rx,ry,K);
   // lámpafény-kúp a gépből
-  const hx=cx-rx+K*.5,sw=-.35+Math.sin(u*.9)*.45;x.globalCompositeOperation='lighter';const bg=x.createRadialGradient(hx,cy,0,hx,cy,rx*1.6);bg.addColorStop(0,'rgba(255,236,190,.38)');bg.addColorStop(1,'rgba(255,236,190,0)');x.fillStyle=bg;
-  x.beginPath();x.moveTo(hx,cy);x.arc(hx,cy,rx*1.7,sw-.28,sw+.28);x.closePath();x.fill();x.globalCompositeOperation='source-over';x.restore();
-  x.save();x.translate(hx,cy);FX.mach(x,K,t,{sp:t*2,dep});x.restore();
-  FX.chunks(x,14,u*.6+.3,hx,cy,K*6,K*4,'#2a1e14',K*.3,9);x.restore()},
+  const hx=pt?cx:cx-rx+K*.5,hy=pt?cy-ry+K*.5:cy,rl=pt?ry*1.9:rx*1.7,sw=pt?Math.PI/2+Math.sin(u*.9)*.5:-.35+Math.sin(u*.9)*.45;x.globalCompositeOperation='lighter';const bg=x.createRadialGradient(hx,hy,0,hx,hy,rl*.95);bg.addColorStop(0,'rgba(255,236,190,.38)');bg.addColorStop(1,'rgba(255,236,190,0)');x.fillStyle=bg;
+  x.beginPath();x.moveTo(hx,hy);x.arc(hx,hy,rl,sw-.28,sw+.28);x.closePath();x.fill();x.globalCompositeOperation='source-over';x.restore();
+  x.save();x.translate(hx,hy);if(pt)x.rotate(Math.PI/2);FX.mach(x,K,t,{sp:t*2,dep});x.restore();
+  FX.chunks(x,14,u*.6+.3,hx,hy,K*6,K*4,'#2a1e14',K*.3,9);x.restore()},
   inner(x,w,h,u,o,cx,cy,rx,ry,K){const ty=o.t||'ali',p=.5+.5*Math.sin(u*3);x.globalCompositeOperation='lighter';
    if(ty==='cry'){for(let i=0;i<11;i++){const bx=cx-rx*.8+rx*1.6*h1(i+2),by=cy+ry*(.35+.4*h1(i+4)),hh=K*(1.5+h1(i)*3.2),a=-.5+h1(i+9);x.fillStyle=i%2?`rgba(190,120,255,${.5+.3*p})`:`rgba(120,220,255,${.45+.3*p})`;x.save();x.translate(bx,by);x.rotate(a);x.beginPath();x.moveTo(-K*.4,0);x.lineTo(0,-hh);x.lineTo(K*.4,0);x.lineTo(0,K*.4);x.closePath();x.fill();x.restore()}}
    else if(ty==='lake'){const wy=cy+ry*.38;x.globalCompositeOperation='source-over';const g=x.createLinearGradient(0,wy,0,cy+ry);g.addColorStop(0,'#1d4f7a');g.addColorStop(1,'#061626');x.fillStyle=g;x.fillRect(cx-rx,wy,rx*2,ry);x.globalCompositeOperation='lighter';x.strokeStyle=`rgba(140,210,255,${.35+.2*p})`;x.lineWidth=1.5;for(let i=0;i<7;i++){const yy=wy+i*K*.45,o2=Math.sin(u*2+i)*K;x.beginPath();x.moveTo(cx-rx*.7+o2,yy);x.lineTo(cx+rx*.6+o2,yy);x.stroke()}
@@ -92,10 +99,11 @@ const SC={
    x.strokeStyle=`rgba(255,${120+80*k|0},30,${.4+.6*k})`;x.lineWidth=3;x.shadowColor='#ff6a1a';x.shadowBlur=14;for(let i=0;i<10;i++){const a=h1(i+21)*6.28;x.beginPath();x.moveTo(cx,cy);for(let s=1;s<=5;s++){const r=Math.min(w,h)*.09*s*k;x.lineTo(cx+Math.cos(a+Math.sin(s*3+i)*.3)*r,cy+Math.sin(a+Math.cos(s*2+i)*.3)*r)}x.stroke()}
    x.shadowBlur=0;FX.flash(x,w,h,k*.25,'#ff5010');x.restore();CUT.once('rum',()=>{hum(30,55,5,.16,9);sfx('scr',.8,300,80,.6)});return}
   const u=t-1.8;CUT.once('gate',()=>{sfx('hiss',.8);sfx('clank',.7);hum(40,80,6,.14,9)});
-  x.save();FX.cam(x,w,h,1.02+u*.09,w*.55,h*(.5-u*.008),0,1.2);
+  const pt=h>w*1.05;/* v5.90: álló kijelzőn a kapu középen, a gép elöl, teljes hosszában */
+  x.save();FX.cam(x,w,h,1.02+u*(pt?.045:.09),pt?w*.5:w*.55,pt?h*.58:h*(.5-u*.008),0,1.2);
   const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#1a0503');g.addColorStop(.6,'#5a1406');g.addColorStop(1,'#ff6a1a');x.fillStyle=g;x.fillRect(-2,-2,w+4,h+4);
   // a kapu: hatalmas kőív, szarvakkal, izzó belsővel
-  const gx=w*.6,gy=h*.78,gw=Math.min(w*.34,h*.42),gh=gw*1.35,p=.5+.5*Math.sin(u*4);
+  const gx=pt?w*.5:w*.6,gy=pt?h*.66:h*.78,gw=Math.min(pt?w*.52:w*.34,h*.42),gh=gw*1.35,p=.5+.5*Math.sin(u*4);
   const ig=x.createRadialGradient(gx,gy-gh*.45,0,gx,gy-gh*.45,gw*.9);ig.addColorStop(0,`rgba(255,250,200,${.85+.15*p})`);ig.addColorStop(.4,'rgba(255,140,30,.9)');ig.addColorStop(1,'rgba(120,10,0,.2)');x.fillStyle=ig;x.beginPath();x.moveTo(gx-gw*.42,gy);x.lineTo(gx-gw*.42,gy-gh*.6);x.quadraticCurveTo(gx,gy-gh*1.08,gx+gw*.42,gy-gh*.6);x.lineTo(gx+gw*.42,gy);x.closePath();x.fill();
   x.fillStyle='#1a0a06';x.strokeStyle='#000';x.lineWidth=2;x.beginPath();x.moveTo(gx-gw*.7,gy);x.lineTo(gx-gw*.58,gy-gh*.7);x.quadraticCurveTo(gx,gy-gh*1.3,gx+gw*.58,gy-gh*.7);x.lineTo(gx+gw*.7,gy);x.lineTo(gx+gw*.42,gy);x.lineTo(gx+gw*.42,gy-gh*.6);x.quadraticCurveTo(gx,gy-gh*1.08,gx-gw*.42,gy-gh*.6);x.lineTo(gx-gw*.42,gy);x.closePath();x.fill();x.stroke();
   for(const s of[-1,1]){x.beginPath();x.moveTo(gx+s*gw*.45,gy-gh*.92);x.quadraticCurveTo(gx+s*gw*.95,gy-gh*1.2,gx+s*gw*.8,gy-gh*1.5);x.quadraticCurveTo(gx+s*gw*.7,gy-gh*1.15,gx+s*gw*.3,gy-gh*.98);x.fill()}
@@ -104,7 +112,7 @@ const SC={
   x.fillStyle='#ff7a1a';x.fillRect(-2,gy,w+4,h-gy+2);x.fillStyle='rgba(255,230,120,.7)';for(let i=0;i<10;i++){const lx=(h1(i+60)*w+u*20*(i%2?1:-1))%w;x.fillRect(lx,gy+4+i*3,w*.08,2)}
   x.globalCompositeOperation='lighter';for(let i=0;i<46;i++){const ph=(u*(.25+h1(i+70)*.3)+h1(i+71))%1;x.fillStyle=`rgba(255,${150+90*h1(i)|0},60,${.9*(1-ph)})`;x.fillRect(w*h1(i+72)+Math.sin(u*2+i)*12,gy-ph*h*.9,2.4,2.4)}x.globalCompositeOperation='source-over';
   // a gép sziluettje az előtérben (balra), a hőségben
-  const K=Math.min(w/19,h/9.5);x.save();x.translate(w*.32,gy-K*2.1);FX.mach(x,K,t,{sp:t*1.5,heat:1,alarm:1});x.restore();
+  const K=pt?w/24:Math.min(w/19,h/9.5);x.save();x.translate(pt?w*.5+K*6.1:w*.32,pt?gy+(h-gy)*.3:gy-K*2.1);FX.mach(x,K,t,{sp:t*1.5,heat:1,alarm:1});x.restore();
   x.restore();FX.flash(x,w,h,.12+.08*Math.sin(u*9),'#ff3a00')}},
  // ---- kőzetkitörés: a mennyezet kidomborodik és robban, lassítva repülnek a kövek ----
  burst:{d:5,f(x,w,h,t,o){const sl=t<1?t:t<2.6?1+(t-1)*.35:1.56+(t-2.6);/* lassítás a robbanás után */
@@ -127,7 +135,7 @@ const SC={
   const jx=r.hx-K*6,jy=cy-K*2.6;x.strokeStyle='rgba(0,0,0,.85)';x.lineWidth=2;for(let i=0;i<5;i++){x.beginPath();x.moveTo(jx,jy);x.lineTo(jx+(h1(i+90)-.5)*K*5*cl(t*1.5,0,1),jy-K*(.5+h1(i+91))*cl(t*1.5,0,1));x.stroke()}
   if(t>.7){const u=t-.7;CUT.once('wat',()=>{sfx('hiss',1);sfx('alarm3')});x.fillStyle='rgba(150,210,255,.85)';
    for(let j=0;j<3;j++)for(let i=0;i<34;i++){const ph=((u*1.4+i/34)%1),vx=(j-1)*K*2.2+(h1(i+j*40)-.5)*K,px=jx+K*(j-1)*1.4+vx*ph*2,py=jy+ph*K*7+ph*ph*K*4;x.fillRect(px,py,2.4,4)}
-   const lv=cl(u/3.2,0,1)*K*3.4,wy=cy+K*2.6-lv;const g=x.createLinearGradient(0,wy,0,cy+K*2.6);g.addColorStop(0,'rgba(60,140,210,.75)');g.addColorStop(1,'rgba(10,40,80,.9)');const we=r.hx+K*.6;x.fillStyle=g;x.beginPath();x.moveTo(-2,wy);for(let k=0;k<=16;k++)x.lineTo(k*we/16,wy+Math.sin(k*1.3+u*5)*3);x.lineTo(we,cy+K*2.6);x.lineTo(-2,cy+K*2.6);x.closePath();x.fill();
+   const lv=cl(u/3.2,0,1)*K*3.4,wy=cy+K*2.6-lv;const g=x.createLinearGradient(0,wy,0,cy+K*2.6);g.addColorStop(0,'rgba(60,140,210,.75)');g.addColorStop(1,'rgba(10,40,80,.9)');const we=r.hx+K*1.2;x.save();if(r.pth){r.pth(x);x.clip()}/* a víz a járat falain belül marad */x.fillStyle=g;x.beginPath();x.moveTo(-2,wy);for(let k=0;k<=16;k++)x.lineTo(k*we/16,wy+Math.sin(k*1.3+u*5)*3);x.lineTo(we,cy+K*3);x.lineTo(-2,cy+K*3);x.closePath();x.fill();x.restore();
    x.fillStyle='rgba(220,240,255,.7)';for(let i=0;i<16;i++){const ph=(u*.7+h1(i+95))%1;x.beginPath();x.arc((r.hx+K*.6)*h1(i+96),cy+K*2.4-ph*lv,1.5+h1(i)*2,0,7);x.fill()}}
   x.restore();x.fillStyle='rgba(20,80,160,.12)';x.fillRect(0,0,w,h)}}
 };

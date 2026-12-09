@@ -71,6 +71,15 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 - A mélységszámláló és a fékszámláló egymás alatt, az órák mellett áll, így a műszerfal egyetlen sor.
 - A FÚRÁS sáv (automata fordulat és terhelés) és a SZONDA gomb egy sorban van, alatta az ENERGIA. Kisebb lett a joystick és a zuhanófék is.
 - Összecsukott műszerfal: egyetlen sor a 4 értékkel. Zuhanás közben a fékszámláló is megjelenik.
+- Élesebb kép telefonon: a belső felbontás az alap és a közepes grafikai fokozaton is 1,5-szörös (eddig 1× és 1,4×). Lassú gépen az automata mód két lépcsőben vált vissza (1× → 0,75×), és fokozatosan áll vissza.
+- Jelenetek álló kijelzőn:
+  - A barlang- és anomália-áttörésnél a gép felülről, lefelé fúrva töri át az üreget. Eddig balról jött, és a nagy része kilógott a képből.
+  - A Pokol kapujánál a kapu középen áll, a gép elöl, teljes hosszában látszik.
+  - Az alagutas jelenetekben (kitörés, gázgyulladás, vízbetörés) a járat fala egyenetlen, a vége a fúrófej formájára kerekedik (eddig éles sarkú téglalap volt). A víz a járat falain belül marad.
+- Hibakeresés (automatikus végigjátszás magyarul, angolul, telefonon és tableten, valamint egy 40 körös, csalás nélküli előrehaladás a rozsdás 1. szinttől 28,8 km-ig): nem talált programhibát. A talált hibák:
+  - Angol módban magyarul maradt a Menü fül, a tankolási üzenetek, a „Lelet:” felirat, a szint-jelző (1/10), az évtizedek, a fúrófejek rövid nevei és több súgószöveg.
+  - A fordító kihagyta a vásznak (CANVAS) akadálymentes feliratát, például a műszerfal óráiét és a minitérképét.
+- A fúrófej közeli nézete teljes minőségen is háttérvásznon készül, kb. 30-szor másodpercenként (eddig minden képkockán).
 
 ## v5.89 – gyorsabb „teljes” grafikai minőség
 - A legmagasabb grafikai minőségen az utófeldolgozó rétegek képkockánként kb. 20%-kal olcsóbbak, ugyanazzal a látvánnyal:

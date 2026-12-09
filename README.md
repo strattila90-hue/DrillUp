@@ -71,6 +71,15 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 - The depth counter and the brake timer are stacked next to the gauges, so the instrument panel is a single row.
 - The DRILLING strip (auto RPM and load) and the PROBE button share one row, with POWER below. The joystick and the fall brake are smaller.
 - Collapsed instruments: a single row with the 4 values. The brake timer also appears while falling.
+- Sharper image on phones: the internal resolution is 1.5× on the base and medium graphics levels too (previously 1× and 1.4×). On a slow device auto mode steps down in two stages (1× → 0.75×) and recovers gradually.
+- Cutscenes in portrait:
+  - In the cave and anomaly breakthrough the machine drills down into the cavity from above. Before, it came from the left and most of it was off-screen.
+  - At the Gate of Hell the gate is centred and the machine is in front, fully visible.
+  - In the tunnel scenes (rock burst, gas ignition, water inrush) the tunnel walls are uneven and the end is rounded to the drill head (it was a sharp-cornered rectangle). The water stays inside the tunnel walls.
+- Debugging (automated playthroughs in Hungarian and English on phone and tablet, plus a 40-round progression with no cheats from rusty level 1 to 28.8 km): no program errors found. Issues fixed:
+  - In English mode, these stayed in Hungarian: the Menu tab, the refuelling messages, the "Find:" label, the level indicator (1/10), decades, the short drill-bit names and several help texts.
+  - The translator skipped the accessibility labels of canvases (CANVAS), such as the instrument gauges and the minimap.
+- The drill-bit close-up is rendered to a background canvas at about 30 times per second on full quality too (previously every frame).
 
 ## v5.89 – faster "full" graphics quality
 - At the highest graphics quality, the post-processing layers now cost about 20% less per frame, with the same look:
