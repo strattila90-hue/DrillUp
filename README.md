@@ -79,6 +79,7 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 - Debugging (automated playthroughs in Hungarian and English on phone and tablet, plus a 40-round progression with no cheats from rusty level 1 to 28.8 km): no program errors found. Issues fixed:
   - In English mode, these stayed in Hungarian: the Menu tab, the refuelling messages, the "Find:" label, the level indicator (1/10), decades, the short drill-bit names and several help texts.
   - The translator skipped the accessibility labels of canvases (CANVAS), such as the instrument gauges and the minimap.
+- Underground world: subtle, world-anchored layering in the rock, by rock type. Sand and clay bands in the sediment, sharp bedding planes in sedimentary rock, wavy foliation in granite and gneiss, faint flow bands in basalt and the mantle. Most bands are thin lines, so they are cheap (about 3–5% of a frame).
 - The drill-bit close-up is rendered to a background canvas at about 30 times per second on full quality too (previously every frame).
 
 ## v5.89 – faster "full" graphics quality

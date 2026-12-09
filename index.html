@@ -59,7 +59,7 @@ h3{margin:14px 0 4px}select,input[type=range]{width:100%;font:inherit;padding:6p
 <script src="js/bits.js"></script>
 <script src="js/depot.js"></script>
 <script src="js/bitgfx.js"></script>
-<script src="js/lvskin.js"></script>
+<script src="js/lvskin.js"></script><script src="js/strata.js"></script>
 <script src="js/face.js"></script>
 <script src="js/route.js"></script>
 <script src="js/aging.js"></script>
@@ -574,6 +574,7 @@ function drawF(ts){if(!isFinite(S.x)||!isFinite(S.depth)){S.x=0;S.depth=0}const 
   x.save();if(hl)lp();else{x.beginPath();x.rect(0,a,w,b-a)}x.clip();const wx=rx*K,wy=ry*K,i0=Math.floor((wx-cx)/80),j0=Math.floor((wy-cy)/80);
   // a réteg szemcsés textúrája: előre megrajzolt, ismétlődő minta (képkockánként ~600 apró alakzat helyett egyetlen kitöltés)
   if(!turbo){const t=texP(x,li),ox=((cx-wx)%320+320)%320,oy=((cy-wy)%320+320)%320;if(t){try{t.p.setTransform(new DOMMatrix([1/t.dp,0,0,1/t.dp,ox,oy]))}catch(e){}x.fillStyle=t.p;const yt=hl?Math.max(0,Math.min(...tp)):a;x.fillRect(0,yt,w,b-yt)}}
+  /* v5.90: rétegzettség (js/strata.js) */if(!turbo&&!hl&&window.STRA)try{STRA.draw(x,li,a,b,w,cx,rx,ry,K,cy)}catch(e){DBG.err='strata: '+(e.message||e)}
   x.restore()});if(hill)x.restore();
  if(hill){const gc=mix('#1a3a1a','#4f9a3c',day),rc=mix('#3a302c','#8a7a6e',day);x.lineWidth=6;x.lineCap='round';for(let i=1;i<hp.length;i++){const m=rx+(i*6-cx)/K;x.strokeStyle=mix(gc,rc,HILL.zone(m));x.beginPath();x.moveTo((i-1)*6,hp[i-1]-2.5);x.lineTo(i*6,hp[i]-2.5);x.stroke()}
   if(window.HGFX){try{HGFX.surf({x,hp,cx,rx,K,Ys,w,h,day,ts})}catch(e){DBG.err='hillgfx: '+(e.message||e)}}}

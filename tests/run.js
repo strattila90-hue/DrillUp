@@ -826,5 +826,11 @@ t('v5.90: angolul nem marad magyar szöveg a Menü fülön, a tankolási üzenet
 t('v5.90: jelenetek álló kijelzőn – a barlang függőleges, a Pokol kapuja középen, az alagút vége lekerekített, a víz a falak között; minden jelenet hibátlanul fut',()=>{const g=boot(),C=g.sb.CUT,src=require('fs').readFileSync(__dirname+'/../js/cutscene.js','utf8');
  ok(/const pt=h>w\*1\.05;/.test(src)&&/if\(pt\)x\.rotate\(Math\.PI\/2\)/.test(src),'barlang: függőleges');ok(/return\{K,cy,hx,pth\}/.test(src)&&/r\.pth\(x\);x\.clip\(\)/.test(src),'víz a járatban');
  if(!g.sb.performance)g.sb.performance={now:()=>1000};const SC=C.SC||{};let n=0;for(const k in SC){for(const [w,h] of [[390,520],[844,390]])for(const tt of [.5,2,4]){SC[k].f(g.sb.__api&&g.sb.document.createElement().getContext(),w,h,tt,{dep:3000});n++}}ok(n>=20,'jelenetek: '+n)});
+t('v5.90: kőzet-rétegzettség – minden rétegen hibátlan, determinisztikus (nem villódzik), a felszíni talajon nincs; a böngésző és a gyorsítótár betölti',()=>{const g=boot(),ST=g.sb.STRA,fs=require('fs');ok(ST&&ST.draw,'STRA');
+ const log=[];const ctx=new Proxy({},{get:(o,k)=>typeof k==='string'&&/^(beginPath|moveTo|lineTo|closePath|fill|stroke)$/.test(k)?(...a)=>log.push(k+a.map(v=>v.toFixed?v.toFixed(2):v).join(',')):o[k],set:(o,k,v)=>{o[k]=v;log.push(k+'='+v);return true}});
+ for(let li=0;li<11;li++)for(const ry of [50,2500,9000,3e5]){ST.draw(ctx,li,0,420,390,195,0,ry,10,210)}const a=log.join('|');log.length=0;
+ for(let li=0;li<11;li++)for(const ry of [50,2500,9000,3e5]){ST.draw(ctx,li,0,420,390,195,0,ry,10,210)}eq(log.join('|'),a,'ugyanaz a kép');ok(a.length>1000,'rajzol');
+ log.length=0;ST.draw(ctx,0,0,420,390,195,0,1,10,210);eq(log.length,0,'a talajon nincs');
+ ok(fs.readFileSync(__dirname+'/../index.html','utf8').includes('<script src="js/strata.js"></script>')&&fs.readFileSync(__dirname+'/../sw.js','utf8').includes("'js/strata.js'"))});
 require('./deep')({group,t,eq,near,ok,boot});
 console.log(`\nÖsszesen: ${pass} sikeres, ${fail} sikertelen`);process.exit(fail?1:0);

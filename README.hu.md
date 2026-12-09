@@ -79,6 +79,7 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 - Hibakeresés (automatikus végigjátszás magyarul, angolul, telefonon és tableten, valamint egy 40 körös, csalás nélküli előrehaladás a rozsdás 1. szinttől 28,8 km-ig): nem talált programhibát. A talált hibák:
   - Angol módban magyarul maradt a Menü fül, a tankolási üzenetek, a „Lelet:” felirat, a szint-jelző (1/10), az évtizedek, a fúrófejek rövid nevei és több súgószöveg.
   - A fordító kihagyta a vásznak (CANVAS) akadálymentes feliratát, például a műszerfal óráiét és a minitérképét.
+- Föld alatti világ: finom, a világhoz rögzített rétegzettség a kőzetben, kőzettípusonként. Az üledékben homok- és agyagcsíkok, az üledékes kőzetben éles rétegsíkok, a gránitban és gneiszben hullámos palásság, a bazaltban és a köpenyben halvány folyássávok. A sávok nagy része vékony vonal, így olcsó (a képkocka kb. 3–5%-a).
 - A fúrófej közeli nézete teljes minőségen is háttérvásznon készül, kb. 30-szor másodpercenként (eddig minden képkockán).
 
 ## v5.89 – gyorsabb „teljes” grafikai minőség
