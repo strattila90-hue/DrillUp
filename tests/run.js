@@ -818,5 +818,10 @@ t('a pult magassága: kisebb joystick, egysoros műszerfal; a tömör mód egyet
  const jw=+(src.match(/\.joy\.lev\{width:var\(--jw,(\d+)px\)/)||[])[1];ok(jw>=84&&jw<=96,'joystick '+jw);const gh=+(src.match(/canvas\.dG\{[^}]*height:var\(--gh,(\d+)px\)/)||[])[1];ok(gh<=72,'óra '+gh);
  ok(/\.c-ins\.mini:not\(\.bcA\) \.dCt\{display:none\}/.test(src)&&/classList\.toggle\('bcA',ac\)/.test(src),'zuhanáskor megjelenik a fékszámláló');
  const g=boot(),h=require('vm').runInContext('vDrill()',g.sb);ok(/class="hbR1"><div class="cGrp c-drl">[\s\S]*class="hbFn cGrp cOps"[\s\S]*class="cGrp c-en"/.test(h),'FÚRÁS + SZONDA egy sorban, alatta ENERGIA')});
+t('v5.90: angolul nem marad magyar szöveg a Menü fülön, a tankolási üzenetekben, a szint-jelzőben és a vásznak feliratában',()=>{const e=boot({store:{du_lang:'en'}}),I=e.sb.I18N,hu=/[őűŐŰ]|[áéíóöú]\S*\s|\b(és|szint|évek|tankol)/;
+ for(const s of ['Főmenü','▶ Játék folytatása','Automatikus visszafordulás a tartalék-határnál','Új üzemanyag-típus: tankolj újra!','⚡ Új generátor-üzemanyag (Dúsított urán): tankold újra.','3/10. szint','1870-es évek · 970 m','🔎 Lelet: Kvarc','Most pihen.','NYOMÁS · HŐMÉRSÉKLET','RAKTÁR · FÚRÓFEJ','Gáz – Koppints a szellőztetéshez',
+  'Ha elfogy a tartály, a gép a raktárból égeti el a szenet, humuszt, borostyánt, ként (atomgépnél az uránércet).','A fúrás a lap bezárása után is „fut": megnyitáskor elszámoljuk (max. 7 nap). Ha félúton elfogy az üzemanyag, a gép elvész és újra kell kezdeni.'])ok(!hu.test(I.tr(s)),s+' → '+I.tr(s));
+ const HD=require('vm').runInContext('HD',e.sb);for(const h of HD){const n=h[0].replace(' fúrófej','');ok(I.tr(n)!==n,'fúrófej rövid neve: '+n)}
+ ok(/if\(skip\.has\(n\.tagName\)\)return;for\(let c=n\.firstChild/.test(require('fs').readFileSync(__dirname+'/../js/i18n.js','utf8')),'a vászon felirata is fordítódik')});
 require('./deep')({group,t,eq,near,ok,boot});
 console.log(`\nÖsszesen: ${pass} sikeres, ${fail} sikertelen`);process.exit(fail?1:0);

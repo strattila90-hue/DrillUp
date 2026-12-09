@@ -42,12 +42,12 @@ const FACE={ang:0,lt:0,cyc(i,T,hard){const cy=(.8+hash(i*5.3)*.7)*(1+hard*.8),u=
     x.globalCompositeOperation='lighter';x.lineWidth=1.1;for(let i=0;i<7;i++){const ph=(T*2.6+hash(i)*3)%1;if(ph>.55)continue;const oy=(hash(i+21)-.5)*2.2,p=P(.1+ph*.2,oy),d=[ux*.8+(hash(i+5)-.5)*1.2,uy*.8+(hash(i+9)-.5)*1.2];x.strokeStyle=`rgba(255,${190-ph*140|0},80,${(1-ph*1.8)*.9})`;x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(p[0]+d[0]*(5+ph*20),p[1]+d[1]*(5+ph*20)+ph*ph*6);x.stroke()}x.globalCompositeOperation='source-over'}}
   x.restore()},
  // kisablak: nagyított fej és kőzet (mindig jobbra néz, a kőzet balra „csúszik”)
- // gyengébb fokozaton a közeli nézet háttérvászonra rajzolódik ~10×/s, a köztes képkockákban egyetlen képként másolódik be
+ // a közeli nézet háttérvászonra rajzolódik (gyengébb fokozaton ~10×/s, teljes minőségen ~30×/s), a köztes képkockákban egyetlen képként másolódik be
  cc:null,ct:-1e9,cvis:false,crc:null,
- inset(V){const q=W.Gov?Gov.q:2;if(q>=2||typeof document==='undefined'||!document.createElement)return FACE.insetRaw(V);
+ inset(V){const q=W.Gov?Gov.q:2;if(typeof document==='undefined'||!document.createElement)return FACE.insetRaw(V);const iv=q>=2?33:100;/* v5.90: teljes minőségen is háttérvásznon, ~30×/s (korábban minden képkockán) */
   const x=V.x,ts=V.ts||0;let dp=1;try{dp=x.getTransform().a||1}catch(e){}
   const vis=!(S.set.fcl===0||!FACE.active()||(W.$&&$('#mm'))||(W.PN&&!PN.vis('face')));if(!vis){FACE.cvis=false;FACE.ct=-1e9;return}
-  if(FACE.cc&&ts-FACE.ct<100&&ts>=FACE.ct&&ts>0&&FACE.cdp===dp&&FACE.cw===V.w){if(FACE.cvis){x.drawImage(FACE.cc,0,0,FACE.cc.width,FACE.cc.height,0,0,FACE.cc.width/dp,FACE.cc.height/dp);if(W.PN&&FACE.crc)PN.reg('face',FACE.crc[0],FACE.crc[1],FACE.crc[2],FACE.crc[3])}return}
+  if(FACE.cc&&ts-FACE.ct<iv&&ts>=FACE.ct&&ts>0&&FACE.cdp===dp&&FACE.cw===V.w){if(FACE.cvis){x.drawImage(FACE.cc,0,0,FACE.cc.width,FACE.cc.height,0,0,FACE.cc.width/dp,FACE.cc.height/dp);if(W.PN&&FACE.crc)PN.reg('face',FACE.crc[0],FACE.crc[1],FACE.crc[2],FACE.crc[3])}return}
   const W2=124,H2=158;let c=FACE.cc;if(!c){c=FACE.cc=document.createElement('canvas')}const cw=Math.ceil(W2*dp),ch=Math.ceil(H2*dp);if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch}
   const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,ch);g.setTransform(dp,0,0,dp,0,0);
   const n0=W.PN?PN.R.length:0;FACE.insetRaw(Object.assign({},V,{x:g}));const r=W.PN&&PN.L.face;FACE.cvis=W.PN?PN.R.length>n0&&!!r:true;if(FACE.cvis)FACE.crc=[r.x,r.y,r.w,r.h];

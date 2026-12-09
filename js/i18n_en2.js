@@ -305,5 +305,29 @@ W.I18N_LONG=W.I18N_LONG.concat([[/🌙 Éjszaka a napelemek nem termelnek – v�
 "Fúziós generátor":"Fusion generator",
 "Ősmag-generátor":"Primordial-core generator",
 "🔩 Új, 10 szintes fejlesztési ágak! A géped az 1. szintre (rozsdatemető) esett vissza és hazaért a bázisra – a pénzed, a járatok és a gyűjtemény megmaradt.":"🔩 New 10-level upgrade branches! Your machine dropped back to level 1 (scrapyard) and returned to base – your money, tunnels and collection are kept."
-});W.I18N_LONG=W.I18N_LONG.concat([[/Térj vissza a bázisra ([\d\s ]+)-szer/,'Return to base $1 times']]);
+});W.I18N_LONG=W.I18N_LONG.concat([[/🔎 Lelet: /,'🔎 Find: '],[/Térj vissza a bázisra ([\d\s ]+)-szer/,'Return to base $1 times']]);
+})(typeof window!=='undefined'?window:globalThis);
+// v5.90: angol módban magyarul maradt szövegek (automatikus végigjátszás találta)
+(function(W){'use strict';W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
+"Főmenü":"Main menu",
+"▶ Játék folytatása":"▶ Continue game",
+"iPhone: Safari → Megosztás → Főképernyőhöz adás. Androidon a böngésző menüjéből telepíthető.":"iPhone: Safari → Share → Add to Home Screen. On Android, install it from the browser menu.",
+"Automatikus visszafordulás a tartalék-határnál":"Automatic turnaround at the reserve limit",
+"A fúrás a lap bezárása után is „fut\": megnyitáskor elszámoljuk (max. 7 nap). Ha félúton elfogy az üzemanyag, a gép elvész és újra kell kezdeni.":"Drilling keeps “running” after you close the page: it is settled when you open it again (max. 7 days). If the fuel runs out halfway, the machine is lost and you have to start over.",
+"Ha elfogy a tartály, a gép a raktárból égeti el a szenet, humuszt, borostyánt, ként (atomgépnél az uránércet).":"When the tank runs dry, the machine burns coal, humus, amber and sulphur from the hold (uranium ore on the nuclear machine).",
+"Új üzemanyag-típus: tankolj újra!":"New fuel type: refuel!",
+"Most pihen.":"Resting now.",
+"Minitérkép – koppintásra távoli/közeli nézet":"Minimap – tap for far/near view",
+"Zuhanófék: húzd fel = erősebb fék, fent = BE (megáll); koppintás = be/ki":"Fall brake: pull up = stronger braking, top = ON (stops); tap = on/off",
+"Gáz – Koppints a szellőztetéshez":"Gas – tap to vent",
+"Csorba rozsdás fogas (rozsdatemető)":"Chipped rusty tooth (scrapyard)",
+"Foltozott, ráhegesztett fogas":"Patched, weld-repaired tooth",
+"Edzett gőzkori fogas":"Hardened steam-age tooth",
+"PDC gyémántlapkás":"PDC diamond-insert",
+"Gyémántimpregnált":"Diamond-impregnated",
+"Kerámia–gyémánt hibrid":"Ceramic–diamond hybrid",
+"Hipotetikus szuperkemény":"Hypothetical superhard",
+"NYOMÁS · HŐMÉRSÉKLET":"PRESSURE · TEMPERATURE",
+"RAKTÁR · FÚRÓFEJ":"CARGO · DRILL BIT"
+});W.I18N_LONG=W.I18N_LONG.concat([[/⚡ Új generátor-üzemanyag \(([^)]*)\): tankold újra\./,'⚡ New generator fuel ($1): refuel it.'],[/(\d+)\/(\d+)\. szint/g,'level $1/$2'],[/(\d{3,4})-(?:as|es) évek/g,'$1s']]);
 })(typeof window!=='undefined'?window:globalThis);
