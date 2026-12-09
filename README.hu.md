@@ -65,6 +65,13 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.90 – tömör pult a Fúrás képernyőn
+- A pult a képernyő kb. 25%-át foglalja (korábban kb. 40%-át; telefonon 339 px helyett 210 px), és minden kezelőszerv megmaradt.
+- Kettős (2 az 1-ben) órák: a NYOMÁS és a HŐ, valamint a RAKTÁR és a FÚRÓFEJ egy-egy órán, közös tengelyen. A bal félív az első, a jobb félív a második érték, mindkettőnek saját mutatója, állapotlámpája és értéke van. A koppintás oldala dönti el, melyik lap nyílik meg.
+- A mélységszámláló és a fékszámláló egymás alatt, az órák mellett áll, így a műszerfal egyetlen sor.
+- A FÚRÁS sáv (automata fordulat és terhelés) és a SZONDA gomb egy sorban van, alatta az ENERGIA. Kisebb lett a joystick és a zuhanófék is.
+- Összecsukott műszerfal: egyetlen sor a 4 értékkel. Zuhanás közben a fékszámláló is megjelenik.
+
 ## v5.89 – gyorsabb „teljes” grafikai minőség
 - A legmagasabb grafikai minőségen az utófeldolgozó rétegek képkockánként kb. 20%-kal olcsóbbak, ugyanazzal a látvánnyal:
   - A kőzet-textúra két rétege egyetlen, előre összerakott csempe a kijelző valódi felbontásán. Korábban két teljes képernyős réteg volt, és mindkettőt minden képkockán felnagyítva, szűrve kellett rajzolni.

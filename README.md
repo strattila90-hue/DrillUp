@@ -65,6 +65,13 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.90 – compact console on the Drill screen
+- The console now takes about 25% of the screen, down from about 40% (210 px instead of 339 px on a phone), with every control kept.
+- Dual (2-in-1) gauges: PRESSURE and TEMP share one gauge, and CARGO and DRILL BIT share another, each pair on a common pivot. The left half-arc shows the first value and the right half-arc the second, each with its own needle, status lamp and readout. Which page opens depends on the side you tap.
+- The depth counter and the brake timer are stacked next to the gauges, so the instrument panel is a single row.
+- The DRILLING strip (auto RPM and load) and the PROBE button share one row, with POWER below. The joystick and the fall brake are smaller.
+- Collapsed instruments: a single row with the 4 values. The brake timer also appears while falling.
+
 ## v5.89 – faster "full" graphics quality
 - At the highest graphics quality, the post-processing layers now cost about 20% less per frame, with the same look:
   - The two rock-texture layers are drawn as one precomputed tile at the screen's real resolution, instead of two full-screen layers that were magnified and filtered every frame.
