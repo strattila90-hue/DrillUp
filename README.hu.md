@@ -65,6 +65,23 @@ Hibajelentést, ötletet és pull requestet szívesen fogadunk – lásd [CONTRI
 ## Licenc / közreműködők
 [MIT licenc](LICENSE) alatt. A játék minden tartalma és a filmes relikviák eredetiek, kitaláltak. Fejlesztő: strattila90.
 
+## v5.90 – tömör pult a Fúrás képernyőn
+- A pult a képernyő kb. 25%-át foglalja (korábban kb. 40%-át; telefonon 339 px helyett 210 px), és minden kezelőszerv megmaradt.
+- Kettős (2 az 1-ben) órák: a NYOMÁS és a HŐ, valamint a RAKTÁR és a FÚRÓFEJ egy-egy órán, közös tengelyen. A bal félív az első, a jobb félív a második érték, mindkettőnek saját mutatója, állapotlámpája és értéke van. A koppintás oldala dönti el, melyik lap nyílik meg.
+- A mélységszámláló és a fékszámláló egymás alatt, az órák mellett áll, így a műszerfal egyetlen sor.
+- A FÚRÁS sáv (automata fordulat és terhelés) és a SZONDA gomb egy sorban van, alatta az ENERGIA. Kisebb lett a joystick és a zuhanófék is.
+- Összecsukott műszerfal: egyetlen sor a 4 értékkel. Zuhanás közben a fékszámláló is megjelenik.
+- Élesebb kép telefonon: a belső felbontás az alap és a közepes grafikai fokozaton is 1,5-szörös (eddig 1× és 1,4×). Lassú gépen az automata mód két lépcsőben vált vissza (1× → 0,75×), és fokozatosan áll vissza.
+- Jelenetek álló kijelzőn:
+  - A barlang- és anomália-áttörésnél a gép felülről, lefelé fúrva töri át az üreget. Eddig balról jött, és a nagy része kilógott a képből.
+  - A Pokol kapujánál a kapu középen áll, a gép elöl, teljes hosszában látszik.
+  - Az alagutas jelenetekben (kitörés, gázgyulladás, vízbetörés) a járat fala egyenetlen, a vége a fúrófej formájára kerekedik (eddig éles sarkú téglalap volt). A víz a járat falain belül marad.
+- Hibakeresés (automatikus végigjátszás magyarul, angolul, telefonon és tableten, valamint egy 40 körös, csalás nélküli előrehaladás a rozsdás 1. szinttől 28,8 km-ig): nem talált programhibát. A talált hibák:
+  - Angol módban magyarul maradt a Menü fül, a tankolási üzenetek, a „Lelet:” felirat, a szint-jelző (1/10), az évtizedek, a fúrófejek rövid nevei és több súgószöveg.
+  - A fordító kihagyta a vásznak (CANVAS) akadálymentes feliratát, például a műszerfal óráiét és a minitérképét.
+- Föld alatti világ: finom, a világhoz rögzített rétegzettség a kőzetben, kőzettípusonként. Az üledékben homok- és agyagcsíkok, az üledékes kőzetben éles rétegsíkok, a gránitban és gneiszben hullámos palásság, a bazaltban és a köpenyben halvány folyássávok. A sávok nagy része vékony vonal, így olcsó (a képkocka kb. 3–5%-a).
+- A fúrófej közeli nézete teljes minőségen is háttérvásznon készül, kb. 30-szor másodpercenként (eddig minden képkockán).
+
 ## v5.89 – gyorsabb „teljes” grafikai minőség
 - A legmagasabb grafikai minőségen az utófeldolgozó rétegek képkockánként kb. 20%-kal olcsóbbak, ugyanazzal a látvánnyal:
   - A kőzet-textúra két rétege egyetlen, előre összerakott csempe a kijelző valódi felbontásán. Korábban két teljes képernyős réteg volt, és mindkettőt minden képkockán felnagyítva, szűrve kellett rajzolni.

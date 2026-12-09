@@ -36,9 +36,10 @@ if(L==='en'){I.tr=tr;
  const skip=new Set(['SCRIPT','STYLE','CANVAS','TEXTAREA']);
  function node(n){
   if(n.nodeType===3){const v=n.data;if(n.__t===v||!HU.test(v))return;const t=tr(v);if(t!==v){n.__t=t;n.data=t}else n.__t=v;return}
-  if(n.nodeType!==1||skip.has(n.tagName))return;
+  if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE')return;
+  /* v5.90: a vászon (CANVAS) feliratai is (pl. a műszerfal óráinak aria-label-je); csak a tartalma marad ki */
   for(const a of['title','aria-label','placeholder','alt']){const v=n.getAttribute&&n.getAttribute(a);if(v&&HU.test(v)){const t=tr(v);if(t!==v)n.setAttribute(a,t)}}
-  for(let c=n.firstChild;c;c=c.nextSibling)node(c)}
+  if(skip.has(n.tagName))return;for(let c=n.firstChild;c;c=c.nextSibling)node(c)}
  let q=new Set(),sched=0;
  const flush=()=>{sched=0;const a=[...q];q=new Set();for(const n of a){try{node(n)}catch(e){}}};
  const add=n=>{q.add(n);if(!sched){sched=1;(W.requestAnimationFrame||setTimeout)(flush)}};

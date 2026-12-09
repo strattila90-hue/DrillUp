@@ -65,6 +65,23 @@ Released under the [MIT License](LICENSE). All game content and the film relics 
 ---
 ⭐ If you like it, please give it a star — it really helps!
 
+## v5.90 – compact console on the Drill screen
+- The console now takes about 25% of the screen, down from about 40% (210 px instead of 339 px on a phone), with every control kept.
+- Dual (2-in-1) gauges: PRESSURE and TEMP share one gauge, and CARGO and DRILL BIT share another, each pair on a common pivot. The left half-arc shows the first value and the right half-arc the second, each with its own needle, status lamp and readout. Which page opens depends on the side you tap.
+- The depth counter and the brake timer are stacked next to the gauges, so the instrument panel is a single row.
+- The DRILLING strip (auto RPM and load) and the PROBE button share one row, with POWER below. The joystick and the fall brake are smaller.
+- Collapsed instruments: a single row with the 4 values. The brake timer also appears while falling.
+- Sharper image on phones: the internal resolution is 1.5× on the base and medium graphics levels too (previously 1× and 1.4×). On a slow device auto mode steps down in two stages (1× → 0.75×) and recovers gradually.
+- Cutscenes in portrait:
+  - In the cave and anomaly breakthrough the machine drills down into the cavity from above. Before, it came from the left and most of it was off-screen.
+  - At the Gate of Hell the gate is centred and the machine is in front, fully visible.
+  - In the tunnel scenes (rock burst, gas ignition, water inrush) the tunnel walls are uneven and the end is rounded to the drill head (it was a sharp-cornered rectangle). The water stays inside the tunnel walls.
+- Debugging (automated playthroughs in Hungarian and English on phone and tablet, plus a 40-round progression with no cheats from rusty level 1 to 28.8 km): no program errors found. Issues fixed:
+  - In English mode, these stayed in Hungarian: the Menu tab, the refuelling messages, the "Find:" label, the level indicator (1/10), decades, the short drill-bit names and several help texts.
+  - The translator skipped the accessibility labels of canvases (CANVAS), such as the instrument gauges and the minimap.
+- Underground world: subtle, world-anchored layering in the rock, by rock type. Sand and clay bands in the sediment, sharp bedding planes in sedimentary rock, wavy foliation in granite and gneiss, faint flow bands in basalt and the mantle. Most bands are thin lines, so they are cheap (about 3–5% of a frame).
+- The drill-bit close-up is rendered to a background canvas at about 30 times per second on full quality too (previously every frame).
+
 ## v5.89 – faster "full" graphics quality
 - At the highest graphics quality, the post-processing layers now cost about 20% less per frame, with the same look:
   - The two rock-texture layers are drawn as one precomputed tile at the screen's real resolution, instead of two full-screen layers that were magnified and filtered every frame.
