@@ -9,7 +9,7 @@ R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets')
 PX = 2                      # képpont / d: nagy, látható képkockák, mint a kisfilmben
 W, H = 176, 136             # a kép mérete, d
 EW, EU, ED = 66, 44, 41     # a szem fél szélessége, magassága fel és le
-IR, PW, PH = 47, 25.5, 43     # az írisz sugara, a pupilla fél szélessége és fél magassága
+IR, PW, PH = 47, 14, 40        # az írisz sugara, a pupilla fél szélessége és fél magassága
 LIGHT = (0, -29.3, 11.8)      # fénykör a pupillában, a bányász mögött: hely és sugár
 rng = np.random.default_rng(5)
 n = lambda v, a, b: np.clip((v - a) / (b - a), 0, 1)
@@ -45,17 +45,17 @@ th = np.arctan2(y, x) / (2 * np.pi) + .5
 r = np.hypot(x, y) / IR
 f = noise1(th, 300, 2) * .6 + noise1(th, 900, 2) * .4
 pr = np.hypot(x / PW, y / PH)                       # 1 = a pupilla széle
-fr = n(pr, 1, 2.1)
-v = .98 - .46 * fr + f * (.07 + .15 * fr) - .62 * sm(n(r + .045 * f, .84, 1.03))
+fr = n(r, .34, .95)                                 # a mag csaknem fehéren izzik, a sugarak a gépig érnek
+v = 1.0 - .34 * fr + f * (.05 + .13 * fr) - .62 * sm(n(r + .045 * f, .84, 1.03))
 v = np.maximum(v, .33 - .12 * n(r, 1, 1.5))
 # pupilla: sötétbarna mélység, benne a fénykör
 v = np.where(pr < 1, .10 + .07 * (1 - pr), v)
 lr = np.hypot(x - LIGHT[0], y - LIGHT[1]) / LIGHT[2]
 v = np.where(pr < 1, np.maximum(v, .62 * np.exp(-np.clip(lr - 1, 0, None) * 5)), v)
+v = np.where((lr >= 1) & (lr < 1.24), .3, v)             # barna gyűrű a fénykör körül
 v = np.where(lr < 1, 1.1, v)
 # csillanás a pupilla bal szélén
 v = np.where(np.hypot(x + 27, y + 12) < 4, 1.1, v)
-v = np.where(np.hypot(x + 18.5, y + 6) < 1.5, 1.1, v)
 # a szemhéj árnyéka
 v = v * (1 - .6 * np.exp(-np.clip(e, 0, None) / np.where(y < 0, 4.5, 2.5)) * (lr > 1))
 
@@ -87,12 +87,34 @@ A = np.where((A == 0) & (o < 60), 150 * (1 - n(o, 30, 60)) * kep, A)
 rgb = np.where((A < 255)[..., None], np.array([7, 5, 6]), rgb)
 Image.fromarray(np.dstack([rgb, A]).astype('uint8'), 'RGBA').save(R + '/menu/eye.webp', lossless=True, method=6)
 
+# ---- a szemhéj pislogáskor: assets/menu/lid.webp – egymás alatt a csukódás kockái (data/mmdrill.js BLINK CLOSE), ugyanazokkal a pikkelyekkel ----
+yy, xx = np.mgrid[0:H * PX, 0:W * PX].astype(float)
+x, y = xx / PX - W / 2, yy / PX - H / 2
+CLOSE, MEET, frames = (.34, .7, 1.), .42, []          # a rés ennyire csukott; a felső szemhéj ér le, az alsó csak kicsit emelkedik
+for c in CLOSE:
+    up = -EU * arc + c * (EU + MEET * ED) * arc
+    dn = ED * arc - c * (1 - MEET) * ED * arc
+    top = y < (up + dn) / 2
+    o = np.where(top, up - y, y - dn)                 # távolság a mozgó szemhéj szélétől
+    row = np.floor(np.clip(o, 0, None) / RH)
+    fy = np.clip(o, 0, None) / RH - row
+    k = x / (RW + row * .25) + (row % 2) * .5
+    fx = np.abs(k - np.floor(k) - .5) * 2
+    body = fy < 1.02 - .95 * fx ** 2.2
+    hsh = np.modf(np.abs(np.sin(np.floor(k) * 12.9898 + row * 78.233) * 43758.5453))[0]
+    s = np.where(body, .74 - .30 * fy + (hsh - .5) * .12, .08) - .045 * row
+    s = np.where(o < 1.3, .95 - .25 * c, s) * (1 - .45 * n(np.abs(x), 40, 70))
+    s = np.where(o < 0, 0, s)
+    a = np.where((e > 0) & (o >= 0), 255, 0)
+    frames.append(np.dstack([pick(GOLD, np.clip(s, 0, 1)), a]))
+Image.fromarray(np.vstack(frames).astype('uint8'), 'RGBA').save(R + '/menu/lid.webp', lossless=True, method=6)
+
 # ---- a gombok sziklái: assets/menu/ledge.webp – soronként egy-egy kőpad a két oldalon, köztük izzó hasadék a fúrófejnek ----
 LX, LY, LW, LH = 6, 34, 230, 86                       # képpont / d, a kép teteje (d a gombsortól), mérete
-ROWS, GAP = [(43.2, 16.5), (64.5, 16.5), (85.8, 16.5)], 2.6         # data/mmdrill.js ROWS, GAP
+ROWS, GAP = [(43.2, 16.5), (64.5, 16.5), (85.8, 16.5)], 1.8         # data/mmdrill.js ROWS, GAP
 yy, xx = np.mgrid[0:LH * LX, 0:LW * LX].astype(float)
 X, Y = xx / LX - LW / 2, yy / LX + LY
-half = lambda v: np.where(v < 22, 35, np.clip(32 * (1 - (v - 22) / 72), 0, None))
+half = lambda v: 17 * (1 - np.clip((v - 55) / 39, 0, 1) ** 4)       # data/mmdrill.js HULL, ARC, CONE: az almenük belső íve
 c = np.asarray(Image.open(R + '/gfx/cave_rock.png').convert('L').resize((512, 512), Image.LANCZOS)).astype(float) / 255
 tx = lambda ox, oy, k: c[((yy * k + oy) % 512).astype(int), ((xx * k + ox) % 512).astype(int)]
 out, al, base = np.zeros((*X.shape, 3)), np.zeros(X.shape), np.zeros(X.shape)

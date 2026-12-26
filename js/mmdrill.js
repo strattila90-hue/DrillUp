@@ -1,6 +1,6 @@
 /* DrillBear – a főmenü indító fúrófeje. Egy koppintás (vagy Enter / Szóköz): a fej felpörög, a hegyétől felizzik, lefelé indul és áttöri a mellette lévő
    gombokat, majd a kép alján kifut és indul a játék (MM2.go). Koppintással átugorható. A játékból visszatérve ugyanez visszafelé: a fej feljön, a gombok
-   darabjai összeállnak; közben a gombok már nyomhatók. „Kevesebb mozgás” beállításnál csak rövid áttűnés. Rajz: render/mmdrill.js, adatok: data/mmdrill.js.
+   darabjai összeállnak; közben a gombok már nyomhatók. „Kevesebb mozgás” beállításnál csak rövid áttűnés. Rajz: render/mmmach.js, adatok: data/mmdrill.js.
    A gombtörés: js/mmshard.js. Nyugalomban a fej IDLE_FPS-sel forog. */
 (function(W){'use strict';
 W.MODS=W.MODS||[];W.MODS.push('mmdrill');
@@ -9,26 +9,29 @@ const F=7,P=new Float32Array(D.SPARKS*F);let pi=0;
 const MMD={
  mode:0,t:0,ph:0,heat:0,back:false,raf:0,last:0,lastD:0,s:0,hit:0,clock:0,wv:0,hold:0,// mode: 0 nyugalom, 1 indulás, 2 visszatérés
  // ---- tiszta számítás ----
- half(y){return y<C.Y?D.COL.W:Math.max(0,C.W*(1-(fin(y,0)-C.Y)/C.H))},
+ half(y){return y<C.Y?D.HULL:Math.max(0,C.W*(1-(fin(y,0)-C.Y)/C.H))},
+ // az almenük belső élének távolsága a középvonaltól: boltív a gép körül
+ edge(y){const e=C.Y+C.H,k=cl((fin(y,e)-D.ARC.Y)/(e-D.ARC.Y),0,1);return D.GAP+D.HULL*(1-Math.pow(k,D.ARC.POW))},
+ // egy gomb belső éle pontokban, a gomb legszélesebb pontjától mérve: [y arány, behúzás (d)]
+ arc(row,n){const r=D.ROWS[row],m=MMD.edge(r[0]+r[1]),q=[];for(let i=0;i<=n;i++)q.push([i/n,MMD.edge(r[0]+r[1]*i/n)-m]);return q},
+ clip(row,side,px){const P=MMD.arc(row,D.ARC_N).map(q=>{const v=`calc(var(--d)*${q[1].toFixed(2)} + ${px}px)`;return(side<0?`calc(100% - ${v})`:v)+' '+(q[0]*100).toFixed(1)+'%'});return'polygon('+(side<0?['5% 0',...P,'5% 100%','0 86%','0 14%']:['95% 0','100% 14%','100% 86%','95% 100%',...P.reverse()]).join(',')+')'},
  // indulás: [süllyedés 0…1, forgás 1/s, hő 0…1, áttetszőség] az idő szerint
  pose(t,o){const p=cl(fin(t,0),0,D.RUN_S),a=cl(p/D.SPIN_S,0,1),b=cl((p-D.SPIN_S*.8)/(D.RUN_S-D.SPIN_S*.8),0,1);o[0]=b*b*(1.6-.6*b);o[1]=D.IDLE_RPS+(D.MAX_RPS-D.IDLE_RPS)*a*a;o[2]=D.IDLE_HEAT+(1-D.IDLE_HEAT)*a*(2-a);o[3]=1-cl((p-(D.RUN_S-D.FADE_S))/D.FADE_S,0,1);return o},o:[0,0,0,1],
- // mekkora süllyedésnél ér a kúp a sor gombjainak közepéig
- hitAt(i){const r=D.ROWS[i],y=r[0]+r[1]/2,x=MMD.half(y)+D.GAP+6;return cl((y-(C.Y+C.H*(1-Math.min(C.W,x)/C.W)))/D.DROP,.02,1)},
+ // mekkora süllyedésnél törik a sor
+ hitAt(i){return D.HITS[i]},
  calm(){return!!(W.NAT&&NAT.reduced&&NAT.reduced())},
  // ---- a gombsor ----
- btn(row,side,cls,act,ic,tx,ex){const r=D.ROWS[row],a=MMD.half(r[0])+D.GAP,b=MMD.half(r[0]+r[1])+D.GAP;return`<button class="du-btn du-btn--secondary m3b pr ${side<0?'l':'r'} r${row}${cls?' '+cls:''}" style="--y:${r[0]};--h:${r[1]};--i:${b.toFixed(2)};--s:${Math.max(0,a-b).toFixed(2)}" onclick="${act}"${ex||''}>${ic}<span>${tx}</span></button>`},
+ btn(row,side,cls,act,ic,tx,ex){const r=D.ROWS[row],a=MMD.edge(r[0]),b=MMD.edge(r[0]+r[1]);return`<button class="du-btn du-btn--secondary m3b pr ${side<0?'l':'r'} r${row}${cls?' '+cls:''}" style="--y:${r[0]};--h:${r[1]};--i:${b.toFixed(2)};--s:${Math.max(0,a-b).toFixed(2)};--p:${Math.max(0,MMD.edge(r[0]+r[1]*D.TXT_Y)-b).toFixed(2)};--cp:${MMD.clip(row,side,0)};--ci:${MMD.clip(row,side,1.5)}" onclick="${act}"${ex||''}>${ic}<span>${tx}</span></button>`},
  // t: a gomb egyetlen felirata; hosszú feliratnál kisebb betű
- html(t,B){return`<div class="m3dz"><div class="m3di" style="--dH:${D.H};--dW:${D.W};--dR:${D.RIDER.HEAD}">${B}<canvas id="m3sk" aria-hidden="true" style="--su:${D.SHARD_BOX[0]-D.ROWS[0][0]};--sd:${D.SHARD_BOX[1]}"></canvas><div class="m3dw" id="m3dw" style="--cw:${D.COL.W};--sh:${D.SHAFT}"><canvas id="m3dr" aria-hidden="true"></canvas><canvas id="m3rd" aria-hidden="true" onclick="MMD.wave()" style="--ru:${D.RIDER.UP};--rd:${D.RIDER.DOWN};--rh:${D.RIDER.HALF}"></canvas><button class="du-btn du-btn--primary m3go" id="m3go" onclick="MMD.start()" style="--ch:${D.COL.H};--ct:${C.H};--in:${D.COL.W-C.W}"><span class="m3gi${t.length>10?' lg':''}"><i class="ar" aria-hidden="true"></i><span class="t">${t}</span></span></button></div></div></div><canvas id="m3fx" aria-hidden="true"></canvas>`},
+ html(t,B){return`<div class="m3dz"><div class="m3di" style="--dH:${D.H};--dW:${D.W};--dR:${D.RIDER.HEAD}">${B}<canvas id="m3sk" aria-hidden="true" style="--su:${D.SHARD_BOX[0]-D.ROWS[0][0]};--sd:${D.SHARD_BOX[1]}"></canvas><div class="m3dw" id="m3dw" style="--cw:${D.COL.W};--sh:${D.SHAFT};--mw:${W.MMMACH?MMMACH.W.toFixed(2):36};--mt:${D.MACH.Y}"><canvas id="m3dr" aria-hidden="true"></canvas><canvas id="m3rd" aria-hidden="true" onclick="MMD.wave()" style="--ru:${D.RIDER.UP};--rd:${D.RIDER.DOWN};--rh:${D.RIDER.HALF}"></canvas><button class="du-btn du-btn--primary m3go" id="m3go" onclick="MMD.start()" style="--ch:${D.COL.H};--cy:${C.Y};--ct:${C.Y+C.H-D.COL.H};--in:${D.COL.W-D.HULL}"><span class="m3gi${t.length>10?' lg':''}"><i class="ar" aria-hidden="true"></i><span class="t">${t}</span></span></button></div></div></div><canvas id="m3fx" aria-hidden="true"></canvas>`},
  // a bányász integet, ha rákoppintanak (a játék nem indul el tőle)
  wave(){if(MMD.mode||MMD.wv>0)return;MMD.wv=D.RIDER.WAVE_S;MMD.hap(12)},
  rider(s){const c=q('#m3rd');if(!c||!c.getContext||!W.MMRD)return;const V=D.RIDER,w=Math.round(V.HALF*2*s),h=Math.round((V.UP+V.DOWN)*s);if(c.width!==w||c.height!==h){c.width=w;c.height=h}const x=c.getContext('2d');if(x){const o=MMRD.pose(MMD.clock,MMD.hold,MMD.wv,MMD.calm(),MMRD.o),t=MMD.calm()?0:MMD.clock;if(D.SIL&&W.MMSL)MMSL.draw(x,s,w/2,(V.UP+D.SIL.SINK)*s,o,D.SIL.C);else MMRD.draw(x,s,w/2,V.UP*s,o,t)}},
- // v7.68: a szem előtt csak a forma látszik
- sil(x){const c=D.SIL&&D.SIL.C;if(!c||!x.canvas)return;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-atop';x.fillStyle=c;x.fillRect(0,0,x.canvas.width,x.canvas.height);x.globalCompositeOperation='source-over'},
  root(){return q('#mm .m3')},
  left(){if(MMD.mode!==1&&!MMD.back)MMD.back=true;MMD.clear()},
  clear(){if(W.MMSH)MMSH.clear();MMD.mode=0;MMD.wv=0;MMD.hold=0;MMD.t=0;MMD.hit=0;MMD.s=0;for(let i=0;i<P.length;i+=F)P[i+4]=0},
  // a menü kirajzolása után
- after(){MMD.clear();if(W.MMSH)MMSH.warm();MMD.heat=D.IDLE_HEAT;if(MMD.back&&!MMD.calm()&&MMD.root()){MMD.back=false;MMD.mode=2;MMD.t=0;MMD.reb();MMD.snd('back')}else MMD.back=false;MMD.place(MMD.mode===2?1:0);MMD.wake()},
+ after(){MMD.clear();if(W.MMSH)MMSH.warm();if(W.MMMACH)MMMACH.warm();MMD.heat=D.IDLE_HEAT;if(MMD.back&&!MMD.calm()&&MMD.root()){MMD.back=false;MMD.mode=2;MMD.t=0;MMD.reb();MMD.snd('back')}else MMD.back=false;MMD.place(MMD.mode===2?1:0);MMD.wake()},
  start(){if(MMD.mode===1)return MMD.end();if(MMD.mode===2)MMD.clear();const r=MMD.root();MMD.mode=1;MMD.t=0;MMD.hit=0;MMD.hap(MMD.calm()?20:[20,40,20,40,30]);if(!MMD.calm()){MMD.snd('go');if(r)r.classList.add('run')}MMD.wake()},
  end(){if(MMD.mode!==1)return;MMD.clear();MMD.back=true;MM2.go()},
  snd(k){try{if(typeof aInit==='function')aInit();if(typeof AC!=='undefined'&&AC&&AC.state==='suspended')AC.resume();if(!W.MX)return;
@@ -40,8 +43,7 @@ const MMD={
  // a fej helye: f 0 (fent) … 1 (a képen kívül)
  place(f){const w=q('#m3dw');if(!w)return;const u=MMD.unit();w.style.transform=f>0?`translate3d(${MMD.mode===1?(Math.random()-.5)*u*.7:0}px,${f*D.DROP*u}px,0)`:MMD.mode===1?`translate3d(${(Math.random()-.5)*u*.8}px,${(Math.random()-.5)*u*.5}px,0)`:''},
  unit(){const e=q('#mm .m3di');return e&&e.clientHeight?e.clientHeight/D.H:4},
- // v7.45: a 3D-s fej saját vászna a menü üres vászna helyére kerül; ha nem megy (vagy elveszett), a sík rajz marad
- paint(){let c=q('#m3dr');if(!c||!c.getContext||!W.MMDR)return;const G=W.MMGL,g3=!!(G&&G.init());if(g3?c!==G.cv:!!(G&&G.cv&&c===G.cv)){let n=G.cv;if(!g3){n=document.createElement('canvas');n.id='m3dr';n.setAttribute('aria-hidden','true')}if(c.replaceWith){c.replaceWith(n);c=n}}const u=MMD.unit(),dp=Math.min(W.Gov&&Gov.dust&&!Gov.dust()?D.LOW_DPR:2,W.devicePixelRatio||1),s=u*dp,w=Math.round((D.COL.W+3)*2*s),h=Math.round((D.SHAFT+D.CONE.Y+D.CONE.H+12)*s);if(w<10)return;if(g3&&c===G.cv)G.draw(w,h,s,MMD.ph,MMD.heat,MMD.clock);else{if(c.width!==w||c.height!==h){c.width=w;c.height=h}const x=c.getContext('2d');if(x){MMDR.draw(x,s,MMD.ph,MMD.heat,MMD.clock);MMD.sil(x)}}/* a bányász lassan mozog: elég minden második kocka */if(MMD.mode||MMD.wv>0||(MMD.odd=!MMD.odd))MMD.rider(s)},odd:false,
+ paint(){const c=q('#m3dr');if(!c||!c.getContext||!W.MMMACH)return;const dp=Math.min(W.Gov&&Gov.dust&&!Gov.dust()?D.LOW_DPR:2,W.devicePixelRatio||1),s=MMD.unit()*dp,w=Math.round(MMMACH.W*s),h=Math.round(MMMACH.H*s);if(w<10)return;if(c.width!==w||c.height!==h){c.width=w;c.height=h}const x=c.getContext('2d');if(x)MMMACH.draw(x,w,h,s,MMD.ph,MMD.heat,MMD.clock,MMD.calm());/* a bányász lassan mozog: elég minden második kocka */if(MMD.mode||MMD.wv>0||(MMD.odd=!MMD.odd))MMD.rider(s)},odd:false,
  // ---- szikra és por ----
  emit(x,y,n,k){for(let i=0;i<n;i++){const o=pi*F,a=-Math.PI*(.05+Math.random()*.9),v=(k?120:220)+Math.random()*(k?160:420);pi=(pi+1)%D.SPARKS;P[o]=x+(Math.random()-.5)*24;P[o+1]=y;P[o+2]=Math.cos(a)*v;P[o+3]=Math.sin(a)*v;P[o+4]=P[o+5]=.35+Math.random()*.6;P[o+6]=k?-(4+Math.random()*9):1+Math.random()*1.6}},
  fx(dt){const c=q('#m3fx');if(!c||!c.getContext)return;const w=c.clientWidth,h=c.clientHeight;if(w<10)return;if(c.width!==w||c.height!==h){c.width=w;c.height=h}const x=c.getContext('2d');if(!x)return;x.clearRect(0,0,w,h);x.lineCap='round';

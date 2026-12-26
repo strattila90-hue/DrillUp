@@ -11,7 +11,7 @@ const ver=()=>(typeof VER!=='undefined'?VER:'?')+(W.NAPP&&NAPP.build?'.'+NAPP.bu
 const TESZT={
  msg:'', // a piszkozat az ablak bezárása után is megmarad (mentésbe nem kerül)
  title:()=>L('Teszt és hibajelentés','Testing and bug report'),
- btn:()=>`<button class="du-btn du-btn--secondary du-btn--icon tsB pr" onclick="MM2.open('teszt')" aria-label="${TESZT.title()}" title="${TESZT.title()}">{i:speech}</button>`,
+ btn:()=>`<button class="du-btn du-btn--primary tsB pr" onclick="MM2.open('teszt')" aria-label="${TESZT.title()}" title="${TESZT.title()}">{i:speech}<span>${L('Teszt','Test')}</span></button>`,
  html(){return`<label class="tsL" for="tsM">${L('Írd le, mi történt, vagy mi a véleményed','Tell us what happened or what you think')}</label>
 <textarea id="tsM" class="tsM" rows="4" maxlength="${D.MSG_MAX}" translate="no" oninput="TESZT.msg=this.value">${esc(TESZT.msg)}</textarea>
 <div class="m3ac tsA"><a class="du-btn du-btn--primary m3k gd pr" href="mailto:${ABOUTDATA.MAIL}" onclick="this.href=TESZT.mail()">${L('Küldés e-mailben','Send by email')}</a><button type="button" class="du-btn du-btn--secondary m3k pr" onclick="TESZT.copy(this)">${L('Jelentés másolása','Copy report')}</button></div>

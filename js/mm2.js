@@ -92,7 +92,7 @@ const MM2={upd:false,tip:null,cur:null,
  // a menü kirajzolása után: szövegek illesztése, a gép-kép elhelyezése, frissítés-ellenőrzés
  after(){try{MMD.after();const hm=W.THEMEDATA&&THEMEDATA.HMM;if(hm&&document.documentElement)document.documentElement.style.setProperty('--mmToastTop',hm.TOAST_TOP+'px');MM2.fitAll();MM2.place();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{MM2.fitAll();MM2.place()});/* a fordítás és a később betöltött betű is változtat a szélességen */const re=()=>{if(MM2.on())MM2.fitAll()};setTimeout(re,80);setTimeout(re,600);if(document.fonts&&document.fonts.addEventListener&&!MM2.fl){MM2.fl=1;document.fonts.addEventListener('loadingdone',re)}MM2.chk()}catch(e){}},
  // a menü feliratai minden nyelven kiférnek: előbb tördelés (CSS), ha egy hosszú szó így sem fér, a betű kisebb (legalább 12 px), végül a betűköz szűkebb
- fitAll(){const h=document.querySelector('#mm .m3hud');if(h){h.classList.remove('tight');if(h.scrollWidth>h.clientWidth+1)h.classList.add('tight')}for(const e of document.querySelectorAll('#mm .m3b>span,#mm .m3go .t,#mm .m3tag,#mm .m3k'))MM2.fit(e)},
+ fitAll(){const h=document.querySelector('#mm .m3hud');if(h){h.classList.remove('tight','tight2','tight3');for(const c of['tight','tight2','tight3'])if(h.scrollWidth>h.clientWidth+1)h.classList.add(c)}for(const e of document.querySelectorAll('#mm .m3b>span,#mm .m3go .t,#mm .m3tag,#mm .m3k'))MM2.fit(e)},
  fit(id){const el=typeof id==='string'?document.getElementById(id):id;if(!el)return;el.style.fontSize='';el.style.letterSpacing='';const b=parseFloat(getComputedStyle(el).fontSize);let f=b;while(el.scrollWidth>el.clientWidth+1&&f>b*.7&&f>12.25){f-=.25;el.style.fontSize=f+'px'}if(el.scrollWidth>el.clientWidth+1)el.style.letterSpacing='-.05em'},
  // a szikrák a fúrófej hegyénél pattognak (a #mm-hez képest); indulás közben a fej a sajátját szórja
  place(){try{const z=document.querySelector('#mm .m3di'),m=document.getElementById('mm');if(!z||!m)return;const r=z.getBoundingClientRect(),b=m.getBoundingClientRect(),C=MMDDATA.CONE;MM2.tip=[r.left-b.left+r.width/2,r.top-b.top+(C.Y+C.H)*r.height/MMDDATA.H]}catch(e){}},
@@ -106,13 +106,13 @@ const MM2={upd:false,tip:null,cur:null,
  del(k){dl=null;SLOTS.del(k);MM2.open('sav')},
  close(){MM2.cur=null;dl=null;const w=document.getElementById('m3w');if(w)w.innerHTML=''},
  // ---------- háttér: lávás kőzet, sárkányszem, por, parázs, szikrák ----------
- bg:{key:'',rock:null,glow:null,parts:[],t0:0,last:0},
+ bg:{eye:new Float32Array(4),bt:-1,key:'',rock:null,glow:null,parts:[],t0:0,last:0},
  draw(c,ts){const w=c.clientWidth,h=c.clientHeight;if(w<10||h<10)return;const dp=Math.min(1.5,typeof DPR==='function'?DPR():(W.devicePixelRatio||1));
   const cw=Math.round(w*dp),ch=Math.round(h*dp),B=MM2.bg;if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch}
   const hi=!(W.Gov&&Gov.dust&&!Gov.dust()),key=cw+'x'+ch;if(B.key!==key){B.key=key;build(cw,ch,dp);B.parts=[];if(W.MMHD)MMHD.seed(cw,ch,dp,hi);else seedP(cw,ch,dp,hi)}
   const x=c.getContext('2d'),t=ts/1000,dt=B.last?Math.min(.05,(ts-B.last)/1000):.03;B.last=ts;
-  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(B.rock,0,0);
-  x.globalCompositeOperation='lighter';/* v5.93: a teljes képernyős izzás lassan és alig pulzál (laptopon villogásnak hatott); */const cm=1;x.globalAlpha=.8+.05*cm*Math.sin(t*.6);x.drawImage(B.glow,0,0);x.globalAlpha=.24+.03*cm*Math.sin(t*.45+2);x.drawImage(B.glow,0,0);x.globalAlpha=1;
+  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(B.rock,0,0);const cl=lid(x,B,t);
+  x.globalCompositeOperation='lighter';/* v5.93: a teljes képernyős izzás lassan és alig pulzál (laptopon villogásnak hatott); */const cm=1;x.globalAlpha=(.8+.05*cm*Math.sin(t*.6))*(1-.7*cl);x.drawImage(B.glow,0,0);x.globalAlpha=(.24+.03*cm*Math.sin(t*.45+2))*(1-.7*cl);x.drawImage(B.glow,0,0);x.globalAlpha=1;
   /* v6.13: Float32Array-részecsketár (por, parázs, gőz, szikra) – képkockánként foglalás nélkül */
   if(W.MMHD){MMHD.draw(x,cw,ch,dp,t,dt,MM2.tip,hi);x.globalCompositeOperation='source-over';return}
   // szikrák a fúrófejnél (tartalék út)
@@ -127,9 +127,12 @@ const MM2={upd:false,tip:null,cur:null,
 // v7.68: szemes háttér – sötétvörös lávás kőzet, előtte a szem; a hely és a méret a fúrófejhez igazodik (data/mmdrill.js EYE). Amíg a képek töltődnek, sötétvörös alap.
 const EYE={};
 function eyeImg(k){let i=EYE[k];if(!i){i=EYE[k]=new Image();i.onload=()=>{MM2.bg.key=''};i.src='assets/menu/'+k+'.webp'}return i.complete&&i.naturalWidth?i:null}
+// v7.76: a szem időnként pislog (core/anim/blink.js); „kevesebb mozgás” mellett nem. Visszaadja, mennyire csukott (0…1)
+function lid(x,B,t){const D=MMDDATA.BLINK,i=eyeImg('lid');if(!i||!W.BLNK||W.NAT&&NAT.reduced&&NAT.reduced())return 0;if(B.bt<0||B.bt-t>D.GAP_S[1])B.bt=t+BLNK.next(Math.random(),D);if(t<B.bt)return 0;
+ const k=BLNK.at(t-B.bt,D),f=BLNK.frame(k,D),e=B.eye,n=D.CLOSE.length;if(t-B.bt>D.CLOSE_S+D.HOLD_S+D.OPEN_S)B.bt=-1;if(f<0)return k;const h=i.naturalHeight/n;x.imageSmoothingEnabled=false;x.drawImage(i,0,f*h,i.naturalWidth,h,e[0],e[1],e[2],e[3]);x.imageSmoothingEnabled=true;return k}
 function build(W2,H2,R){const B=MM2.bg,E=MMDDATA.EYE,mk=()=>{const c=document.createElement('canvas');c.width=W2;c.height=H2;return c};B.rock=mk();B.glow=mk();const x=B.rock.getContext('2d'),g=B.glow.getContext('2d');if(!x||!g)return;
  MM2.place();const u=MMD.unit()*R,tp=MM2.tip||[W2/R/2,H2/R*.85],cx=tp[0]*R,top=tp[1]*R-(MMDDATA.CONE.Y+MMDDATA.CONE.H)*u,cy=top+E.Y*u;
- x.fillStyle='#1c0705';x.fillRect(0,0,W2,H2);const rk=eyeImg('rock'),ey=eyeImg('eye'),z=Math.ceil(E.ROCK*u);
+ B.eye[0]=cx-E.W/2*u;B.eye[1]=cy-E.H/2*u;B.eye[2]=E.W*u;B.eye[3]=E.H*u;x.fillStyle='#1c0705';x.fillRect(0,0,W2,H2);const rk=eyeImg('rock'),ey=eyeImg('eye'),z=Math.ceil(E.ROCK*u);
  // a csempe tükrözve ismétlődik, így nincs látható illesztés
  if(rk&&z>1)for(let i=Math.floor((-cx)/z-.5);cx+(i-.5)*z<W2;i++)for(let j=Math.floor((-cy)/z-.5);cy+(j-.5)*z<H2;j++){x.save();x.translate(cx+i*z,cy+j*z);x.scale(i&1?-1:1,j&1?-1:1);x.drawImage(rk,-z/2,-z/2,z,z);x.restore()}
  if(ey){x.imageSmoothingEnabled=false;x.drawImage(ey,cx-E.W/2*u,cy-E.H/2*u,E.W*u,E.H*u);x.imageSmoothingEnabled=true}

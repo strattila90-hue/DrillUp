@@ -1,8 +1,14 @@
 /* DrillUp – „Teszt és hibajelentés” ablak és gombja a főmenüben (ui/screens/teszt.js) */
-#mm.v3 .tsB{flex:none;width:44px;height:44px;padding:0;border-radius:50%!important;margin-inline-end:auto}
-#mm.v3 .tsB svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;width:22px;height:22px;color:var(--c-copper-300)}
-/* nagy összeg keskeny kijelzőn: a nyelvválasztóból a földgömb kimarad, a betűjel marad (js/mm2.js fitAll) */
+#mm.v3 .tsB{flex:none;min-width:44px;height:44px;padding:0 13px;border-radius:22px!important;margin-inline-end:auto;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #ffe9ae!important;background:linear-gradient(#ffd67a,#f0a02c 55%,#cf7414)!important;box-shadow:0 0 0 2px #1a0d04,0 0 14px rgba(255,170,60,.55),inset 0 -2px 3px rgba(120,40,0,.4)!important}
+#mm.v3 .tsB svg{flex:none;margin:0;width:20px;height:20px;color:#2a1004}
+#mm.v3 .tsB span{font:700 14px/1 var(--font-display);letter-spacing:.03em;text-transform:uppercase;color:#2a1004;text-shadow:none;white-space:nowrap}
+/* keskeny kijelzőn, nagy összegnél előbb a nyelvválasztó földgömbje, aztán a gomb jele, végül a felirata marad ki (js/mm2.js fitAll) */
 #mm.v3 .m3hud.tight .lngBtn svg{display:none}
+#mm.v3 .m3hud.tight2 .tsB{padding:0 9px}
+#mm.v3 .m3hud.tight2 .tsB svg{display:none}
+#mm.v3 .m3hud.tight3 .tsB{width:44px;padding:0}
+#mm.v3 .m3hud.tight3 .tsB svg{display:block}
+#mm.v3 .m3hud.tight3 .tsB span{display:none}
 .tsL{display:block;margin-bottom:.5em;font-size:max(var(--text-sm),calc(var(--u)*4))}
 .tsM{display:block;box-sizing:border-box;width:100%;min-height:6em;padding:.7em;resize:vertical;font:400 16px/1.4 var(--font-body);color:var(--c-parchment-100);background:#0e0b08;border:1px solid #6b5636;border-radius:8px;user-select:text;-webkit-user-select:text}
 .tsM:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
