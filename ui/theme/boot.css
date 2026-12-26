@@ -1,0 +1,7 @@
+/* DrillBear – indulás (v7.76): a főmenü megjelenéséig csak a név látszik, nem a félkész műszerfal. A „boot” osztályt az index.html vége veszi le;
+   ha az elakadna, a lap 9 mp után magától láthatóvá válik. */
+html.boot{background:#14100c}
+html.boot body{visibility:hidden;animation:bootShow 0s 9s forwards}
+html.boot::before{content:"DrillBear™";position:fixed;inset:0;display:grid;place-items:center;font:700 26px Georgia,serif;letter-spacing:.06em;color:#c98a3c;animation:bootHide 0s 9s forwards}
+@keyframes bootShow{to{visibility:visible}}
+@keyframes bootHide{to{visibility:hidden}}
