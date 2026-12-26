@@ -2,8 +2,9 @@
    A copy-web.js illeszti be a www/index.html elejére a native-common.js után, a weboldalra nem kerül.
    - Frissítés gomb: a GitHub legújabb kiadásából letölti az új játék-csomagot (web-bN.zip) és újraindul vele (mentés megmarad);
      ha a játék friss, felajánlja az app (APK) frissítését is (ApkUpdater natív bővítmény -> Android telepítő)
-   - automatikus frissítés (v6.04: gyorsítva): induláskor, visszatéréskor és játék közben 5 percenként ellenőriz, a háttérben letölti
-     az új csomagot, és azonnal átvált rá, amint a gép áll (nem fúr, nem rakodik) – vagy amikor az app a háttérbe kerül
+   - automatikus frissítés (v6.04, v7.76): induláskor, visszatéréskor és játék közben 5 percenként ellenőriz, a háttérben letölti az új
+     csomagot, és csak a nyugvó főmenüben vagy a háttérben vált át rá: játék, mérés és üzenetírás közben soha. Egy verzióval naponta egyszer
+     próbálkozik magától: ha a frissítő visszaállt a régi csomagra, nem kezdi újra (különben a régi és az új verzió felváltva töltődne be)
    - az app (APK) magától is frissül (v7.70), ha a natív rész változott: Android 12-től a háttérben letölti, és csendben telepíti, amikor az app
      a háttérben van; ha ez nem megy (régebbi Android, nincs engedély, a rendszer jóváhagyást kér), a játék verziónként egyszer felajánlja
    - kényszerített frissítés: a kiadásban lévő policy-w<minWeb>-a<minApk>.txt szerint a túl régi csomag/app nem indul frissítés nélkül */
@@ -16,7 +17,10 @@ const UPD=P('CapacitorUpdater');
 const say=m=>{try{if(typeof W.toast==='function')W.toast(m)}catch(e){}};
 
 // a frissítő tudja: ez a csomag rendben elindult (különben 10 mp után visszaáll az előzőre)
-try{UPD&&UPD.notifyAppReady().catch(()=>{})}catch(e){}
+// v7.76: a jelzés elveszhet, ha a híd még nem áll készen (ilyenkor a frissítő visszaállt a régi csomagra), ezért többször küldjük – az ismétlés ártalmatlan
+const READY=[0,1e3,4e3,1e4];let gone=false;/* csomagváltás után a régi lap már nem jelezhet az új helyett */
+const ready=()=>{if(!gone)try{UPD&&UPD.notifyAppReady().catch(()=>{})}catch(e){}};
+for(const ms of READY)ms?setTimeout(ready,ms):ready();
 
 // --- a legújabb kiadás: játékcsomag (web-bN.zip), app (DrillBear.apk) és a kényszer-szabály (policy-w<minWeb>-a<minApk>.txt) ---
 const APK=P('ApkUpdater');
@@ -53,7 +57,7 @@ async function getBundle(best){const v='b'+best.n;
  if(!best.sum)throw new Error(t('a kiadásban nincs ellenőrzőösszeg','the release has no checksum'));
  try{return await UPD.download({url:best.url,version:v,checksum:best.sum})}
  catch(e){try{const l=await UPD.list();const ex=((l&&l.bundles)||[]).find(b=>b.version===v);if(ex)return ex}catch(_){}throw e}}
-async function applyWeb(best){try{if(typeof W.save==='function')W.save()}catch(e){}const b=await getBundle(best);await UPD.set({id:b.id})}
+async function applyWeb(best){try{if(typeof W.save==='function')W.save()}catch(e){}const b=await getBundle(best);gone=true;await UPD.set({id:b.id})}
 // érthető hibaüzenet a valódi okkal
 function why(e){const m=String(e&&(e.message||e.code||e)||'');if(/403|rate/i.test(m))return t('a GitHub átmenetileg korlátozza a lekérdezéseket – próbáld pár perc múlva','GitHub is rate-limiting requests – try again in a few minutes');
  if(/HTTP 404/.test(m))return t('nincs kiadás','no release found');if(!navigator.onLine)return t('nincs internetkapcsolat','no internet connection');return t('hiba: ','error: ')+m.replace(/https?:\/\/\S+/g,'').slice(0,120)}
@@ -102,9 +106,13 @@ NA.update=async()=>{
 // --- automatikus frissítés: induláskor, visszatéréskor és játék közben EVERY ms-onként ellenőriz;
 //     a kötelezőt azonnal alkalmazza, a többit a háttérben letölti, és biztonságos pillanatban (álló gép) vagy háttérbe kerüléskor átvált rá ---
 const EVERY=5*60e3;// GitHub: névtelenül 60 lekérdezés/óra/IP – 5 percenként 12
+// a teszt közben (nyitott jelentés, futó mérés) a háttérbe kerülő app sem tölthető újra: elveszne az üzenet vagy a mérés
+const testing=()=>{try{return !!(W.DIAG&&W.DIAG.busy||W.MM2&&W.MM2.cur==='teszt')}catch(e){return false}};
+// a főmenü nyugalomban: nincs nyitott ablak, nem indul és nem érkezik a gép
+const menu=()=>{try{return !!(W.MM2&&W.MM2.on()&&!W.MM2.cur&&!(W.MMD&&W.MMD.mode))}catch(e){return false}};
 // biztonságos pillanat: a gép nem fúr/mozog, nincs folyamatban kirakodás, nincs nyitott kötelező-frissítés ablak
 const safe=()=>{try{const G=typeof S==='object'&&S;/* a játék állapota (S: a játék globális let-je) */return !!G&&(G.st==='idle'||G.st==='dead')&&!(W.DEP&&W.DEP.job)&&!document.getElementById('updWall')}catch(e){return false}};
-let applying=false;
+let applying=false,waiting=false;
 // --- az app (APK) magától: csak ha a natív rész tényleg újabb (best.nat), és a kiadásban már ott az APK ---
 let apkReady=0,apkBusy=false,apkFail=0;
 async function apkAuto(best){
@@ -121,10 +129,16 @@ function apkCommit(){try{if(typeof W.save==='function')W.save()}catch(e){}
 function apkAsk(best){const k=String(best.nat);if(LS.get('cq-apk-ask')===k)return;
  if(!safe()||document.hidden||pending||applying||!(W.NAT&&W.NAT.ask)||document.getElementById('natDlg')){setTimeout(()=>apkAsk(best),5e3);return}
  LS.set('cq-apk-ask',k);W.NAT.ask(t('Új app (APK) érhető el. Telepíted? A mentésed megmarad.','A new app (APK) is available. Install it? Your save is kept.'),t('Telepítés','Install'),()=>NA.apk(best.apk))}
-function applySafe(){if(!pending||!UPD||applying)return;if(!safe()){setTimeout(applySafe,5e3);return}
+function applySafe(){if(!pending||!UPD||applying)return;if(!safe()||!menu()||testing()){if(!waiting){waiting=true;setTimeout(()=>{waiting=false;applySafe()},5e3)}return}
  applying=true;const p=pending;say(t('{i:arrU} Új verzió – frissítés…','{i:arrU} New version – updating…'));
- setTimeout(()=>{try{if(typeof W.save==='function')W.save()}catch(e){}pending=null;UPD.set({id:p.id}).catch(()=>{pending=p;applying=false})},1500)}
+ setTimeout(()=>{applying=false;if(pending!==p)return;if(!menu()||testing())return applySafe();/* közben elindult a játék */swap(p)},1500)}
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+// egy verzióval naponta egyszer próbálkozik; sikeres indulás után az új csomag sorszáma már nem kisebb, így a jegy tárgytalan
+const TRY_K='cq-upd-try',RETRY=24*36e5;
+const tried=n=>{const a=String(LS.get(TRY_K)||'').split(':');return +a[0]===n&&Math.abs(Date.now()-(+a[1]||0))<RETRY};
+function swap(p){pending=null;gone=true;LS.set(TRY_K,p.n+':'+Date.now());try{if(typeof W.save==='function')W.save()}catch(e){}UPD.set({id:p.id}).catch(()=>{})}
+// ha a frissítő visszaállt a régi csomagra, a napló (és így a tesztelő jelentése) megmutatja
+setTimeout(()=>{try{const n=parseInt(LS.get(TRY_K)||'0',10);if(n>NA.build&&W.DLOG)W.DLOG.add(W.DLOG.C.NOTE,0,0,'frissítés visszaállt: b'+n+' -> b'+NA.build)}catch(e){}},5e3);
 async function autoUpd(force){
  if(!UPD||busy||!navigator.onLine)return;
  const now=Date.now();if(!force&&now-(+LS.get('cq-upd-last')||0)<EVERY-5e3)return;
@@ -133,9 +147,9 @@ async function autoUpd(force){
   LS.set('cq-upd-last',String(now));
   best=await newest();if(!best)return;
   if(await enforce(best)){best=null;return}
-  if(best.n<=NA.build||(pending&&pending.n>=best.n))return;
+  if(best.n<=NA.build||tried(best.n)||(pending&&pending.n>=best.n))return;
   const b=await getBundle(best);
-  await UPD.next({id:b.id});pending={n:best.n,id:b.id};
+  pending={n:best.n,id:b.id};
   applySafe();
  }catch(e){}
  finally{busy=false;apkAuto(best)}
@@ -143,7 +157,7 @@ async function autoUpd(force){
 setTimeout(()=>autoUpd(true),2000);setInterval(()=>{if(!document.hidden)autoUpd()},EVERY);
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){if(apkReady)apkCommit();/* a natív rész várja ki a háttérben maradást, ezért a játékcsomag váltása nem zavarja */
-  if(pending&&UPD){const p=pending;pending=null;try{if(typeof W.save==='function')W.save()}catch(e){}UPD.set({id:p.id}).catch(()=>{pending=p})}}
+  if(pending&&UPD&&!testing())swap(pending)}
  else setTimeout(autoUpd,1500)});
 
 })(window);

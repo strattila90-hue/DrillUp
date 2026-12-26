@@ -55,7 +55,7 @@ t('depó-rajz: kirakodás, rakodás, úton lévő teli/üres vonat, üres és t�
  for(const [n,f] of sc)for(const lv of[0,3,6]){const{sb}=paint({du_theme:'hd2d'},lv,f);ok(!sb.HDEP.err,n+' '+lv+': '+sb.HDEP.err);ok(!sb.DG.err,n+' '+sb.DG.err);ok(!sb.HBULK.err,sb.HBULK.err)}});
 t('gyors automatikus frissítés: 5 percenként ellenőriz, álló gépnél azonnal átvált; a kiadásban a játékcsomag az APK-fordítás előtt jelenik meg',()=>{
  const n=rd('mobile/shim/native-app.js'),y=rd('.github/workflows/mobile.yml');ok(/const EVERY=5\*60e3/.test(n));ok(/setInterval\(\(\)=>\{if\(!document\.hidden\)autoUpd\(\)\},EVERY\)/.test(n));
- ok(/pending=\{n:best\.n,id:b\.id\};\s*applySafe\(\);/.test(n),'letöltés után biztonságos pillanatban vált');ok(/G\.st==='idle'/.test(n)&&/!\(W\.DEP&&W\.DEP\.job\)/.test(n),'fúrás és kirakodás közben nem');
+ ok(/pending=\{n:best\.n,id:b\.id\};\s*applySafe\(\);/.test(n),'letöltés után biztonságos pillanatban vált');ok(/if\(!safe\(\)\|\|!menu\(\)\|\|testing\(\)\)/.test(n),'csak a nyugvó főmenüben');ok(/G\.st==='idle'/.test(n)&&/!\(W\.DEP&&W\.DEP\.job\)/.test(n),'fúrás és kirakodás közben nem');
  const iw=y.indexOf('\n  web:'),ia=y.indexOf('\n  android:');ok(iw>0&&ia>iw,'a web-job az első');const W=y.slice(iw,ia);ok(/web-b\$BUILD_NUMBER\.zip/.test(W)&&/websum-b/.test(W)&&/policy-\$P\.txt/.test(W)&&/action-gh-release/.test(W)&&!/gradlew/.test(W),'Gradle nélkül kiad');
  ok(/needs: web/.test(y.slice(ia)),'az APK utána')});
 t('zero-GC: a képkockánkénti rajz és lépés (szalag, halom, rakomány, daru, kamera) nem hoz létre closure-t, tömböt vagy szöveget',()=>{const b=rd('js/hd2dbulk.js'),c=rd('js/hd2dcam.js'),d=rd('js/hd2ddepot.js');
