@@ -15,7 +15,7 @@ const FRNG={st:0,t0:0,
  note(now){const s=FRNG.stage();if(s>FRNG.st)FRNG.t0=now;FRNG.st=s;return s===3||s>0&&now-FRNG.t0<D.NOTE_S*1e3?s:0},
  hush(){FRNG.t0=-1e12},
  // kiírás: [szám, egység] a választott nyelven
- text(m){if(m>=D.MAX_M)return['∞','m'];let s=DPT.live(m);try{if(W.I18N&&I18N.lang!=='hu'&&I18N.tr)s=I18N.tr(s)}catch(e){}const q=/^(.*\d)\s*(\D*)$/.exec(s);return q?[q[1],q[2]]:[s,'']},
+ text(m){if(m>=D.MAX_M)return['∞',''];let s=DPT.live(m);try{if(W.I18N&&I18N.lang!=='hu'&&I18N.tr)s=I18N.tr(s)}catch(e){}const q=/^(.*\d)\s*(\D*)$/.exec(s);return q?[q[1],q[2]]:[s,'']},
  // kifogyott a mélyben: a gép megáll, semmi nem vész el
  dry(){S.st='idle';S.mode='';msg('{i:fuel} Kifogyott az üzemanyag, a gép megállt. A HAZA gomb így is felhoz.')}};
 W.FRNG=FRNG;

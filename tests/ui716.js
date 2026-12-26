@@ -47,7 +47,7 @@ t('v7.38: a kazánnak nincs gombja és ablaka (magától működik); a pultban, 
  ok(!/kzBk|kzAl/.test(R('js/appshell.js'))&&/'sciQ'/.test(R('js/appshell.js')),'PULSE lista')});
 
 t('alsó sor és üzemanyag-kijelző: a feliratok a gombon belül maradnak (szabályok megvannak, csak tokenek)',()=>{
- const css=R('ui/screens.css');ok(/#nv \.du-btn--nav\{padding-inline:0;min-width:0;overflow:hidden\}/.test(css));ok(/\.cdk \.enR \.dTk\{flex:0 0 44px\}/.test(css));
+ const css=R('ui/screens.css');ok(/#nv \.du-btn--nav\{padding-inline:0;min-width:0;overflow:hidden\}/.test(css));ok(/\.enF \.dTk\{position:relative;flex:1 1 0/.test(R('ui/screens/fuel.css')),'v7.77: fekvő tartály');
  ok(/\.cdk \.dWb\.au>input\{display:none\}/.test(css),'AUTO WOB mellett a tiltott csúszka nem foglal sort')});
 t('nincs kisfilm (tulajdonosi döntés): barlangba érve és váratlan eseménynél sem indul; a felfedezés üzenete és jutalma megmarad; a beállítás-gomb sem látszik',()=>{
  const g=boot({clean:1}),C=g.sb.CUT,S=g.T.S;ok(C.OFF===true);S.set.cut=1;C.last={};C.lastAny=0;C.first={};
