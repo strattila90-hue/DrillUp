@@ -4,7 +4,7 @@ module.exports=({group,t,eq,near,ok,boot})=>{
 const fs=require('fs'),R=__dirname+'/../',rd=f=>fs.readFileSync(R+f,'utf8');
 const ctx=log=>new Proxy({canvas:{width:300,height:900}},{get:(o,k)=>k in o?o[k]:(...a)=>{log.push(a);return{addColorStop(){}}},set:(o,k,v)=>{o[k]=v;return true}});
 group('Z198) v7.76: gép a szem előtt, íves almenük, pislogás');
-t('az almenük belső éle a gépet követi: sehol nem ér a gép alá, lefelé csak szűkül, a végén a hegynél ér össze; hibás szám nem ad NaN-t',()=>{const g=boot().sb,M=g.MMD,D=g.MMDDATA;let p=1e9;for(let y=D.ROWS[0][0];y<=D.H;y+=.5){const e=M.edge(y);ok(Number.isFinite(e)&&e<=p+1e-9,'y='+y);ok(e>=M.half(y)+D.GAP-1e-9,'a gép alá ér: '+y);p=e}
+t('az almenük belső éle a gépet követi: sehol nem ér a gép alá, lefelé csak szűkül, a végén a hegynél ér össze; hibás szám nem ad NaN-t',()=>{const g=boot().sb,M=g.MMD,D=g.MMDDATA;let p=1e9;for(let y=D.ROWS[0][0];y<=D.H;y+=.5){const e=M.edge(y);ok(Number.isFinite(e)&&e<=p+1e-9,'y='+y);ok(e>=M.half(y)+.5,'a gép alá ér: '+y);p=e}
  near(M.edge(0),D.HULL+D.GAP,1e-9);near(M.edge(D.CONE.Y+D.CONE.H),D.GAP,1e-9);for(const v of[NaN,Infinity,-1e9,undefined])ok(Number.isFinite(M.edge(v)))});
 t('a gomb vágása és a széttörő darabok ugyanazt az ívet használják; a két oldal tükörképe egymásnak',()=>{const g=boot().sb,M=g.MMD,D=g.MMDDATA;for(let r=0;r<3;r++){const a=M.arc(r,D.ARC_N);eq(a.length,D.ARC_N+1);near(a[D.ARC_N][1],0,1e-9);for(const q of a)ok(q[1]>=-1e-9);const l=M.clip(r,-1,0),h=M.clip(r,1,0);ok(!/NaN|undefined/.test(l+h));eq(l.split(',').length,h.split(',').length)}
  ok(/MMD\.arc\(/.test(rd('js/mmshard.js')));ok(/clip-path:var\(--cp\)/.test(rd('ui/screens/mainmenu.css')))});

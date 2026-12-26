@@ -16,7 +16,8 @@ const r=await p.evaluate(async()=>{const A=MMDDATA.MACH,K=60,N=A.N,W=A.IW,L=A.IL
  const turn=(src,from,to)=>{const c=mk(W,to-from),x=c.getContext('2d');x.save();x.translate(W/2,-from);x.rotate(Math.PI/2);x.drawImage(src,-x0,-ax);x.restore();
   const m=mk(c.width,c.height);m.getContext('2d').drawImage(c,0,0);x.globalCompositeOperation='multiply';const g=x.createLinearGradient(0,cut-4-from,0,cut+34-from);g.addColorStop(0,A.TINT);g.addColorStop(1,A.BTINT);x.fillStyle=g;x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation='destination-in';x.drawImage(m,0,0);return c};
  const s0=shots[0],q=s0.getContext('2d');q.setTransform(1,0,0,1,0,0);{const t=mk(74,18);t.getContext('2d').drawImage(s0,205,130,74,18,0,0,74,18);q.drawImage(t,116,130)}/* a festett név helyére lemez */
- const body=turn(s0,0,cut),bit=mk(W*N,L-cut);shots.forEach((s,i)=>bit.getContext('2d').drawImage(turn(s,cut,L),i*W,0));OUTL=o0;
+ const body=turn(s0,0,cut);{const x=body.getContext('2d'),d=x.getImageData(W/2+80,480,W/2-80,90),q=d.data;for(let i=3;i<q.length;i+=4)if(q[i]<200)q[i]=0;x.putImageData(d,W/2+80,480)}/* a csukló melletti korompamacs nélkül */
+ const bit=mk(W*N,L-cut);shots.forEach((s,i)=>bit.getContext('2d').drawImage(turn(s,cut,L),i*W,0));OUTL=o0;
  return[body.toDataURL('image/webp',.86),bit.toDataURL('image/webp',.84),SPIN.ph]});
 for(const[n,d]of[['mach',r[0]],['bit',r[1]]]){const f=path.join(OUT,n+'.webp');fs.writeFileSync(f,Buffer.from(d.split(',')[1],'base64'));console.log(f,fs.statSync(f).size)}
 await b.close()})().catch(e=>{console.error(e);process.exit(1)});
