@@ -2583,6 +2583,12 @@ W.I18N_PACK={
 "You send the email yourself; the game sends nothing on its own.":"El correo lo envías tú; el juego no envía nada por su cuenta.",
 "What is in the report?":"¿Qué contiene el informe?",
 "Detailed measurements":"Mediciones detalladas",
-"Saves & tutorial":"Partidas y tutorial"
+"Saves & tutorial":"Partidas y tutorial",
+"Automatic refueling at the base":"Repostaje automático en la base",
+"{i:fuel} Out of fuel, the machine has stopped. The HOME button still brings you up.":"{i:fuel} Sin combustible, la máquina se ha parado. El botón A CASA te sube igualmente.",
+"{i:fuel} Out of fuel. The HOME button still brings you up.":"{i:fuel} Sin combustible. El botón A CASA te sube igualmente.",
+"{i:fuel} Fuel is running low: {0} left":"{i:fuel} Queda poco combustible: aún {0}",
+"Fuel":"Combustible",
+"The fuel lasts for this many metres of drilling":"El combustible alcanza para perforar estos metros"
 };
 })(typeof window!=='undefined'?window:globalThis);

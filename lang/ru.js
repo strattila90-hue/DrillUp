@@ -2583,6 +2583,12 @@ W.I18N_PACK={
 "You send the email yourself; the game sends nothing on its own.":"Письмо отправляешь ты; игра сама ничего не отправляет.",
 "What is in the report?":"Что в отчёте?",
 "Detailed measurements":"Подробные измерения",
-"Saves & tutorial":"Сохранения и обучение"
+"Saves & tutorial":"Сохранения и обучение",
+"Automatic refueling at the base":"Автозаправка на базе",
+"{i:fuel} Out of fuel, the machine has stopped. The HOME button still brings you up.":"{i:fuel} Топливо кончилось, машина остановилась. Кнопка ДОМОЙ всё равно поднимет тебя.",
+"{i:fuel} Out of fuel. The HOME button still brings you up.":"{i:fuel} Топливо кончилось. Кнопка ДОМОЙ всё равно поднимет тебя.",
+"{i:fuel} Fuel is running low: {0} left":"{i:fuel} Топливо на исходе: ещё {0}",
+"Fuel":"Топливо",
+"The fuel lasts for this many metres of drilling":"На столько метров бурения хватит топлива"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -63,7 +63,6 @@ const BB={buf:[],acc:0,MAX:90,
    const s=r.smp||[],f0=s.length?s[0].fu:0;if(f0>0)out.how.push(L('Másfél perccel előtte még '+n0(f0)+' egység volt a tartályban – a fúrás és a menet elfogyasztotta.','90 s earlier there were still '+n0(f0)+' units in the tank – drilling and driving used it up.'));
    if(!r.auto)out.how.push(L('Az automatikus visszatérés ki volt kapcsolva, így a gép nem fordult vissza a tartalék-határnál.','Automatic return was off, so the machine did not turn back at the reserve limit.'));
    out.tips.push(L('Figyeld az ÜZEMANYAG kijelzőt: ha a visszaúthoz szükséges mennyiség közelébe ér, indulj haza ({i:home}).','Watch the FUEL display: when it nears what the way back needs, head home ({i:home}).'));
-   if(!r.auto)out.tips.push(L('Kapcsold be a beállításokban az automatikus visszatérést – a tartalék-határnál magától hazaindul.','Turn on automatic return in Settings – it heads home by itself at the reserve limit.'));
    out.tips.push(L('Nagyobb tartály a műhelyben: hosszabb utakat bírsz ki.','A bigger tank in the Workshop lets you make longer trips.'))}
   else if(r.k==='crush'){const dn=Math.round((+I.dnt||0)*100),pc=Math.floor((+I.q||0)*100);
    out.title=L('{i:press} A gép összeroppant','{i:press} The machine was crushed');

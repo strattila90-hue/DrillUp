@@ -3,7 +3,7 @@
      (A páncél csak menet / fúrás közben fogy, a játék képlete szerint: (0,02 + 0,2·túllépés) % játék-mp-enként, a gyorsított idővel valós mp-re váltva –
      hazafelé ([home]) az idő valós, így ott a páncél lassabban fogy.)
    • [blast] Zuhanás: ha a zuhanófék teljesen KI van (v7.30: részben húzott karnál sincs) és a sebesség közelít ahhoz, amelynél a becsapódás a mostani páncélállapotnál halálos. Koppintás: fék BE.
-   • [fuel] Üzemanyag (ha az automatikus visszatérés ki van kapcsolva): ha a tartály már csak a visszaútra elég. Koppintás: [home] haza.
+   • [fuel] Üzemanyag (v7.77): fogytán rövid ideig kiírja, hány méterre elég; csak szól, a koppintás elrejti (js/range.js).
    A sáv a Fúrás nézetben, menü / kisfilm / robbanás nélkül látszik; legfeljebb 4×/mp frissül, és csak ha a szöveg változik. */
 (function(W){
 'use strict';
@@ -14,8 +14,7 @@ const WRN={cur:null,acc:0,last:'',
  heat(){if(typeof S==='undefined'||!(S.depth>0))return null;let c,h;try{c=calc();h=H[S.u.h]}catch(e){return null}if(!c||!h)return null;
   const r=Math.max(c.Tm/h[1],c.P/h[2])-1;if(!(r>0)||S.st==='idle')return null;/* állva a páncél nem fogy */const rate=.02+r*.2,ttl=Math.max(0,(+S.hp||0)/(rate*WRN.k()));return{r,rate,ttl,hot:c.Tm/h[1]>=c.P/h[2]}},
  fall(){const N=W.NET;if(!N||!N.falling||!N.lethalV||(W.BK&&BK.lv>0)/* v7.30: csak teljesen KI fékkel (részben húzott karnál sem) */)return null;const v=Math.abs(+N.vz||0),lv=N.lethalV();if(!(lv>0)||v<lv*.75||N.sure&&N.sure())return null;/* v7.45: ha az automata fék biztosan megállítja, nincs mitől félni */return{v,lv,dead:v>=lv}},
- fuel(){if(typeof S==='undefined'||!(S.depth>0)||S.st==='H'||(S.set&&S.set.auto)||(W.WIN&&WIN.on&&WIN.on()))return null;let need=0;try{need=calc().need}catch(e){return null}
-  if(!(need>0)||S.fuel>need*1.25)return null;return{need,fu:+S.fuel||0,short:S.fuel<need}},
+ fuel(){if(!W.FRNG||typeof S==='undefined'||!(S.depth>0)||S.sbx===1||S.st==='H'||(W.WIN&&WIN.on&&WIN.on()))return null;const s=FRNG.note(Date.now());return s?{s,m:s===3?0:FRNG.m()}:null},
  // a játék gyorsított ideje (sim(): a fúrás PACE.scale()-szeres, a menet 3×, a hazaút és a zuhanás valós idejű) – a visszaszámlálás valós mp-ben
  k(){try{if((W.NET&&NET.falling)||S.st==='H')return 1;return S.mode==='travel'?Math.min(PACE.scale(),PACEDATA.T_TRAVEL):PACE.scale()}catch(e){return 1}},
  // a legsürgősebb figyelmeztetés (vagy null)
@@ -27,11 +26,12 @@ const WRN={cur:null,acc:0,last:'',
   const z=WRN.crush();if(z)return z;
   const h=WRN.heat();if(h&&h.ttl<180){const s=Math.ceil(h.ttl);return{k:'heat',lv:s<30?3:2,t:L((h.hot?'{i:flame} TÚLHEVÜLÉS':'{i:press} TÚL NAGY NYOMÁS')+' – a páncél kb. '+s+' mp múlva felmond! Fordulj vissza: koppints ide ({i:home})',
    (h.hot?'{i:flame} OVERHEATING':'{i:press} PRESSURE TOO HIGH')+' – the armor fails in about '+s+' s! Turn back: tap here ({i:home})')}}
-  const u=WRN.fuel();if(u)return{k:'fuel',lv:u.short?3:2,t:u.short?L('{i:fuel} Az üzemanyag már nem elég a visszaútra! Indulj haza most: koppints ide ({i:home})','{i:fuel} Fuel is no longer enough for the way back! Head home now: tap here ({i:home})')
-   :L('{i:fuel} Az üzemanyag már csak a visszaútra elég – indulj haza: koppints ide ({i:home})','{i:fuel} Fuel only covers the way back – head home: tap here ({i:home})')};
+  const u=WRN.fuel();if(u)return{k:'fuel',lv:2,t:u.s===3?L('{i:fuel} Kifogyott az üzemanyag. A HAZA gomb így is felhoz.','{i:fuel} Out of fuel. The HOME button still brings you up.')
+   :L('{i:fuel} Fogytán az üzemanyag: még '+DPT.live(u.m),'{i:fuel} Fuel is running low: '+DPT.live(u.m)+' left')};
   return null},
  // koppintás a sávra: a figyelmeztetéshez illő mentő lépés
  act(){const w=WRN.cur;if(!w)return false;try{if(w.k==='fall'){if(W.BK){BK.set(true);try{toast(L('{i:brake} Zuhanófék BE','{i:brake} Fall brake ON'))}catch(e){}}return true}
+  if(w.k==='fuel'){FRNG.hush();return true}
   if(typeof S!=='undefined'&&S.st!=='H'&&typeof go==='function'){go('H');return true}}catch(e){}return false},
  ok(){try{if(typeof tab!=='undefined'&&tab!==0)return false;if(document.querySelector&&document.querySelector('#mm'))return false;if(W.CIN&&CIN.on)return false;if(W.DMG&&DMG.B)return false;return true}catch(e){return false}},
  ui(){const w=WRN.ok()?WRN.pick():null;WRN.cur=w;if(typeof document==='undefined'||!document.getElementById||!document.createElement)return;let b=document.getElementById('wrnB');

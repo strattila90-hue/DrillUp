@@ -2568,6 +2568,12 @@ W.I18N_PACK={
 "You send the email yourself; the game sends nothing on its own.":"E-mail posielaš ty; hra sama nič neodosiela.",
 "What is in the report?":"Čo je v hlásení?",
 "Detailed measurements":"Podrobné merania",
-"Saves & tutorial":"Uloženia a návod"
+"Saves & tutorial":"Uloženia a návod",
+"Automatic refueling at the base":"Automatické tankovanie na základni",
+"{i:fuel} Out of fuel, the machine has stopped. The HOME button still brings you up.":"{i:fuel} Došlo palivo, stroj zastal. Tlačidlo DOMOV ťa vytiahne aj tak.",
+"{i:fuel} Out of fuel. The HOME button still brings you up.":"{i:fuel} Došlo palivo. Tlačidlo DOMOV ťa vytiahne aj tak.",
+"{i:fuel} Fuel is running low: {0} left":"{i:fuel} Palivo dochádza: ešte {0}",
+"Fuel":"Palivo",
+"The fuel lasts for this many metres of drilling":"Na toľko metrov vŕtania vystačí palivo"
 };
 })(typeof window!=='undefined'?window:globalThis);

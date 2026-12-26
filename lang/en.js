@@ -1854,5 +1854,7 @@ W.I18N_DICT=Object.assign(W.I18N_DICT||{},{
 "A levelet te küldöd el, a játék magától semmit nem küld.": "You send the email yourself; the game sends nothing on its own.",
 "Mi van a jelentésben?": "What is in the report?",
 "Részletes mérés": "Detailed measurements",
-"Mentés és bemutató": "Saves & tutorial"
+"Mentés és bemutató": "Saves & tutorial",
+"Automatikus tankolás a bázison": "Automatic refueling at the base",
+"{i:fuel} Kifogyott az üzemanyag, a gép megállt. A HAZA gomb így is felhoz.": "{i:fuel} Out of fuel, the machine has stopped. The HOME button still brings you up."
 });W.I18N_LONG.push([/Most pihen\./g,"It is resting now."])})(typeof window!=='undefined'?window:globalThis);

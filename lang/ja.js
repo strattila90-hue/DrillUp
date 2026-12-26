@@ -2568,6 +2568,12 @@ W.I18N_PACK={
 "You send the email yourself; the game sends nothing on its own.":"メールはあなたが送信します。ゲームが自動で送ることはありません。",
 "What is in the report?":"報告の内容",
 "Detailed measurements":"詳しい計測",
-"Saves & tutorial":"セーブとチュートリアル"
+"Saves & tutorial":"セーブとチュートリアル",
+"Automatic refueling at the base":"基地で自動給油",
+"{i:fuel} Out of fuel, the machine has stopped. The HOME button still brings you up.":"{i:fuel} 燃料切れで機械が止まりました。帰還ボタンで地上に戻れます。",
+"{i:fuel} Out of fuel. The HOME button still brings you up.":"{i:fuel} 燃料切れです。帰還ボタンで地上に戻れます。",
+"{i:fuel} Fuel is running low: {0} left":"{i:fuel} 燃料が残りわずか：あと {0}",
+"Fuel":"燃料",
+"The fuel lasts for this many metres of drilling":"この燃料で掘れる距離（メートル）"
 };
 })(typeof window!=='undefined'?window:globalThis);

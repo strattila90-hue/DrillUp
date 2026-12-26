@@ -2568,6 +2568,12 @@ W.I18N_PACK={
 "You send the email yourself; the game sends nothing on its own.":"Die E-Mail verschickst du selbst; das Spiel sendet von sich aus nichts.",
 "What is in the report?":"Was steht im Bericht?",
 "Detailed measurements":"Genaue Messungen",
-"Saves & tutorial":"Spielstände & Einführung"
+"Saves & tutorial":"Spielstände & Einführung",
+"Automatic refueling at the base":"Automatisch an der Basis tanken",
+"{i:fuel} Out of fuel, the machine has stopped. The HOME button still brings you up.":"{i:fuel} Kraftstoff leer, die Maschine steht. Die HEIM-Taste holt dich trotzdem hoch.",
+"{i:fuel} Out of fuel. The HOME button still brings you up.":"{i:fuel} Kraftstoff leer. Die HEIM-Taste holt dich trotzdem hoch.",
+"{i:fuel} Fuel is running low: {0} left":"{i:fuel} Kraftstoff wird knapp: noch {0}",
+"Fuel":"Kraftstoff",
+"The fuel lasts for this many metres of drilling":"So viele Meter kannst du mit dem Kraftstoff noch bohren"
 };
 })(typeof window!=='undefined'?window:globalThis);

@@ -2568,6 +2568,12 @@ W.I18N_PACK={
 "You send the email yourself; the game sends nothing on its own.":"أنت من يرسل الرسالة؛ اللعبة لا ترسل شيئًا من تلقاء نفسها.",
 "What is in the report?":"ماذا يوجد في التقرير؟",
 "Detailed measurements":"قياسات مفصّلة",
-"Saves & tutorial":"الحفظ والشرح"
+"Saves & tutorial":"الحفظ والشرح",
+"Automatic refueling at the base":"التزود بالوقود تلقائيًا في القاعدة",
+"{i:fuel} Out of fuel, the machine has stopped. The HOME button still brings you up.":"{i:fuel} نفد الوقود وتوقفت الآلة. زر العودة يرفعك رغم ذلك.",
+"{i:fuel} Out of fuel. The HOME button still brings you up.":"{i:fuel} نفد الوقود. زر العودة يرفعك رغم ذلك.",
+"{i:fuel} Fuel is running low: {0} left":"{i:fuel} الوقود يوشك على النفاد: بقي {0}",
+"Fuel":"الوقود",
+"The fuel lasts for this many metres of drilling":"عدد أمتار الحفر التي يكفيها الوقود"
 };
 })(typeof window!=='undefined'?window:globalThis);

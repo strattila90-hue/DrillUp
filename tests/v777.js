@@ -1,0 +1,19 @@
+'use strict';
+/* v7.77: nincs automatikus visszafordulás, a gép kifogyhat; fekvő üzemanyagjelző a hatótávval (js/range.js, core/physics/range.js, data/range.js). */
+module.exports=({group,t,eq,near,ok,boot})=>{
+const fs=require('fs'),R=__dirname+'/../',rd=f=>fs.readFileSync(R+f,'utf8');
+const mk=(o={})=>{const g=boot({pace:1}),S=g.T.S;for(const k in S.u)S.u[k]=o.lv||0;S.hf=S.u.f;S.hw=0;g.engineOn();S.cg={};S.fin={};S.set.auto=1;S.set.arc=0;S.set.cut=0;S.hp=100;const d=o.d||30;S.x=0;S.depth=S.max=d;S.tr=[['D',d]];S.tn=[[0,0,0,d,1]];S.fuel=o.f;return{g,S,F:g.sb.FRNG}};
+group('Z199) v7.77: nincs automatikus visszafordulás, hatótáv');
+t('hatótáv: képlet, üres tank, álló hajtás, végtelen és NaN bemenet',()=>{const X=boot().sb.RANGE,D=boot().sb.RANGEDATA;near(X.metres(100,2,1,.5,1),25,1e-9);near(X.metres(100,2,1,.5,4),100,1e-9);near(X.metres(100,2,1,.5,.2),25,1e-9,'lassított tempónál nem csökken');eq(X.metres(0,2,1,.5,1),0);eq(X.metres(100,2,1,0,1),0);
+ for(const v of[NaN,Infinity,-1,0,1e300,undefined])for(let i=0;i<5;i++){const a=[100,2,1,.5,1];a[i]=v;const m=X.metres(...a);ok(Number.isFinite(m)&&m>=0&&m<=D.MAX_M,i+': '+v+' -> '+m)}
+ eq([0,4,10,50].map(f=>X.stage(f,100)).join(),'3,2,1,0');eq(X.stage(NaN,100),3)});
+t('a motor állandósult terhelése egyezik a motor saját képletével',()=>{const g=boot(),E=g.sb.ENG,X=g.sb.RANGE,o={};g.engineOn();for(const r of[.1,.5,.9,1]){E.ld=0;E.rpm=1;let w;for(let i=0;i<80;i++)w=E.work(null,{trav:0,r});X.load(o,r,g.T.cargoKg()/g.T.cap());near(o.fuel,w.fuel,.01,'r='+r);near(o.spd,w.spd,.06,'r='+r)}});
+t('a kiírt hatótáv ±15%-ra egyezik azzal, amennyit a gép valóban lefúr, közben nem fordul vissza; kifogyva megáll, semmi nem vész el',()=>{for(const[lv,f]of[[0,90],[2,60]]){const{g,S,F}=mk({lv,d:lv?300:50,f});g.T.go('D');g.frames(30);const d0=S.depth,m=F.m();ok(m>1,'hatótáv: '+m);let i=0,back=0;for(;i<20000&&S.fuel>1e-6;i++){g.frames(1);if(S.st==='H'||S.st==='U')back++}
+  ok(S.fuel<=1e-6,'nem fogyott ki, maradt '+S.fuel);eq(back,0,'visszafordult');const real=S.depth-d0;ok(Math.abs(real/m-1)<.15,'szint '+lv+': kiírt '+m+', valós '+real);g.frames(30);ok(S.depth>=d0+real-1,'a gép ott maradt');eq(g.T.S.u.d,lv,'nem veszett el')}});
+t('üres tankkal a HAZA felhozza a gépet, a rakomány megmarad',()=>{const{g,S}=mk({d:300,f:0});S.cg={'Homok':50};g.frames(20);g.T.go('H');g.frames(60*8);ok(S.depth<1,'mélység: '+S.depth);eq(S.cg['Homok'],50)});
+t('kikerült a tartalék-határ: a léptető nem indít haza; kifogyáskor nem vész el a gép',()=>{const s=rd('index.html');ok(!/Tartalék-határ/.test(s));ok(!/strand\('Elfogyott/.test(s));ok(!/visszafordulás/.test(rd('ui/screens/settings.js')+rd('ui/screens/menu.js')))});
+t('figyelmeztetés: szintenként egyszer, rövid ideig; koppintásra eltűnik és nem indít haza; üresen végig látszik; sandboxban nincs',()=>{const{g,S,F}=mk({d:300,f:1e9}),W=g.sb.WRN,D=g.sb.RANGEDATA,tk=300;S.st='D';S.fuel=tk;eq(F.note(0),0);S.fuel=tk*.1;eq(F.note(1000),1);eq(F.note(1000+D.NOTE_S*1e3+1),0);S.fuel=tk*.04;eq(F.note(5e4),2);S.fuel=0;eq(F.note(9e9),3);
+ F.st=0;S.fuel=tk*.1;let w=W.pick();ok(w&&w.k==='fuel'&&/még .*m/.test(w.t),w&&w.t);W.cur=w;W.act();eq(S.st,'D','nem indul haza');eq(W.pick(),null);S.fuel=0;w=W.pick();ok(/Kifogyott/.test(w.t));S.sbx=1;eq(W.fuel(),null)});
+t('jelző: fekvő tartály és külön számláló; a szám és az egység minden nyelven kiíródik',()=>{const g=boot(),h=g.sb.CDK.tank();ok(/id="dTk"[\s\S]*id="dTkC"[\s\S]*id="dFm"[\s\S]*id="dFmV"/.test(h));for(const l of['hu','en','ru','ar','zh']){const F=(l==='hu'?g:boot({store:{du_lang:l}})).sb.FRNG;for(const m of[0,63,434,1240,12430,1e7]){const q=F.text(m);eq(q.length,2);eq(F.text(1e8)[0],'∞');ok(/\d/.test(q[0])&&q[1].length>0,l+' '+m+': '+q)}}});
+t('új fájlok a listákban',()=>{for(const f of['data/range.js','core/physics/range.js','js/range.js','ui/screens/fuel.css'])ok(rd('index.html').includes('"'+f+'"')&&rd('sw.js').includes("'"+f+"'"),f)});
+};

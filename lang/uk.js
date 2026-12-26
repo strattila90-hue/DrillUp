@@ -2568,6 +2568,12 @@ W.I18N_PACK={
 "You send the email yourself; the game sends nothing on its own.":"Лист надсилаєш ти; гра сама нічого не надсилає.",
 "What is in the report?":"Що у звіті?",
 "Detailed measurements":"Докладні виміри",
-"Saves & tutorial":"Збереження та навчання"
+"Saves & tutorial":"Збереження та навчання",
+"Automatic refueling at the base":"Автоматична заправка на базі",
+"{i:fuel} Out of fuel, the machine has stopped. The HOME button still brings you up.":"{i:fuel} Пальне скінчилося, машина зупинилася. Кнопка ДОДОМУ все одно підніме тебе.",
+"{i:fuel} Out of fuel. The HOME button still brings you up.":"{i:fuel} Пальне скінчилося. Кнопка ДОДОМУ все одно підніме тебе.",
+"{i:fuel} Fuel is running low: {0} left":"{i:fuel} Пальне закінчується: ще {0}",
+"Fuel":"Пальне",
+"The fuel lasts for this many metres of drilling":"На стільки метрів буріння вистачить пального"
 };
 })(typeof window!=='undefined'?window:globalThis);

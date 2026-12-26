@@ -2568,6 +2568,12 @@ W.I18N_PACK={
 "You send the email yourself; the game sends nothing on its own.":"ईमेल आप खुद भेजते हैं; गेम अपने आप कुछ नहीं भेजता।",
 "What is in the report?":"रिपोर्ट में क्या है?",
 "Detailed measurements":"विस्तृत माप",
-"Saves & tutorial":"सेव और ट्यूटोरियल"
+"Saves & tutorial":"सेव और ट्यूटोरियल",
+"Automatic refueling at the base":"बेस पर अपने-आप ईंधन भरना",
+"{i:fuel} Out of fuel, the machine has stopped. The HOME button still brings you up.":"{i:fuel} ईंधन ख़त्म, मशीन रुक गई। घर वापसी बटन फिर भी आपको ऊपर लाएगा।",
+"{i:fuel} Out of fuel. The HOME button still brings you up.":"{i:fuel} ईंधन ख़त्म। घर वापसी बटन फिर भी आपको ऊपर लाएगा।",
+"{i:fuel} Fuel is running low: {0} left":"{i:fuel} ईंधन कम है: अभी {0} बाकी",
+"Fuel":"ईंधन",
+"The fuel lasts for this many metres of drilling":"इतने मीटर की ड्रिलिंग के लिए ईंधन काफ़ी है"
 };
 })(typeof window!=='undefined'?window:globalThis);

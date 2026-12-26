@@ -2568,6 +2568,12 @@ W.I18N_PACK={
 "You send the email yourself; the game sends nothing on its own.":"邮件由你自己发送；游戏不会自动发送任何内容。",
 "What is in the report?":"报告里有什么？",
 "Detailed measurements":"详细测量",
-"Saves & tutorial":"存档与教程"
+"Saves & tutorial":"存档与教程",
+"Automatic refueling at the base":"在基地自动加油",
+"{i:fuel} Out of fuel, the machine has stopped. The HOME button still brings you up.":"{i:fuel} 燃料耗尽，机器已停下。按“返航”键仍可把你拉上来。",
+"{i:fuel} Out of fuel. The HOME button still brings you up.":"{i:fuel} 燃料耗尽。按“返航”键仍可把你拉上来。",
+"{i:fuel} Fuel is running low: {0} left":"{i:fuel} 燃料不足：还能钻 {0}",
+"Fuel":"燃料",
+"The fuel lasts for this many metres of drilling":"燃料还够钻这么多米"
 };
 })(typeof window!=='undefined'?window:globalThis);
